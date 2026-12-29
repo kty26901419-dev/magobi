@@ -4,7 +4,7 @@
  * - 외부 호스트(매장 사진 등 다른 출처 이미지)는 가로채지 않고 그대로 통과(pass-through)시킵니다.
  * - 앱을 새로 배포할 때는 아래 CACHE_NAME 버전을 올려 주세요 (예: magobi-v2).
  */
-const CACHE_NAME = 'magobi-v1';
+const CACHE_NAME = 'magobi-v2';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const PRECACHE_URLS = [
   './icons/apple-touch-icon.png',
   './assets/mood_thai.jpg',
   './assets/mood_viet.jpg',
+  './assets/mood_china.jpg',
   './assets/mood_aroma.jpg',
   './assets/mood_swedish.jpg',
   './assets/mood_couple.jpg',
