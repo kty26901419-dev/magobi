@@ -2,9 +2,9 @@
  * - 앱 셸(index.html·manifest)은 network-first로 최신 파일을 우선 받고, 오프라인일 때 캐시를 씁니다.
  * - 아이콘·분위기 이미지(icons/*, assets/mood_*.jpg)는 cache-first로 미리 받아 둔 파일을 바로 씁니다.
  * - 외부 호스트(매장 사진 등 다른 출처 이미지)는 가로채지 않고 그대로 통과(pass-through)시킵니다.
- * - 앱을 새로 배포할 때는 아래 CACHE_NAME 버전을 올려 주세요 (예: magobi-v2).
+ * - 앱을 새로 배포할 때는 아래 CACHE_NAME 버전을 올려 주세요 (예: magobi-v3).
  */
-const CACHE_NAME = 'magobi-v2';
+const CACHE_NAME = 'magobi-v3';
 const PRECACHE_URLS = [
   './',
   './index.html',
