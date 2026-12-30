@@ -504,6 +504,33 @@ form{display:flex;flex-direction:column;gap:9px}
 .ov-review-link{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;margin-top:9px;border-radius:14px;background:var(--card);color:var(--text);font-size:13px;font-weight:800;box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;transition:transform .12s ease-out}
 .ov-review-link:active{transform:scale(.98)}
 
+/* ───── v6.2 🌐 다국어 언어 선택 ───── */
+.lang-btn{margin-left:6px;display:inline-flex;align-items:center;gap:3px;min-height:34px;padding:0 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-strong);font-size:11.5px;font-weight:800;letter-spacing:0;white-space:nowrap;flex:0 0 auto;line-height:1;transition:transform .12s ease-out}
+.lang-btn:active{transform:scale(.95)}
+.lang-btn .lg-flag{font-size:13px;line-height:1}
+.lang-btn .glyph{width:12px;height:12px;vertical-align:0;opacity:.7}
+.lang-wrap{padding:2px 16px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
+.lang-title{font-size:19px;font-weight:800;letter-spacing:-.02em;padding:0 2px}
+.lang-sub{font-size:12px;color:var(--quiet);font-weight:600;margin:4px 2px 12px;line-height:1.45}
+.lang-list{display:flex;flex-direction:column;gap:8px}
+.lang-opt{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:0 12px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-align:left;transition:transform .12s ease-out,background .12s}
+.lang-opt:active{transform:scale(.98)}
+.lang-opt.on{background:var(--brand-soft);box-shadow:inset 0 0 0 1.5px var(--brand)}
+.lang-opt .lg-flag{font-size:22px;line-height:1;flex:0 0 auto}
+.lang-opt .lg-name{font-size:15px;font-weight:800;letter-spacing:-.01em;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lang-opt .lg-code{font-size:10.5px;font-weight:800;color:var(--quiet);background:var(--fill);padding:2px 7px;border-radius:999px;flex:0 0 auto}
+.lang-opt.on .lg-code{color:var(--brand-strong)}
+.lang-opt .lg-check{width:20px;height:20px;color:var(--brand-strong);visibility:hidden;flex:0 0 auto}
+.lang-opt.on .lg-check{visibility:visible}
+html:not([lang="ko"]) .flabel{flex:0 0 46px;width:46px;font-size:11px;letter-spacing:0}
+html:not([lang="ko"]) .fsub .flabel,html:not([lang="ko"]) .ov-cityrow .flabel{font-size:10px}
+.chips.plain{flex-wrap:wrap}
+html:not([lang="ko"]) body{word-break:normal;overflow-wrap:break-word}
+.proto-note span,.empty p,.ov-banner span,.geonote div{min-width:0}
+html:not([lang="ko"]) .facts > div,html:not([lang="ko"]) .ov-facts > div{grid-template-columns:62px minmax(0,1fr)}
+html:not([lang="ko"]) .cmp-table{grid-template-columns:84px repeat(var(--n),minmax(96px,1fr));min-width:calc(84px + var(--n) * 96px + (var(--n) - 1) * 6px)}
+.empty p{max-width:100%}
+
 /* ───── small phones (≤350) ───── */
 @media (max-width:350px){
   .chip{padding:0 11px;font-size:12.5px}
@@ -527,9 +554,15 @@ form{display:flex;flex-direction:column;gap:9px}
   .best-price{font-size:20px}
   .tabbtn{font-size:10.5px}
   .ov-cityrow{padding-left:10px}
+  html:not([lang="ko"]) .seg button{font-size:11px}
+  html:not([lang="ko"]) .flabel{flex-basis:42px;width:42px;font-size:10.5px}
+  html:not([lang="ko"]) .fsub .flabel,html:not([lang="ko"]) .ov-cityrow .flabel{font-size:9.5px}
+  html:not([lang="ko"]) .top-cnt{font-size:11px;padding:5px 9px}
+  html:not([lang="ko"]) .lang-btn{padding:0 7px;font-size:11px}
 }
 @media (max-width:330px){
   .tabbtn{font-size:10px;gap:1px}
+  html:not([lang="ko"]) .tabbtn{font-size:9.5px}
   .tabbar{padding-left:2px;padding-right:2px}
   .pb-row{grid-template-columns:58px minmax(0,1fr) auto;gap:4px}
 }
@@ -567,6 +600,7 @@ form{display:flex;flex-direction:column;gap:9px}
 <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="glyph-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="glyph-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
 <symbol id="glyph-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
 <symbol id="glyph-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13"/></symbol>
 <symbol id="glyph-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5V3z"/><path d="M9 8h6M9 12h6"/></symbol>
@@ -579,70 +613,73 @@ form{display:flex;flex-direction:column;gap:9px}
     <div class="brand" aria-hidden="true">마고비</div>
     <div class="brand-txt">
       <b>마고비</b>
-      <span>마사지비교앱</span>
+      <span data-i18n="app.sub">마사지비교앱</span>
     </div>
     <span class="top-cnt" id="topCnt">264곳 비교 중</span>
+    <button type="button" class="lang-btn" id="langBtn" data-act="lang-open" aria-label="언어 변경" data-i18n-aria="lang.btn.aria">
+      <span class="lg-flag" id="langBtnFlag" aria-hidden="true">🇰🇷</span><span id="langBtnCode">KO</span><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+    </button>
   </div>
   <div class="notice">
     <div class="notice-in">
       <svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>
-      <span>공개 웹 수집 데이터 · 2026-12-29 기준 (방문 전 가격 재확인)</span>
+      <span data-i18n="notice.data">공개 웹 수집 데이터 · 2026-12-29 기준 (방문 전 가격 재확인)</span>
     </div>
   </div>
 </header>
 
 <main>
   <!-- ══════════ TAB 1 : 최저가 ══════════ -->
-  <section id="tab-main" class="tab" role="tabpanel" aria-label="최저가">
+  <section id="tab-main" class="tab" role="tabpanel" aria-label="최저가" data-i18n-aria="tab.main">
     <div class="filters">
       <div class="searchrow">
         <div class="searchbar">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
-          <input id="searchInput" type="search" placeholder="매장·지역·플랫폼·코스 검색" autocomplete="off" enterkeyhint="search" aria-label="매장·지역·플랫폼·코스 검색">
-          <button type="button" class="search-clear" id="searchClear" data-act="clear-q" aria-label="검색어 지우기" hidden><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+          <input id="searchInput" type="search" placeholder="매장·지역·플랫폼·코스 검색" autocomplete="off" enterkeyhint="search" aria-label="매장·지역·플랫폼·코스 검색" data-i18n-ph="main.search.ph" data-i18n-aria="main.search.ph">
+          <button type="button" class="search-clear" id="searchClear" data-act="clear-q" aria-label="검색어 지우기" data-i18n-aria="search.clear" hidden><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
         </div>
-        <button type="button" class="chip near" id="nearBtn" data-act="nearby" aria-pressed="false" aria-label="내 주변 매장 보기 (GPS)">📍 내 주변</button>
+        <button type="button" class="chip near" id="nearBtn" data-act="nearby" aria-pressed="false" aria-label="내 주변 매장 보기 (GPS)" data-i18n-aria="main.near.aria">📍 내 주변</button>
       </div>
       <div class="radiusrow" id="radiusRow" hidden>
-        <div class="chips" id="radiusChips" role="group" aria-label="거리 반경 선택"></div>
+        <div class="chips" id="radiusChips" role="group" aria-label="거리 반경 선택" data-i18n-aria="main.radius.aria"></div>
       </div>
       <div class="geonote" id="geoNote" hidden role="status"></div>
       <div class="filtercard" id="filterCard">
         <div class="fgroup" id="regionGroup">
-          <span class="flabel" id="lblRegion">지역</span>
+          <span class="flabel" id="lblRegion" data-i18n="filter.region">지역</span>
           <div class="chips" id="regionChips" role="group" aria-labelledby="lblRegion"></div>
         </div>
         <div class="subarea" id="subareaRow" aria-hidden="true">
           <div class="fsub">
-            <span class="flabel" id="lblSub" aria-hidden="true">↳ 세부</span>
-            <div class="chips" id="subareaChips" role="group" aria-label="세부지역 선택"></div>
+            <span class="flabel" id="lblSub" aria-hidden="true" data-i18n="filter.sub">↳ 세부</span>
+            <div class="chips" id="subareaChips" role="group" aria-label="세부지역 선택" data-i18n-aria="filter.sub.aria"></div>
           </div>
         </div>
         <div class="hood" id="hoodRow" aria-hidden="true">
           <div class="fsub">
-            <span class="flabel" id="lblHood" aria-hidden="true">↳ 동네</span>
-            <div class="chips" id="hoodChips" role="group" aria-label="동네 선택"></div>
+            <span class="flabel" id="lblHood" aria-hidden="true" data-i18n="filter.hood">↳ 동네</span>
+            <div class="chips" id="hoodChips" role="group" aria-label="동네 선택" data-i18n-aria="filter.hood.aria"></div>
           </div>
         </div>
         <div class="fgroup" id="typeGroup">
-          <span class="flabel" id="lblType">유형</span>
+          <span class="flabel" id="lblType" data-i18n="filter.type">유형</span>
           <div class="chips" id="catChips" role="group" aria-labelledby="lblType"></div>
         </div>
         <div class="fgroup" id="condGroup">
-          <span class="flabel" id="lblCond">조건</span>
+          <span class="flabel" id="lblCond" data-i18n="filter.cond">조건</span>
           <div class="chips plain" role="group" aria-labelledby="lblCond">
             <button type="button" class="chip toggle" id="multiChip" data-act="multi" aria-pressed="false">
               <svg class="glyph" aria-hidden="true" style="width:15px;height:15px"><use href="#glyph-check"></use></svg>
-              멀티 비교만<span class="n" id="multiN">34</span>
+              <span data-i18n="cond.multi">멀티 비교만</span><span class="n" id="multiN">34</span>
             </button>
             <button type="button" class="chip toggle" id="reviewChip" data-act="reviewonly" aria-pressed="false">
               <svg class="glyph" aria-hidden="true" style="width:15px;height:15px"><use href="#glyph-star"></use></svg>
-              리뷰만<span class="n" id="reviewN">0</span>
+              <span data-i18n="cond.review">리뷰만</span><span class="n" id="reviewN">0</span>
             </button>
           </div>
         </div>
       </div>
-      <div class="seg" id="sortSeg" role="group" aria-label="정렬"></div>
+      <div class="seg" id="sortSeg" role="group" aria-label="정렬" data-i18n-aria="sort.aria"></div>
     </div>
     <div class="upd-row">
       <span class="upd">
@@ -653,183 +690,183 @@ form{display:flex;flex-direction:column;gap:9px}
     </div>
     <div class="shop-list" id="shopList"></div>
     <div class="more-wrap" id="mainMore"></div>
-    <p class="footnote">2026-12-29 공개 웹 페이지(마사지모아·마사지나라·마캉스·풀래·힐리·마맵 등)에서 확인한 공개 가격이에요. 정가는 할인 전 표시일 수 있고 일부 매장은 확인일이 오래됐을 수 있으니 방문 전에 다시 확인하세요. 050x 번호는 플랫폼 안심번호예요.</p>
+    <p class="footnote" data-i18n="foot.main">2026-12-29 공개 웹 페이지(마사지모아·마사지나라·마캉스·풀래·힐리·마맵 등)에서 확인한 공개 가격이에요. 정가는 할인 전 표시일 수 있고 일부 매장은 확인일이 오래됐을 수 있으니 방문 전에 다시 확인하세요. 050x 번호는 플랫폼 안심번호예요.</p>
   </section>
 
   <!-- ══════════ TAB 2 : 할인·특가 ══════════ -->
-  <section id="tab-deals" class="tab" role="tabpanel" aria-label="할인·특가" hidden>
+  <section id="tab-deals" class="tab" role="tabpanel" aria-label="할인·특가" data-i18n-aria="tab.deals" hidden>
     <div class="tab-head">
-      <h2>공개 할인가 · 특가</h2>
-      <p>플랫폼에 공개된 정가 대비 할인가와 주간·야간·첫방문 혜택을 모았어요</p>
+      <h2 data-i18n="deals.title">공개 할인가 · 특가</h2>
+      <p data-i18n="deals.p">플랫폼에 공개된 정가 대비 할인가와 주간·야간·첫방문 혜택을 모았어요</p>
       <span class="cd-pill">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>
-        공개 할인가 기준 · 방문 전 재확인
+        <span data-i18n="deals.pill">공개 할인가 기준 · 방문 전 재확인</span>
       </span>
     </div>
-    <div class="chips" id="dealChips" role="group" aria-label="혜택 유형"></div>
+    <div class="chips" id="dealChips" role="group" aria-label="혜택 유형" data-i18n-aria="deals.kinds.aria"></div>
     <div class="deal-list" id="dealList"></div>
     <div class="more-wrap" id="dealMore"></div>
-    <p class="footnote">공개된 정가·할인가는 각 플랫폼 페이지 표시 기준이에요. 오늘 하루만 유효한 한정 특가가 아니고, 일부는 정가(할인 전)나 오래된 확인일일 수 있으니 방문 전에 해당 플랫폼에서 다시 확인하세요.</p>
+    <p class="footnote" data-i18n="foot.deals">공개된 정가·할인가는 각 플랫폼 페이지 표시 기준이에요. 오늘 하루만 유효한 한정 특가가 아니고, 일부는 정가(할인 전)나 오래된 확인일일 수 있으니 방문 전에 해당 플랫폼에서 다시 확인하세요.</p>
   </section>
 
   <!-- ══════════ TAB 3 : 찜·비교 ══════════ -->
-  <section id="tab-fav" class="tab" role="tabpanel" aria-label="찜·비교" hidden>
+  <section id="tab-fav" class="tab" role="tabpanel" aria-label="찜·비교" data-i18n-aria="tab.fav" hidden>
     <div class="sec-head">
-      <h2>찜한 매장</h2>
+      <h2 data-i18n="fav.title">찜한 매장</h2>
       <span class="count" id="favCount">0</span>
     </div>
     <div class="fav-list" id="favList"></div>
     <div class="sec-head">
-      <h2>나란히 비교</h2>
+      <h2 data-i18n="fav.cmp.title">나란히 비교</h2>
       <span class="count" id="cmpCount">0/3</span>
-      <button class="link" data-act="cmp-clear" id="cmpClear" type="button" hidden>비교 비우기</button>
+      <button class="link" data-act="cmp-clear" id="cmpClear" type="button" data-i18n="fav.cmp.clear" hidden>비교 비우기</button>
     </div>
     <div id="cmpWrap"></div>
-    <p class="footnote">찜·비교 목록은 이 미니앱에 저장되어 다시 열어도 그대로 유지돼요.</p>
+    <p class="footnote" data-i18n="foot.fav">찜·비교 목록은 이 미니앱에 저장되어 다시 열어도 그대로 유지돼요.</p>
   </section>
 
   <!-- ══════════ TAB 4 : 알림·제보 ══════════ -->
-  <section id="tab-more" class="tab" role="tabpanel" aria-label="알림·제보" hidden>
+  <section id="tab-more" class="tab" role="tabpanel" aria-label="알림·제보" data-i18n-aria="tab.more" hidden>
     <div class="panel card">
-      <div class="seg seg2" id="moreSeg" role="tablist" aria-label="알림·제보 선택">
-        <button type="button" role="tab" data-act="more" data-sub="alert" class="on" aria-selected="true">최저가 알림</button>
-        <button type="button" role="tab" data-act="more" data-sub="report" aria-selected="false">가격 제보</button>
+      <div class="seg seg2" id="moreSeg" role="tablist" aria-label="알림·제보 선택" data-i18n-aria="more.seg.aria">
+        <button type="button" role="tab" data-act="more" data-sub="alert" class="on" aria-selected="true" data-i18n="more.alert">최저가 알림</button>
+        <button type="button" role="tab" data-act="more" data-sub="report" aria-selected="false" data-i18n="more.report">가격 제보</button>
       </div>
       <p class="proto-note">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>
-        <span>설정과 제보는 이 기기에만 저장돼요. 실제 푸시 알림 발송이나 운영팀 제보 접수는 이뤄지지 않아요.</span>
+        <span data-i18n="more.note">설정과 제보는 이 기기에만 저장돼요. 실제 푸시 알림 발송이나 운영팀 제보 접수는 이뤄지지 않아요.</span>
       </p>
 
       <div id="pane-alert">
         <form id="alertForm" novalidate>
           <div class="grid2">
             <div class="field">
-              <label for="alRegion">지역</label>
+              <label for="alRegion" data-i18n="filter.region">지역</label>
               <select id="alRegion"></select>
             </div>
             <div class="field">
-              <label for="alCat">유형</label>
+              <label for="alCat" data-i18n="filter.type">유형</label>
               <select id="alCat"></select>
             </div>
           </div>
           <div class="field">
-            <label for="alShop">매장</label>
+            <label for="alShop" data-i18n="more.shop">매장</label>
             <select id="alShop">
-              <option value="">전체 매장 (조건 내 최저가)</option>
+              <option value="" data-i18n="more.allshops">전체 매장 (조건 내 최저가)</option>
             </select>
           </div>
           <div class="field">
-            <label for="alTarget">목표가 (원)</label>
-            <input id="alTarget" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 45000">
+            <label for="alTarget" data-i18n="more.target">목표가 (원)</label>
+            <input id="alTarget" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 45000" data-i18n-ph="more.target.ph">
           </div>
           <p class="err" id="alErr" hidden></p>
-          <button class="btn primary block" type="submit">최저가 알림 설정</button>
+          <button class="btn primary block" type="submit" data-i18n="more.alert.submit">최저가 알림 설정</button>
         </form>
-        <div class="list-head"><h4>내 알림</h4><span class="n" id="alertCount">0</span></div>
+        <div class="list-head"><h4 data-i18n="more.my.alerts">내 알림</h4><span class="n" id="alertCount">0</span></div>
         <div id="alertList"></div>
       </div>
 
       <div id="pane-report" hidden>
         <form id="reportForm" novalidate>
           <div class="field">
-            <label for="rpType">제보 유형</label>
+            <label for="rpType" data-i18n="more.rp.type">제보 유형</label>
             <select id="rpType">
-              <option value="가격이 오래됐어요">가격이 오래됐어요 (시세와 다름)</option>
-              <option value="오늘만 하는 특가를 발견했어요">오늘만 하는 특가를 발견했어요</option>
-              <option value="가격 오류 같아요">가격 오류 같아요</option>
-              <option value="기타">기타</option>
+              <option value="가격이 오래됐어요" data-i18n="rp.type1.opt">가격이 오래됐어요 (시세와 다름)</option>
+              <option value="오늘만 하는 특가를 발견했어요" data-i18n="rp.type2">오늘만 하는 특가를 발견했어요</option>
+              <option value="가격 오류 같아요" data-i18n="rp.type3">가격 오류 같아요</option>
+              <option value="기타" data-i18n="rp.type4">기타</option>
             </select>
           </div>
           <div class="field">
-            <label for="rpShop">매장</label>
+            <label for="rpShop" data-i18n="more.shop">매장</label>
             <select id="rpShop"></select>
           </div>
           <div class="grid2">
             <div class="field">
-              <label for="rpPlat">플랫폼</label>
+              <label for="rpPlat" data-i18n="more.platform">플랫폼</label>
               <select id="rpPlat"></select>
             </div>
             <div class="field">
-              <label for="rpPrice">가격 (선택 · 원)</label>
-              <input id="rpPrice" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 39000">
+              <label for="rpPrice" data-i18n="more.price.opt">가격 (선택 · 원)</label>
+              <input id="rpPrice" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 39000" data-i18n-ph="more.price.ph">
             </div>
           </div>
           <div class="field">
-            <label for="rpMemo">내용 (선택)</label>
-            <textarea id="rpMemo" rows="2" placeholder="예: 마통에서 오늘만 타이 60분 39,000원 진행 중이에요"></textarea>
+            <label for="rpMemo" data-i18n="more.memo.opt">내용 (선택)</label>
+            <textarea id="rpMemo" rows="2" placeholder="예: 마통에서 오늘만 타이 60분 39,000원 진행 중이에요" data-i18n-ph="more.memo.ph"></textarea>
           </div>
           <p class="err" id="rpErr" hidden></p>
-          <button class="btn primary block" type="submit">제보 보내기</button>
+          <button class="btn primary block" type="submit" data-i18n="more.report.submit">제보 보내기</button>
         </form>
-        <div class="list-head"><h4>내 제보 내역</h4><span class="n" id="reportCount">0</span></div>
+        <div class="list-head"><h4 data-i18n="more.my.reports">내 제보 내역</h4><span class="n" id="reportCount">0</span></div>
         <div id="reportList"></div>
       </div>
     </div>
-    <p class="footnote">가격·영업시간은 2026-12-29 공개 웹 페이지 기준이에요. 일부 매장은 확인일이 오래됐거나 정가(할인 전) 표시일 수 있고, 050x 번호는 플랫폼 안심번호예요. 방문 전에 다시 확인하세요.</p>
+    <p class="footnote" data-i18n="foot.more">가격·영업시간은 2026-12-29 공개 웹 페이지 기준이에요. 일부 매장은 확인일이 오래됐거나 정가(할인 전) 표시일 수 있고, 050x 번호는 플랫폼 안심번호예요. 방문 전에 다시 확인하세요.</p>
   </section>
 
   <!-- ══════════ TAB 5 : 🌏 해외 (Google Maps 실제 데이터 · v6.1) ══════════ -->
-  <section id="tab-overseas" class="tab" role="tabpanel" aria-label="해외" hidden>
+  <section id="tab-overseas" class="tab" role="tabpanel" aria-label="해외" data-i18n-aria="tab.overseas" hidden>
     <div class="ov-banner" id="ovBanner">
       <svg class="glyph" aria-hidden="true"><use href="#glyph-globe"></use></svg>
-      <span><b>Google Maps 공개 정보 기준</b> · 2026-12-30 수집 · 가격은 현지/지도 확인</span>
+      <span data-i18n-html="ov.banner.html"><b>Google Maps 공개 정보 기준</b> · 2026-12-30 수집 · 가격은 현지/지도 확인</span>
     </div>
     <div class="searchrow">
       <div class="searchbar">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
-        <input id="ovSearchInput" type="search" placeholder="매장·도시·지역 검색" autocomplete="off" enterkeyhint="search" aria-label="해외 매장·도시·지역 검색">
-        <button type="button" class="search-clear" id="ovSearchClear" data-act="ov-clear-q" aria-label="검색어 지우기" hidden><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+        <input id="ovSearchInput" type="search" placeholder="매장·도시·지역 검색" autocomplete="off" enterkeyhint="search" aria-label="해외 매장·도시·지역 검색" data-i18n-ph="ov.search.ph" data-i18n-aria="ov.search.aria">
+        <button type="button" class="search-clear" id="ovSearchClear" data-act="ov-clear-q" aria-label="검색어 지우기" data-i18n-aria="search.clear" hidden><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
       </div>
     </div>
     <div class="filtercard" id="overseasFilterCard">
       <div class="fgroup">
-        <span class="flabel" id="lblOvCountry">국가</span>
+        <span class="flabel" id="lblOvCountry" data-i18n="ov.country">국가</span>
         <div class="chips" id="ovCountryChips" role="group" aria-labelledby="lblOvCountry"></div>
       </div>
       <div class="ov-cityrow" id="ovCityRow">
-        <span class="flabel" id="lblOvCity">↳ 도시</span>
+        <span class="flabel" id="lblOvCity" data-i18n="ov.city">↳ 도시</span>
         <div class="chips" id="ovCityChips" role="group" aria-labelledby="lblOvCity"></div>
       </div>
       <div class="fgroup">
-        <span class="flabel" id="lblOvKind">유형</span>
+        <span class="flabel" id="lblOvKind" data-i18n="filter.type">유형</span>
         <div class="chips plain" id="ovKindChips" role="group" aria-labelledby="lblOvKind"></div>
       </div>
     </div>
-    <div class="seg" id="ovSortSeg" role="group" aria-label="해외 정렬"></div>
+    <div class="seg" id="ovSortSeg" role="group" aria-label="해외 정렬" data-i18n-aria="ov.sort.aria"></div>
     <div class="upd-row">
       <span class="upd">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>
-        <span>Google Maps 평점·리뷰 기준</span>
+        <span data-i18n="ov.upd">Google Maps 평점·리뷰 기준</span>
       </span>
       <span class="cnt" id="ovCount">조건에 맞는 0곳</span>
     </div>
     <div class="shop-list" id="ovList"></div>
     <div class="more-wrap" id="ovMore"></div>
-    <p class="footnote">Google Maps 공개 정보(2026-12-30 수집) 기준이에요. 가격은 수집하지 않았어요 — 현지 가격은 구글 지도나 매장에 직접 확인하세요. 평점·리뷰 수는 Google Maps 표시 값 그대로예요.</p>
+    <p class="footnote" data-i18n="foot.ov">Google Maps 공개 정보(2026-12-30 수집) 기준이에요. 가격은 수집하지 않았어요 — 현지 가격은 구글 지도나 매장에 직접 확인하세요. 평점·리뷰 수는 Google Maps 표시 값 그대로예요.</p>
   </section>
 </main>
 
-<nav class="tabbar" role="tablist" aria-label="메인 탭">
+<nav class="tabbar" role="tablist" aria-label="메인 탭" data-i18n-aria="nav.aria">
   <button class="tabbtn on" type="button" role="tab" data-act="tab" data-tab="main" aria-selected="true">
     <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
-    <span>최저가</span>
+    <span data-i18n="tab.main">최저가</span>
   </button>
   <button class="tabbtn" type="button" role="tab" data-act="tab" data-tab="deals" aria-selected="false">
     <svg class="glyph" aria-hidden="true"><use href="#glyph-flame"></use></svg>
-    <span>할인·특가</span>
+    <span data-i18n="tab.deals">할인·특가</span>
   </button>
   <button class="tabbtn" type="button" role="tab" data-act="tab" data-tab="fav" aria-selected="false">
     <svg class="glyph" aria-hidden="true"><use href="#glyph-heart"></use></svg>
-    <span>찜·비교</span>
+    <span data-i18n="tab.fav">찜·비교</span>
     <span class="tbadge" id="favBadge" hidden>0</span>
   </button>
   <button class="tabbtn" type="button" role="tab" data-act="tab" data-tab="more" aria-selected="false">
     <svg class="glyph" aria-hidden="true"><use href="#glyph-bell"></use></svg>
-    <span>알림·제보</span>
+    <span data-i18n="tab.more">알림·제보</span>
   </button>
   <button class="tabbtn" type="button" role="tab" data-act="tab" data-tab="overseas" aria-selected="false">
     <svg class="glyph" aria-hidden="true"><use href="#glyph-globe"></use></svg>
-    <span>해외</span>
+    <span data-i18n="tab.overseas">해외</span>
   </button>
 </nav>
 
@@ -838,14 +875,14 @@ form{display:flex;flex-direction:column;gap:9px}
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName" aria-hidden="true">
   <div class="sheet-scroll" id="sheetScroll"></div>
   <div class="sheet-actions" id="sheetActions">
-    <a class="btn primary col" id="saOpen" href="#" target="_blank" rel="noopener noreferrer">최저가 플랫폼 열기</a>
-    <a class="btn secondary col" id="saCall" href="#">매장 전화</a>
-    <button class="btn ghost col" id="saCopy" data-act="copy-url" type="button" aria-label="최저가 플랫폼 주소 복사">
-      <span class="ba-t">주소 복사</span>
-      <span class="ba-s">붙여넣기해 열기</span>
+    <a class="btn primary col" id="saOpen" href="#" target="_blank" rel="noopener noreferrer" data-i18n="sheet.open">최저가 플랫폼 열기</a>
+    <a class="btn secondary col" id="saCall" href="#" data-i18n="sheet.call">매장 전화</a>
+    <button class="btn ghost col" id="saCopy" data-act="copy-url" type="button" aria-label="최저가 플랫폼 주소 복사" data-i18n-aria="copy.addr.aria">
+      <span class="ba-t" data-i18n="copy.addr">주소 복사</span>
+      <span class="ba-s" data-i18n="copy.paste">붙여넣기해 열기</span>
     </button>
     <button class="sheet-link" data-act="report-open" type="button">
-      <svg class="glyph" aria-hidden="true"><use href="#glyph-receipt"></use></svg>가격 제보하기
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-receipt"></use></svg><span data-i18n="sheet.report">가격 제보하기</span>
     </button>
   </div>
 </aside>
@@ -859,30 +896,45 @@ form{display:flex;flex-direction:column;gap:9px}
       <span class="ba-t">구글 지도 열기 <span aria-hidden="true">↗</span></span>
       <span class="ba-s" id="ovOpenMapSub">Google Maps</span>
     </a>
-    <button class="btn secondary col" id="ovCopyAddr" data-act="ov-copy-addr" type="button" aria-label="매장 주소 복사">
-      <span class="ba-t">주소 복사</span>
-      <span class="ba-s">붙여넣기해 열기</span>
+    <button class="btn secondary col" id="ovCopyAddr" data-act="ov-copy-addr" type="button" aria-label="매장 주소 복사" data-i18n-aria="copy.addr.store.aria">
+      <span class="ba-t" data-i18n="copy.addr">주소 복사</span>
+      <span class="ba-s" data-i18n="copy.paste">붙여넣기해 열기</span>
     </button>
+  </div>
+</aside>
+
+<!-- ══════════ v6.2 🌐 언어 선택 시트 ══════════ -->
+<div class="backdrop" id="langBackdrop" data-act="lang-close" aria-hidden="true"></div>
+
+<aside class="sheet lang-sheet" id="langSheet" role="dialog" aria-modal="true" aria-labelledby="langTitle" aria-hidden="true">
+  <div class="sheet-top">
+    <div class="handle"></div>
+    <button type="button" class="icon-btn sheet-close" data-act="lang-close" aria-label="닫기" data-i18n-aria="common.close"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+  </div>
+  <div class="lang-wrap">
+    <h2 class="lang-title" id="langTitle" data-i18n="lang.title">언어</h2>
+    <p class="lang-sub" data-i18n="lang.sub">원하는 언어를 고르면 화면이 바로 바뀌어요</p>
+    <div class="lang-list" id="langList" role="radiogroup" aria-labelledby="langTitle"></div>
   </div>
 </aside>
 
 <div class="modal" id="reportModal" aria-hidden="true">
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
-    <h3 id="rmTitle">가격 제보하기</h3>
+    <h3 id="rmTitle" data-i18n="report.title">가격 제보하기</h3>
     <p id="rmShop" class="rm-shop"></p>
-    <p>더 싼 가격이나 바뀐 가격을 알고 있나요? 이 기기에만 저장돼요.</p>
+    <p data-i18n="report.desc">더 싼 가격이나 바뀐 가격을 알고 있나요? 이 기기에만 저장돼요.</p>
     <div class="field">
-      <label for="rmPlat">플랫폼</label>
+      <label for="rmPlat" data-i18n="more.platform">플랫폼</label>
       <select id="rmPlat"></select>
     </div>
     <div class="field">
-      <label for="rmPrice">가격 (원)</label>
-      <input id="rmPrice" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 42000">
+      <label for="rmPrice" data-i18n="report.price">가격 (원)</label>
+      <input id="rmPrice" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 42000" data-i18n-ph="report.price.ph">
     </div>
     <p class="err" id="rmErr" hidden></p>
     <div class="modal-btns">
-      <button class="btn secondary" data-act="report-close" type="button">닫기</button>
-      <button class="btn primary" data-act="report-submit" type="button">제보 보내기</button>
+      <button class="btn secondary" data-act="report-close" type="button" data-i18n="common.close">닫기</button>
+      <button class="btn primary" data-act="report-submit" type="button" data-i18n="more.report.submit">제보 보내기</button>
     </div>
   </div>
 </div>
@@ -891,12 +943,12 @@ form{display:flex;flex-direction:column;gap:9px}
 
 <div class="copyfall" id="copyFall" role="dialog" aria-modal="true" aria-labelledby="copyFallTitle" hidden>
   <div class="copyfall-card">
-    <b id="copyFallTitle">주소를 직접 복사해 주세요</b>
-    <p>이 화면에서는 자동 복사가 막혀 있어요. 아래 주소를 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>
-    <input id="copyFallInput" type="text" readonly aria-label="복사할 주소">
+    <b id="copyFallTitle" data-i18n="copyfall.title">주소를 직접 복사해 주세요</b>
+    <p data-i18n="copyfall.desc">이 화면에서는 자동 복사가 막혀 있어요. 아래 주소를 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>
+    <input id="copyFallInput" type="text" readonly aria-label="복사할 주소" data-i18n-aria="copyfall.input.aria">
     <div class="copyfall-btns">
-      <button class="btn secondary" data-act="copy-fall-close" type="button">닫기</button>
-      <button class="btn primary" data-act="copy-fall-select" type="button">전체 선택</button>
+      <button class="btn secondary" data-act="copy-fall-close" type="button" data-i18n="common.close">닫기</button>
+      <button class="btn primary" data-act="copy-fall-select" type="button" data-i18n="copyfall.select">전체 선택</button>
     </div>
   </div>
 </div>
@@ -929,19 +981,614 @@ const CAT_ORDER = ['타이','베트남','중국','스웨디시','아로마','스
 const CAT_EMOJI = {'타이':'🇹🇭','베트남':'🇻🇳','중국':'🇨🇳','스웨디시':'🫧','아로마':'🌿','스포츠':'💪','발마사지':'👣','커플':'💞','크림':'🧴','왁싱':'✨','1인샵':'🏠'};
 /* 표시용 유형 이름 (v5.2) — 데이터 키는 '타이' 그대로 두고 화면에만 국적 이름 '태국'으로 통일 */
 const CAT_LABEL = {'타이':'태국'};
-const catLabel = k => CAT_LABEL[k] || k;
-const catText = s => String(s).split('·').map(t => catLabel(t.trim())).join('·');
-const SORTS = [ {k:'price',t:'최저가순'}, {k:'disc',t:'할인율순'}, {k:'plats',t:'플랫폼 수'}, {k:'review',t:'평점순'}, {k:'dist',t:'거리순'}, {k:'region',t:'지역순'} ];
+const SORTS = [ {k:'price',key:'sort.price'}, {k:'disc',key:'sort.disc'}, {k:'plats',key:'sort.plats'}, {k:'review',key:'sort.review'}, {k:'dist',key:'sort.dist'}, {k:'region',key:'sort.region'} ];
 const TABS = ['main','deals','fav','more','overseas'];
 
 const $  = (s, el) => (el || document).querySelector(s);
 const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
 const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-const won = n => fmt(n) + '원';
+const won = n => t('won', { n: fmt(n) });
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad2 = n => String(n).padStart(2, '0');
 const glyph = name => '<svg class="glyph" aria-hidden="true"><use href="#glyph-' + name + '"></use></svg>';
 const colOf = name => PLAT_COLOR[name] || '#868B94';
+
+/* ═════════════ v6.2 🌐 다국어 (한국어 · English · 日本語 · Tiếng Việt · ภาษาไทย · 中文) ═════════════ */
+const LANGS = ['ko', 'en', 'ja', 'vi', 'th', 'zh'];
+const LANG_META = {
+  ko: { flag: '🇰🇷', code: 'KO', name: '한국어', html: 'ko' },
+  en: { flag: '🇺🇸', code: 'EN', name: 'English', html: 'en' },
+  ja: { flag: '🇯🇵', code: 'JA', name: '日本語', html: 'ja' },
+  vi: { flag: '🇻🇳', code: 'VI', name: 'Tiếng Việt', html: 'vi' },
+  th: { flag: '🇹🇭', code: 'TH', name: 'ภาษาไทย', html: 'th' },
+  zh: { flag: '🇨🇳', code: 'ZH', name: '中文', html: 'zh-CN' }
+};
+let LANG = 'ko';
+const I18N_MISSING = [];
+/* 각 키 = [ko, en, ja, vi, th, zh] — ko 문구는 v6.1 과 100% 동일하게 유지 */
+const I18N_RAW = {
+  /* ── 앱 · 헤더 ── */
+  'app.title': ['마고비 · 마사지비교앱', 'Magobi · Massage Compare', 'マゴビ · マッサージ比較', 'Magobi · So sánh massage', 'มากบี · เปรียบเทียบร้านนวด', 'Magobi · 按摩比价'],
+  'app.sub': ['마사지비교앱', 'Massage Compare', 'マッサージ比較アプリ', 'So sánh massage', 'เปรียบเทียบร้านนวด', '按摩比价'],
+  'top.cnt': ['{n}곳 비교 중', 'Comparing {n}', '{n}件を比較中', 'So sánh {n} nơi', 'เทียบ {n} แห่ง', '比较 {n} 家'],
+  'notice.data': ['공개 웹 수집 데이터 · 2026-12-29 기준 (방문 전 가격 재확인)', 'Public web data · as of 2026-12-29 (recheck prices before visiting)', '公開ウェブ収集データ · 2026-12-29 基準（訪問前に価格を再確認）', 'Dữ liệu web công khai · 2026-12-29 (kiểm tra lại giá trước khi đến)', 'ข้อมูลเว็บสาธารณะ · ณ 2026-12-29 (ตรวจราคาอีกครั้งก่อนไป)', '公开网页采集数据 · 2026-12-29 为准（到店前请再确认价格）'],
+  'lang.btn.aria': ['언어 변경', 'Change language', '言語を変更', 'Đổi ngôn ngữ', 'เปลี่ยนภาษา', '切换语言'],
+  'lang.title': ['언어', 'Language', '言語', 'Ngôn ngữ', 'ภาษา', '语言'],
+  'lang.sub': ['원하는 언어를 고르면 화면이 바로 바뀌어요', 'Pick a language and the screen updates right away', '言語を選ぶと画面がすぐに切り替わります', 'Chọn ngôn ngữ là giao diện đổi ngay', 'เลือกภาษาแล้วหน้าจอเปลี่ยนทันที', '选择语言后界面立即切换'],
+  'won': ['{n}원', '₩{n}', '{n}ウォン', '{n} ₩', '{n} วอน', '{n}韩元'],
+  'common.all': ['전체', 'All', 'すべて', 'Tất cả', 'ทั้งหมด', '全部'],
+  'common.close': ['닫기', 'Close', '閉じる', 'Đóng', 'ปิด', '关闭'],
+  'common.unknown': ['잘 모르겠어요', 'Not sure', 'わからない', 'Không rõ', 'ไม่แน่ใจ', '不确定'],
+  'hours.24': ['24시간', '24 hours', '24時間', '24 giờ', '24 ชม.', '24小时'],
+  'bestnames.more': ['{names} 외 {n}곳', '{names} +{n} more', '{names} ほか{n}サイト', '{names} và {n} nơi khác', '{names} และอีก {n} แห่ง', '{names} 等 {n} 个'],
+  /* ── 탭 ── */
+  'tab.main': ['최저가', 'Lowest', '最安値', 'Rẻ nhất', 'ต่ำสุด', '最低价'],
+  'tab.deals': ['할인·특가', 'Deals', '割引', 'Ưu đãi', 'ดีล', '优惠'],
+  'tab.fav': ['찜·비교', 'Saved', '保存', 'Đã lưu', 'บันทึก', '收藏'],
+  'tab.more': ['알림·제보', 'Alerts', '通知', 'Thông báo', 'แจ้งเตือน', '提醒'],
+  'tab.overseas': ['해외', 'Overseas', '海外', 'Nước ngoài', 'ต่างประเทศ', '海外'],
+  'nav.aria': ['메인 탭', 'Main tabs', 'メインタブ', 'Thẻ chính', 'แท็บหลัก', '主标签'],
+  /* ── 최저가 탭 · 필터 ── */
+  'main.search.ph': ['매장·지역·플랫폼·코스 검색', 'Search shop, area, platform, course', '店舗・地域・サイト・コースを検索', 'Tìm quán · khu vực · nền tảng · gói', 'ค้นหาร้าน · พื้นที่ · แพลตฟอร์ม · คอร์ส', '搜索店铺·地区·平台·项目'],
+  'search.clear': ['검색어 지우기', 'Clear search', '検索語を消す', 'Xóa nội dung tìm', 'ล้างคำค้นหา', '清除搜索词'],
+  'main.near': ['📍 내 주변', '📍 Near me', '📍 近く', '📍 Gần tôi', '📍 ใกล้ฉัน', '📍 附近'],
+  'main.near.on': ['📍 내 주변 켜짐', '📍 Near me on', '📍 近く表示中', '📍 Đang bật gần tôi', '📍 เปิดใกล้ฉัน', '📍 附近已开启'],
+  'main.near.loading': ['📍 위치 확인 중…', '📍 Locating…', '📍 位置を確認中…', '📍 Đang định vị…', '📍 กำลังหาตำแหน่ง…', '📍 正在定位…'],
+  'main.near.aria': ['내 주변 매장 보기 (GPS)', 'Show shops near me (GPS)', '近くの店舗を表示（GPS）', 'Xem quán gần tôi (GPS)', 'ดูร้านใกล้ฉัน (GPS)', '查看附近店铺 (GPS)'],
+  'main.radius.aria': ['거리 반경 선택', 'Select distance radius', '距離範囲を選択', 'Chọn bán kính', 'เลือกรัศมีระยะทาง', '选择距离范围'],
+  'filter.region': ['지역', 'Area', '地域', 'Vùng', 'พื้นที่', '地区'],
+  'filter.sub': ['↳ 세부', '↳ Sub', '↳ 詳細', '↳ Khu', '↳ ย่อย', '↳ 细分'],
+  'filter.hood': ['↳ 동네', '↳ Town', '↳ 町名', '↳ Phường', '↳ แขวง', '↳ 街区'],
+  'filter.type': ['유형', 'Type', '種類', 'Loại', 'ประเภท', '类型'],
+  'filter.cond': ['조건', 'Filter', '条件', 'Lọc', 'กรอง', '筛选'],
+  'filter.sub.aria': ['세부지역 선택', 'Select district', '詳細地域を選択', 'Chọn khu vực nhỏ', 'เลือกพื้นที่ย่อย', '选择细分地区'],
+  'filter.hood.aria': ['동네 선택', 'Select neighborhood', '町名を選択', 'Chọn phường', 'เลือกแขวง', '选择街区'],
+  'cond.multi': ['멀티 비교만', 'Multi-platform only', '複数サイト比較のみ', 'Chỉ so sánh đa nền tảng', 'เฉพาะเทียบหลายแพลตฟอร์ม', '仅看多平台比价'],
+  'cond.review': ['리뷰만', 'Reviews only', 'レビューありのみ', 'Chỉ có đánh giá', 'เฉพาะมีรีวิว', '仅看有评价'],
+  'sort.aria': ['정렬', 'Sort', '並び替え', 'Sắp xếp', 'เรียงลำดับ', '排序'],
+  'sort.price': ['최저가순', 'Lowest', '最安値順', 'Giá rẻ', 'ราคาต่ำสุด', '最低价'],
+  'sort.disc': ['할인율순', 'Discount', '割引率順', 'Giảm giá', 'ลดมากสุด', '折扣率高'],
+  'sort.plats': ['플랫폼 수', 'Sites', 'サイト数', 'Nền tảng', 'แพลตฟอร์ม', '平台数'],
+  'sort.review': ['평점순', 'Rating', '評価順', 'Điểm cao', 'คะแนนสูง', '评分高'],
+  'sort.dist': ['거리순', 'Nearest', '距離順', 'Gần nhất', 'ใกล้สุด', '最近'],
+  'sort.region': ['지역순', 'Area', '地域順', 'Vùng', 'ตามพื้นที่', '按地区'],
+  'upd.src': ['{date} 공개 페이지 수집 · 출처 {urls}곳 · 가격 {recs}건 · 리뷰 {rev}곳', '{date} public pages · {urls} sources · {recs} prices · {rev} reviewed', '{date} 公開ページ収集 · 出典{urls}件 · 価格{recs}件 · レビュー{rev}件', '{date} trang công khai · {urls} nguồn · {recs} giá · {rev} có đánh giá', '{date} หน้าสาธารณะ · {urls} แหล่ง · ราคา {recs} · รีวิว {rev}', '{date} 公开页面 · 来源 {urls} · 价格 {recs} · 评价 {rev}'],
+  'foot.main': [
+    '2026-12-29 공개 웹 페이지(마사지모아·마사지나라·마캉스·풀래·힐리·마맵 등)에서 확인한 공개 가격이에요. 정가는 할인 전 표시일 수 있고 일부 매장은 확인일이 오래됐을 수 있으니 방문 전에 다시 확인하세요. 050x 번호는 플랫폼 안심번호예요.',
+    'Public prices checked on public web pages (MasaJiMoa, MasaJiNara, Mascance, Poolae, Healy, Mamap, etc.) as of 2026-12-29. List prices may be before discount and some shops were checked long ago, so please recheck before visiting. 050x numbers are platform privacy numbers.',
+    '2026-12-29 公開ウェブページ（マサジモア・マサジナラ・マカンス・プルレ・ヒリ・ママップ等）で確認した公開価格です。定価は割引前の表示の場合があり、確認日が古い店舗もありますので訪問前に再確認してください。050x 番号はプラットフォームの安全番号です。',
+    'Giá công khai được kiểm tra trên các trang web công khai (MasaJiMoa, MasaJiNara, Mascance, Poolae, Healy, Mamap...) tính đến 2026-12-29. Giá niêm yết có thể là giá trước giảm và một số quán đã lâu chưa kiểm tra, hãy xác nhận lại trước khi đến. Số 050x là số bảo mật của nền tảng.',
+    'ราคาสาธารณะที่ตรวจสอบจากหน้าเว็บสาธารณะ (MasaJiMoa, MasaJiNara, Mascance, Poolae, Healy, Mamap ฯลฯ) ณ 2026-12-29 ราคาปกติอาจเป็นราคาก่อนลดและบางร้านตรวจไว้นานแล้ว โปรดตรวจสอบอีกครั้งก่อนไป เบอร์ 050x เป็นเบอร์ปลอดภัยของแพลตฟอร์ม',
+    '2026-12-29 在公开网页（MasaJiMoa、MasaJiNara、Mascance、Poolae、Healy、Mamap 等）核实的公开价格。划线价可能是折扣前价格,部分店铺的核实日期较久,到店前请再次确认。050x 号码为平台隐私号码。'
+  ],
+  'main.count': ['조건에 맞는 {n}곳', '{n} places match', '条件に合う{n}件', '{n} nơi phù hợp', 'ตรงเงื่อนไข {n} แห่ง', '符合条件 {n} 家'],
+  'main.count.more': [' · {shown}곳 표시 중', ' · showing {shown}', ' · {shown}件表示中', ' · hiển thị {shown}', ' · แสดง {shown}', ' · 显示 {shown} 家'],
+  'list.more': ['더 보기 · {n}곳 더 ({shown} / {total})', 'Show more · {n} more ({shown} / {total})', 'もっと見る · あと{n}件 ({shown} / {total})', 'Xem thêm · {n} nơi nữa ({shown} / {total})', 'ดูเพิ่ม · อีก {n} แห่ง ({shown} / {total})', '查看更多 · 再看 {n} 家 ({shown} / {total})'],
+  'reset.filters': ['필터 초기화', 'Reset filters', 'フィルターをリセット', 'Xóa bộ lọc', 'ล้างตัวกรอง', '重置筛选'],
+  /* ── 할인·특가 탭 ── */
+  'deals.title': ['공개 할인가 · 특가', 'Public discounts · Deals', '公開割引価格・特価', 'Giá giảm công khai · Ưu đãi', 'ราคาลดสาธารณะ · ดีล', '公开折扣价·特价'],
+  'deals.p': ['플랫폼에 공개된 정가 대비 할인가와 주간·야간·첫방문 혜택을 모았어요', 'Discounts off list price and weekday, night and first-visit offers published by platforms', 'プラットフォームで公開されている定価からの割引価格と、平日・夜間・初回特典をまとめました', 'Tổng hợp giá giảm so với giá niêm yết và ưu đãi ngày thường, ban đêm, lần đầu công khai trên nền tảng', 'รวมราคาลดจากราคาปกติและสิทธิประโยชน์วันธรรมดา กลางคืน และลูกค้าใหม่ที่เผยแพร่บนแพลตฟอร์ม', '汇总各平台公开的原价折扣,以及平日·夜间·首次到店优惠'],
+  'deals.pill': ['공개 할인가 기준 · 방문 전 재확인', 'Based on public discounts · recheck before visiting', '公開割引価格基準 · 訪問前に再確認', 'Theo giá giảm công khai · xác nhận lại trước khi đến', 'อิงราคาลดสาธารณะ · ตรวจสอบอีกครั้งก่อนไป', '依据公开折扣价 · 到店前请再确认'],
+  'deals.kinds.aria': ['혜택 유형', 'Offer type', '特典タイプ', 'Loại ưu đãi', 'ประเภทสิทธิประโยชน์', '优惠类型'],
+  'deal.all': ['전체', 'All', 'すべて', 'Tất cả', 'ทั้งหมด', '全部'],
+  'deal.k40': ['40%↑', '40%↑', '40%↑', '≥40%', '40%↑', '40%↑'],
+  'deal.weekday': ['주간 할인', 'Weekday deals', '平日割引', 'Ưu đãi ngày thường', 'ลดวันธรรมดา', '平日优惠'],
+  'deal.night': ['야간 요금', 'Night rates', '夜間料金', 'Giá ban đêm', 'ราคากลางคืน', '夜间价格'],
+  'deal.first': ['첫방문·이벤트', 'First visit · Events', '初回・イベント', 'Lần đầu · Sự kiện', 'ลูกค้าใหม่ · อีเวนต์', '首次到店·活动'],
+  'deal.off.aria': ['정가 대비 {n}퍼센트 할인', '{n}% off list price', '定価比{n}%割引', 'Giảm {n}% so với giá niêm yết', 'ลด {n}% จากราคาปกติ', '比原价优惠 {n}%'],
+  'deal.off.lbl': ['할인', 'OFF', '割引', 'Giảm', 'ลด', '折扣'],
+  'deal.benefit.lbl': ['혜택', 'OFFER', '特典', 'Ưu đãi', 'สิทธิ', '优惠'],
+  'deal.firstvisit': ['첫방문', 'First visit', '初回', 'Lần đầu', 'ลูกค้าใหม่', '首次到店'],
+  'deal.event': ['이벤트', 'Event', 'イベント', 'Sự kiện', 'อีเวนต์', '活动'],
+  'deal.weekday.short': ['주간', 'Weekday', '平日', 'Ngày thường', 'วันธรรมดา', '平日'],
+  'deal.night.short': ['야간', 'Night', '夜間', 'Ban đêm', 'กลางคืน', '夜间'],
+  'deal.firstvisit.aria': ['첫방문 공개가', 'Public first-visit price', '初回公開価格', 'Giá công khai lần đầu', 'ราคาลูกค้าใหม่', '首次到店公开价'],
+  'deal.event.aria': ['이벤트 공개가', 'Public event price', 'イベント公開価格', 'Giá sự kiện công khai', 'ราคาอีเวนต์', '活动公开价'],
+  'deal.weekday.aria': ['주간 공개가', 'Public weekday price', '平日公開価格', 'Giá ngày thường công khai', 'ราคาวันธรรมดา', '平日公开价'],
+  'deal.card.aria': ['{name} {course} 할인가 상세 보기', '{name} {course} discount details', '{name} {course} 割引価格の詳細', 'Xem chi tiết giá giảm {name} {course}', 'ดูรายละเอียดราคาลด {name} {course}', '查看 {name} {course} 优惠价详情'],
+  'deals.empty.b': ['해당하는 할인 공개가가 없어요', 'No matching public discounts', '該当する割引公開価格がありません', 'Không có giá giảm công khai phù hợp', 'ไม่มีราคาลดสาธารณะที่ตรงเงื่อนไข', '没有符合条件的公开折扣价'],
+  'deals.empty.p': ['다른 유형을 골라 보세요.', 'Try another type.', '別のタイプを選んでください。', 'Hãy chọn loại khác.', 'ลองเลือกประเภทอื่น', '请选择其他类型。'],
+  'foot.deals': [
+    '공개된 정가·할인가는 각 플랫폼 페이지 표시 기준이에요. 오늘 하루만 유효한 한정 특가가 아니고, 일부는 정가(할인 전)나 오래된 확인일일 수 있으니 방문 전에 해당 플랫폼에서 다시 확인하세요.',
+    'List and discount prices follow what each platform page shows. They are not today-only flash deals, and some may be list price (before discount) or from an old check, so recheck on the platform before visiting.',
+    '公開されている定価・割引価格は各プラットフォームのページ表示に基づきます。本日限定の特価ではなく、定価（割引前）や確認日が古いものもありますので、訪問前に該当プラットフォームで再確認してください。',
+    'Giá niêm yết và giá giảm công khai theo hiển thị trên trang của từng nền tảng. Không phải ưu đãi chỉ có hôm nay, một số có thể là giá niêm yết (trước giảm) hoặc kiểm tra đã lâu, hãy xác nhận lại trên nền tảng trước khi đến.',
+    'ราคาปกติและราคาลดสาธารณะเป็นไปตามที่แสดงในหน้าแพลตฟอร์มแต่ละแห่ง ไม่ใช่ดีลจำกัดเฉพาะวันนี้ บางรายการอาจเป็นราคาปกติ (ก่อนลด) หรือตรวจไว้นานแล้ว โปรดตรวจสอบกับแพลตฟอร์มอีกครั้งก่อนไป',
+    '公开的原价·折扣价以各平台页面显示为准。并非仅限今日的特价,部分可能是原价(折扣前)或核实日期较久,到店前请在该平台再次确认。'
+  ],
+  /* ── 찜·비교 탭 ── */
+  'fav.title': ['찜한 매장', 'Saved shops', 'お気に入り店舗', 'Quán yêu thích', 'ร้านที่บันทึก', '收藏的店铺'],
+  'fav.cmp.title': ['나란히 비교', 'Compare side by side', '並べて比較', 'So sánh cạnh nhau', 'เทียบเคียง', '并排比较'],
+  'fav.cmp.clear': ['비교 비우기', 'Clear comparison', '比較をクリア', 'Xóa so sánh', 'ล้างการเทียบ', '清空比较'],
+  'fav.empty.b': ['아직 찜한 매장이 없어요', 'No saved shops yet', 'まだお気に入りの店舗がありません', 'Chưa có quán yêu thích nào', 'ยังไม่มีร้านที่บันทึก', '还没有收藏的店铺'],
+  'fav.empty.p': ['최저가 탭에서 하트를 눌러 마음에 드는 매장을 담아 보세요.', 'Tap the heart on the Lowest tab to save shops you like.', '最安値タブでハートを押して、気になる店舗を保存しましょう。', 'Nhấn trái tim ở thẻ Rẻ nhất để lưu quán bạn thích.', 'แตะหัวใจในแท็บต่ำสุดเพื่อบันทึกร้านที่ชอบ', '在最低价标签点击爱心即可收藏喜欢的店铺。'],
+  'fav.goto.main': ['최저가 보러 가기', 'Go to Lowest', '最安値を見る', 'Xem giá thấp nhất', 'ไปที่ราคาต่ำสุด', '去看最低价'],
+  'fav.cmp.empty.b': ['비교할 매장이 없어요', 'No shops to compare', '比較する店舗がありません', 'Chưa có quán để so sánh', 'ยังไม่มีร้านที่จะเทียบ', '没有可比较的店铺'],
+  'fav.cmp.empty.p': [
+    '찜한 매장이나 최저가 탭에서 ‘비교 담기’를 눌러<br>2~3곳을 나란히 놓고 비교해 보세요.',
+    'Tap "Add to compare" on saved shops or the Lowest tab<br>to line up 2–3 shops side by side.',
+    'お気に入りや最安値タブで「比較に追加」を押し<br>2〜3店舗を並べて比較できます。',
+    'Nhấn "Thêm so sánh" ở quán yêu thích hoặc thẻ Rẻ nhất<br>để đặt 2–3 quán cạnh nhau và so sánh.',
+    'แตะ "เพิ่มเทียบ" ในร้านที่บันทึกหรือแท็บต่ำสุด<br>เพื่อวาง 2–3 ร้านเทียบกัน',
+    '在收藏的店铺或最低价标签点击“加入比较”<br>将 2~3 家并排比较。'
+  ],
+  'fav.row.low': ['최저 {price}', 'from {price}', '最安 {price}', 'từ {price}', 'เริ่ม {price}', '最低 {price}'],
+  'cmp.row.min': ['최저가', 'Lowest price', '最安値', 'Giá thấp nhất', 'ราคาต่ำสุด', '最低价'],
+  'cmp.row.plat': ['최저가 플랫폼', 'Best platform', '最安サイト', 'Nền tảng rẻ nhất', 'แพลตฟอร์มต่ำสุด', '最低价平台'],
+  'cmp.row.plats': ['플랫폼 수', 'Platforms', 'サイト数', 'Số nền tảng', 'จำนวนแพลตฟอร์ม', '平台数'],
+  'cmp.row.save': ['최고가 대비', 'vs. highest', '最高価格比', 'So với giá cao nhất', 'เทียบราคาสูงสุด', '较最高价'],
+  'cmp.row.disc': ['최대 할인율', 'Max discount', '最大割引率', 'Giảm tối đa', 'ส่วนลดสูงสุด', '最大折扣率'],
+  'cmp.row.price': ['공개 가격', 'Public prices', '公開価格', 'Giá công khai', 'ราคาสาธารณะ', '公开价格'],
+  'cmp.row.course': ['최저가 코스', 'Cheapest course', '最安コース', 'Gói rẻ nhất', 'คอร์สต่ำสุด', '最低价项目'],
+  'cmp.row.area': ['지역·상권', 'Area', '地域・商圏', 'Khu vực', 'พื้นที่', '地区·商圈'],
+  'cmp.row.hours': ['영업시간', 'Hours', '営業時間', 'Giờ mở cửa', 'เวลาเปิด', '营业时间'],
+  'cmp.plats.n': ['{n}곳', '{n}', '{n}サイト', '{n} nơi', '{n} แห่ง', '{n} 个'],
+  'cmp.recs.n': ['{n}건', '{n}', '{n}件', '{n} mục', '{n} รายการ', '{n} 条'],
+  'cmp.hint.scroll': ['3곳을 비교하면 표를 좌우로 넘겨서 볼 수 있어요.', 'With 3 shops, swipe the table sideways.', '3店舗を比較すると表を左右にスクロールできます。', 'So sánh 3 quán thì có thể vuốt bảng sang ngang.', 'เทียบ 3 ร้านแล้วเลื่อนตารางซ้ายขวาได้', '比较 3 家时可左右滑动表格查看。'],
+  'cmp.hint.note': ['최저가·최고가 대비·할인율은 각 매장의 공개 가격 기록 기준이에요(단독 선택 불가 옵션 제외).', 'Lowest price, savings vs. highest and discount are based on each shop\'s public price records (excluding unavailable add-on options).', '最安値・最高価格比・割引率は各店舗の公開価格記録に基づきます（単独選択不可のオプションは除外）。', 'Giá thấp nhất · so với giá cao nhất · mức giảm dựa trên bản ghi giá công khai của từng quán (trừ tùy chọn không thể chọn riêng).', 'ราคาต่ำสุด · เทียบราคาสูงสุด · ส่วนลด อิงจากบันทึกราคาสาธารณะของแต่ละร้าน (ไม่รวมตัวเลือกที่เลือกเดี่ยวไม่ได้)', '最低价·较最高价·折扣率以各店铺公开价格记录为准(不含不可单独选择的选项)。'],
+  'cmp.remove.aria': ['{name} 비교에서 빼기', 'Remove {name} from comparison', '{name} を比較から外す', 'Bỏ {name} khỏi so sánh', 'เอา {name} ออกจากรายการเทียบ', '将 {name} 移出比较'],
+  'foot.fav': ['찜·비교 목록은 이 미니앱에 저장되어 다시 열어도 그대로 유지돼요.', 'Saved and compared shops stay stored in this app, even after you reopen it.', 'お気に入り・比較リストはこのアプリに保存され、開き直してもそのまま残ります。', 'Danh sách yêu thích · so sánh được lưu trong ứng dụng này, mở lại vẫn giữ nguyên.', 'รายการบันทึก · เทียบถูกบันทึกในแอปนี้ เปิดใหม่ก็ยังอยู่', '收藏·比较列表保存在此应用中,再次打开也会保留。'],
+  /* ── 알림·제보 탭 ── */
+  'more.alert': ['최저가 알림', 'Price alerts', '最安値通知', 'Thông báo giá thấp nhất', 'แจ้งเตือนราคาต่ำสุด', '最低价提醒'],
+  'more.report': ['가격 제보', 'Report a price', '価格報告', 'Báo giá', 'รายงานราคา', '价格举报'],
+  'more.seg.aria': ['알림·제보 선택', 'Alerts and reports', '通知・報告の選択', 'Chọn thông báo · báo giá', 'เลือกแจ้งเตือน · รายงาน', '选择提醒或举报'],
+  'more.note': ['설정과 제보는 이 기기에만 저장돼요. 실제 푸시 알림 발송이나 운영팀 제보 접수는 이뤄지지 않아요.', 'Settings and reports are saved only on this device. No real push notifications are sent and no operations team receives reports.', '設定と報告はこの端末にのみ保存されます。実際のプッシュ通知の送信や運営チームへの報告受付は行われません。', 'Cài đặt và báo cáo chỉ lưu trên thiết bị này. Không có thông báo đẩy thật sự hay đội ngũ vận hành tiếp nhận báo cáo.', 'การตั้งค่าและรายงานบันทึกเฉพาะในอุปกรณ์นี้ ไม่มีการส่งแจ้งเตือนพุชจริงหรือทีมดูแลรับรายงาน', '设置和举报仅保存在此设备上。不会发送真正的推送通知,也不会有运营团队接收举报。'],
+  'more.shop': ['매장', 'Shop', '店舗', 'Quán', 'ร้าน', '店铺'],
+  'more.target': ['목표가 (원)', 'Target price (KRW)', '目標価格（ウォン）', 'Giá mục tiêu (KRW)', 'ราคาเป้าหมาย (วอน)', '目标价 (韩元)'],
+  'more.target.ph': ['예: 45000', 'e.g. 45000', '例: 45000', 'VD: 45000', 'เช่น 45000', '例: 45000'],
+  'more.allshops': ['전체 매장 (조건 내 최저가)', 'All shops (lowest within filters)', '全店舗（条件内の最安）', 'Tất cả quán (rẻ nhất trong điều kiện)', 'ทุกร้าน (ต่ำสุดตามเงื่อนไข)', '全部店铺 (条件下最低价)'],
+  'more.alert.submit': ['최저가 알림 설정', 'Set price alert', '最安値通知を設定', 'Đặt thông báo giá thấp nhất', 'ตั้งแจ้งเตือนราคาต่ำสุด', '设置最低价提醒'],
+  'more.my.alerts': ['내 알림', 'My alerts', 'マイ通知', 'Thông báo của tôi', 'การแจ้งเตือนของฉัน', '我的提醒'],
+  'more.rp.type': ['제보 유형', 'Report type', '報告タイプ', 'Loại báo cáo', 'ประเภทรายงาน', '举报类型'],
+  'rp.type1': ['가격이 오래됐어요', 'The price is outdated', '価格が古い', 'Giá đã cũ', 'ราคาเก่าแล้ว', '价格已过时'],
+  'rp.type1.opt': ['가격이 오래됐어요 (시세와 다름)', 'The price is outdated (differs from current)', '価格が古い（相場と違う）', 'Giá đã cũ (khác giá hiện tại)', 'ราคาเก่าแล้ว (ไม่ตรงกับปัจจุบัน)', '价格已过时 (与行情不符)'],
+  'rp.type2': ['오늘만 하는 특가를 발견했어요', 'Found a today-only deal', '今日限定の特価を見つけました', 'Tìm thấy ưu đãi chỉ hôm nay', 'พบดีลพิเศษเฉพาะวันนี้', '发现了仅限今日的特价'],
+  'rp.type3': ['가격 오류 같아요', 'Looks like a price error', '価格の誤りのようです', 'Có vẻ giá bị sai', 'ดูเหมือนราคาผิดพลาด', '价格似乎有误'],
+  'rp.type4': ['기타', 'Other', 'その他', 'Khác', 'อื่นๆ', '其他'],
+  'more.platform': ['플랫폼', 'Platform', 'プラットフォーム', 'Nền tảng', 'แพลตฟอร์ม', '平台'],
+  'more.price.opt': ['가격 (선택 · 원)', 'Price (optional · KRW)', '価格（任意・ウォン）', 'Giá (tùy chọn · KRW)', 'ราคา (ไม่บังคับ · วอน)', '价格 (选填 · 韩元)'],
+  'more.price.ph': ['예: 39000', 'e.g. 39000', '例: 39000', 'VD: 39000', 'เช่น 39000', '例: 39000'],
+  'more.memo.opt': ['내용 (선택)', 'Details (optional)', '内容（任意）', 'Nội dung (tùy chọn)', 'รายละเอียด (ไม่บังคับ)', '内容 (选填)'],
+  'more.memo.ph': ['예: 마통에서 오늘만 타이 60분 39,000원 진행 중이에요', 'e.g. Matong has a Thai 60-min for 39,000 KRW today only', '例: マトンで今日限定タイ60分39,000ウォンを実施中です', 'VD: Matong đang có Thái 60 phút 39.000 KRW chỉ hôm nay', 'เช่น Matong มีไทย 60 นาที 39,000 วอน เฉพาะวันนี้', '例: Matong 今天仅限泰式 60 分钟 39,000 韩元'],
+  'more.report.submit': ['제보 보내기', 'Send report', '報告を送る', 'Gửi báo cáo', 'ส่งรายงาน', '提交举报'],
+  'more.my.reports': ['내 제보 내역', 'My reports', 'マイ報告履歴', 'Báo cáo của tôi', 'ประวัติรายงานของฉัน', '我的举报记录'],
+  'report.price': ['가격 (원)', 'Price (KRW)', '価格（ウォン）', 'Giá (KRW)', 'ราคา (วอน)', '价格 (韩元)'],
+  'report.price.ph': ['예: 42000', 'e.g. 42000', '例: 42000', 'VD: 42000', 'เช่น 42000', '例: 42000'],
+  'report.title': ['가격 제보하기', 'Report a price', '価格を報告', 'Báo cáo giá', 'รายงานราคา', '举报价格'],
+  'report.desc': ['더 싼 가격이나 바뀐 가격을 알고 있나요? 이 기기에만 저장돼요.', 'Know a cheaper or changed price? It is saved only on this device.', 'もっと安い価格や変わった価格をご存じですか？この端末にのみ保存されます。', 'Bạn biết giá rẻ hơn hoặc giá đã thay đổi? Chỉ lưu trên thiết bị này.', 'รู้ราคาที่ถูกกว่าหรือราคาที่เปลี่ยนไปไหม? บันทึกเฉพาะในอุปกรณ์นี้', '知道更便宜或已变动的价格吗?仅保存在此设备上。'],
+  'report.type.quick': ['가격 오류·변동 제보', 'Price error / change report', '価格の誤り・変動の報告', 'Báo giá sai · thay đổi', 'รายงานราคาผิด · เปลี่ยนแปลง', '价格错误·变动举报'],
+  'report.memo.quick': ['상세 화면에서 제보', 'Report from detail screen', '詳細画面から報告', 'Báo từ màn hình chi tiết', 'รายงานจากหน้ารายละเอียด', '从详情页举报'],
+  'alerts.empty': ['아직 설정한 알림이 없어요.<br>지역·유형·목표가를 정해 두면 현재 최저가와 비교해 보여 드려요.', 'No alerts set yet.<br>Set an area, type and target price to compare with the current lowest price.', 'まだ設定した通知がありません。<br>地域・タイプ・目標価格を決めると現在の最安値と比べて表示します。', 'Chưa có thông báo nào.<br>Đặt khu vực · loại · giá mục tiêu để so sánh với giá thấp nhất hiện tại.', 'ยังไม่ได้ตั้งการแจ้งเตือน<br>ตั้งพื้นที่ · ประเภท · ราคาเป้าหมายเพื่อเทียบกับราคาต่ำสุดปัจจุบัน', '还没有设置提醒。<br>设置地区·类型·目标价后,会与当前最低价对比显示。'],
+  'reports.empty': ['아직 접수된 제보가 없어요.<br>다른 앱에서 본 가격이나 오늘만 하는 특가를 알려 주세요.', 'No reports yet.<br>Tell us a price you saw in another app or a today-only deal.', 'まだ報告がありません。<br>他のアプリで見た価格や今日限定の特価を教えてください。', 'Chưa có báo cáo nào.<br>Hãy cho biết giá bạn thấy ở ứng dụng khác hoặc ưu đãi chỉ hôm nay.', 'ยังไม่มีรายงาน<br>บอกราคาที่เห็นในแอปอื่นหรือดีลเฉพาะวันนี้', '还没有举报记录。<br>请告知在其他应用看到的价格或仅限今日的特价。'],
+  'alert.allshops': ['전체 매장', 'All shops', '全店舗', 'Tất cả quán', 'ทุกร้าน', '全部店铺'],
+  'alert.nomatch': ['조건에 맞는 매장이 없어요', 'No shop matches these conditions', '条件に合う店舗がありません', 'Không có quán phù hợp điều kiện', 'ไม่มีร้านที่ตรงเงื่อนไข', '没有符合条件的店铺'],
+  'alert.met': ['🎯 조건 충족 — 지금 {shop} {price}', '🎯 Target met — now {shop} {price}', '🎯 条件達成 — 現在 {shop} {price}', '🎯 Đạt điều kiện — hiện {shop} {price}', '🎯 ตรงเงื่อนไข — ตอนนี้ {shop} {price}', '🎯 已达标 — 现在 {shop} {price}'],
+  'alert.now': ['현재 최저 {price} · {shop} · 목표까지 {gap}', 'Current lowest {price} · {shop} · {gap} to go', '現在最安 {price} · {shop} · 目標まで {gap}', 'Thấp nhất hiện tại {price} · {shop} · còn cách mục tiêu {gap}', 'ต่ำสุดตอนนี้ {price} · {shop} · อีก {gap} ถึงเป้า', '当前最低 {price} · {shop} · 距目标还差 {gap}'],
+  'alert.off': ['알림 꺼짐 · ', 'Alert off · ', '通知オフ · ', 'Tắt thông báo · ', 'ปิดแจ้งเตือน · ', '提醒已关闭 · '],
+  'alert.title.le': ['{price} 이하', '≤ {price}', '{price} 以下', 'dưới {price}', 'ไม่เกิน {price}', '{price} 以下'],
+  'alert.toggle.aria': ['알림 켜기 끄기', 'Toggle alert', '通知をオン・オフ', 'Bật tắt thông báo', 'เปิดปิดแจ้งเตือน', '开关提醒'],
+  'alert.del.aria': ['알림 삭제', 'Delete alert', '通知を削除', 'Xóa thông báo', 'ลบการแจ้งเตือน', '删除提醒'],
+  'report.del.aria': ['제보 삭제', 'Delete report', '報告を削除', 'Xóa báo cáo', 'ลบรายงาน', '删除举报'],
+  'report.saved': ['{time} 저장 · 이 기기에만 보관', 'Saved {time} · this device only', '{time} 保存 · この端末のみ', 'Đã lưu {time} · chỉ trên thiết bị này', 'บันทึก {time} · เฉพาะอุปกรณ์นี้', '{time} 已保存 · 仅存本设备'],
+  'foot.more': [
+    '가격·영업시간은 2026-12-29 공개 웹 페이지 기준이에요. 일부 매장은 확인일이 오래됐거나 정가(할인 전) 표시일 수 있고, 050x 번호는 플랫폼 안심번호예요. 방문 전에 다시 확인하세요.',
+    'Prices and hours are from public web pages as of 2026-12-29. Some shops were checked long ago or show list price (before discount), and 050x numbers are platform privacy numbers. Please recheck before visiting.',
+    '価格・営業時間は 2026-12-29 の公開ウェブページ基準です。確認日が古い店舗や定価（割引前）表示の場合があり、050x 番号はプラットフォームの安全番号です。訪問前に再確認してください。',
+    'Giá và giờ mở cửa theo trang web công khai tính đến 2026-12-29. Một số quán đã lâu chưa kiểm tra hoặc hiển thị giá niêm yết (trước giảm), số 050x là số bảo mật của nền tảng. Hãy xác nhận lại trước khi đến.',
+    'ราคาและเวลาเปิดเป็นไปตามหน้าเว็บสาธารณะ ณ 2026-12-29 บางร้านตรวจไว้นานแล้วหรือแสดงราคาปกติ (ก่อนลด) เบอร์ 050x เป็นเบอร์ปลอดภัยของแพลตฟอร์ม โปรดตรวจสอบอีกครั้งก่อนไป',
+    '价格·营业时间以 2026-12-29 公开网页为准。部分店铺核实日期较久或显示原价(折扣前),050x 号码为平台隐私号码。到店前请再次确认。'
+  ],
+  /* ── 내 주변 (GPS) ── */
+  'geo.err.default': ['위치 정보를 가져오지 못했어요.', 'Could not get your location.', '位置情報を取得できませんでした。', 'Không lấy được thông tin vị trí.', 'ไม่สามารถรับข้อมูลตำแหน่งได้', '无法获取位置信息。'],
+  'geo.err.1': ['위치 권한이 거부되어 있어요.', 'Location permission is denied.', '位置情報の権限が拒否されています。', 'Quyền vị trí đã bị từ chối.', 'สิทธิ์ตำแหน่งถูกปฏิเสธ', '位置权限已被拒绝。'],
+  'geo.err.2': ['현재 위치를 확인할 수 없어요.', 'Current location is unavailable.', '現在地を確認できません。', 'Không xác định được vị trí hiện tại.', 'ไม่สามารถระบุตำแหน่งปัจจุบันได้', '无法确定当前位置。'],
+  'geo.err.3': ['위치 확인 시간이 초과됐어요.', 'Location request timed out.', '位置の確認がタイムアウトしました。', 'Hết thời gian xác định vị trí.', 'หมดเวลาการหาตำแหน่ง', '定位超时。'],
+  'geo.err.unsupported': ['이 브라우저에서는 위치 기능을 쓸 수 없어요.', 'Location is not available in this browser.', 'このブラウザでは位置機能を使えません。', 'Trình duyệt này không hỗ trợ vị trí.', 'เบราว์เซอร์นี้ใช้ตำแหน่งไม่ได้', '此浏览器无法使用定位功能。'],
+  'geo.err.denied.req': ['위치 권한을 요청할 수 없어요.', 'Could not request location permission.', '位置情報の権限を要求できません。', 'Không thể yêu cầu quyền vị trí.', 'ไม่สามารถขอสิทธิ์ตำแหน่งได้', '无法请求位置权限。'],
+  'geo.fail.title': ['위치 정보를 가져올 수 없어요.', 'Cannot get your location.', '位置情報を取得できません。', 'Không lấy được thông tin vị trí.', 'รับข้อมูลตำแหน่งไม่ได้', '无法获取位置信息。'],
+  'geo.fail.small': [
+    '① 아래 <b>시·도 → 시·구 → 동네</b> 필터로 직접 골라 보세요. ② 피클 미니앱 화면에서는 위치 권한이 막힐 수 있어요 — <b>정식 웹앱(크롬)</b>에서 주소를 열면 GPS를 사용할 수 있어요.',
+    '① Or pick directly with the <b>province → city/district → neighborhood</b> filters below. ② Location permission may be blocked inside the Pickle mini-app — open the address in the <b>web app (Chrome)</b> to use GPS.',
+    '① 下の <b>地域 → 市・区 → 町名</b> フィルターで直接選んでください。② Pickle ミニアプリ画面では位置権限がブロックされる場合があります — <b>正式ウェブアプリ（Chrome）</b>で住所を開くと GPS が使えます。',
+    '① Hãy tự chọn bằng bộ lọc <b>tỉnh/thành → quận → phường</b> bên dưới. ② Quyền vị trí có thể bị chặn trong ứng dụng Pickle — mở địa chỉ bằng <b>ứng dụng web (Chrome)</b> để dùng GPS.',
+    '① เลือกเองด้วยตัวกรอง <b>จังหวัด → เมือง/เขต → แขวง</b> ด้านล่าง ② ในแอป Pickle สิทธิ์ตำแหน่งอาจถูกบล็อก — เปิดที่อยู่ใน <b>เว็บแอป (Chrome)</b> เพื่อใช้ GPS',
+    '① 请用下方 <b>道·市 → 市·区 → 街区</b> 筛选器直接选择。② 在 Pickle 迷你应用里定位权限可能被拦截 — 用<b>网页版 (Chrome)</b>打开地址即可使用 GPS。'
+  ],
+  'geo.fail.toast': ['위치를 확인할 수 없어요 — 시·도 → 시·구 → 동네 필터를 이용해 주세요', 'Could not get your location — use the province → city/district → neighborhood filters', '位置を確認できません — 地域 → 市・区 → 町名フィルターをご利用ください', 'Không xác định được vị trí — hãy dùng bộ lọc tỉnh/thành → quận → phường', 'หาตำแหน่งไม่ได้ — โปรดใช้ตัวกรองจังหวัด → เมือง/เขต → แขวง', '无法确认位置 — 请使用 道·市 → 市·区 → 街区 筛选器'],
+  'geo.ok.toast': ['현재 위치 기준 거리순으로 정렬했어요 · 3km 내 {n3}곳{tail}', 'Sorted by distance from your location · {n3} within 3km{tail}', '現在地からの距離順に並べました · 3km圏内 {n3}件{tail}', 'Đã sắp xếp theo khoảng cách từ vị trí hiện tại · trong 3km có {n3} nơi{tail}', 'เรียงตามระยะทางจากตำแหน่งปัจจุบัน · ใน 3 กม. มี {n3} แห่ง{tail}', '已按当前位置的距离排序 · 3km 内 {n3} 家{tail}'],
+  'geo.no.coords.tail': [' (좌표 없는 {n}곳은 맨 뒤)', ' ({n} without coordinates at the end)', '（座標なし{n}件は末尾）', ' ({n} nơi không có tọa độ ở cuối)', ' ({n} แห่งไม่มีพิกัดอยู่ท้ายสุด)', ' (无坐标的 {n} 家排在最后)'],
+  /* ── 복사 · 토스트 · 오류 ── */
+  'copy.toast': ['주소를 복사했어요 — 브라우저에 붙여넣기해 열어 주세요!', 'Address copied — paste it into your browser to open!', '住所をコピーしました — ブラウザに貼り付けて開いてください！', 'Đã sao chép địa chỉ — hãy dán vào trình duyệt để mở!', 'คัดลอกที่อยู่แล้ว — วางในเบราว์เซอร์เพื่อเปิด!', '地址已复制 — 请粘贴到浏览器中打开！'],
+  'copy.addr': ['주소 복사', 'Copy address', '住所をコピー', 'Sao chép địa chỉ', 'คัดลอกที่อยู่', '复制地址'],
+  'copy.paste': ['붙여넣기해 열기', 'Paste to open', '貼り付けて開く', 'Dán để mở', 'วางเพื่อเปิด', '粘贴后打开'],
+  'copy.addr.aria': ['최저가 플랫폼 주소 복사', 'Copy lowest platform address', '最安サイトの住所をコピー', 'Sao chép địa chỉ nền tảng rẻ nhất', 'คัดลอกที่อยู่แพลตฟอร์มต่ำสุด', '复制最低价平台地址'],
+  'copy.addr.store.aria': ['매장 주소 복사', 'Copy shop address', '店舗の住所をコピー', 'Sao chép địa chỉ quán', 'คัดลอกที่อยู่ร้าน', '复制店铺地址'],
+  'copyfall.title': ['주소를 직접 복사해 주세요', 'Please copy the address manually', '住所を手動でコピーしてください', 'Hãy tự sao chép địa chỉ', 'โปรดคัดลอกที่อยู่เอง', '请手动复制地址'],
+  'copyfall.desc': ['이 화면에서는 자동 복사가 막혀 있어요. 아래 주소를 길게 눌러 전체 선택한 뒤 복사해 주세요.', 'Automatic copy is blocked on this screen. Press and hold the address below, select all, then copy.', 'この画面では自動コピーがブロックされています。下の住所を長押しして全選択してからコピーしてください。', 'Màn hình này chặn sao chép tự động. Hãy nhấn giữ địa chỉ bên dưới, chọn tất cả rồi sao chép.', 'หน้าจอนี้บล็อกการคัดลอกอัตโนมัติ โปรดกดค้างที่อยู่ด้านล่าง เลือกทั้งหมดแล้วคัดลอก', '此页面禁止自动复制。请长按下方地址,全选后复制。'],
+  'copyfall.input.aria': ['복사할 주소', 'Address to copy', 'コピーする住所', 'Địa chỉ cần sao chép', 'ที่อยู่ที่จะคัดลอก', '要复制的地址'],
+  'copyfall.select': ['전체 선택', 'Select all', 'すべて選択', 'Chọn tất cả', 'เลือกทั้งหมด', '全选'],
+  'toast.fav.on': ['찜한 매장에 담았어요', 'Saved to your favorites', 'お気に入りに追加しました', 'Đã thêm vào yêu thích', 'บันทึกในรายการโปรดแล้ว', '已加入收藏'],
+  'toast.fav.off': ['찜을 해제했어요', 'Removed from favorites', 'お気に入りを解除しました', 'Đã bỏ yêu thích', 'ยกเลิกการบันทึกแล้ว', '已取消收藏'],
+  'toast.cmp.full': ['비교는 최대 3곳까지 담을 수 있어요. 하나를 빼고 다시 담아 주세요', 'You can compare up to 3 shops. Remove one and try again.', '比較は最大3店舗までです。1つ外してから追加してください', 'Chỉ so sánh tối đa 3 quán. Hãy bỏ một quán rồi thêm lại.', 'เทียบได้สูงสุด 3 ร้าน โปรดเอาออกหนึ่งร้านแล้วเพิ่มใหม่', '最多可比较 3 家。请移出一个后再添加。'],
+  'toast.cmp.on': ['비교함에 담았어요 ({n}/3)', 'Added to comparison ({n}/3)', '比較に追加しました（{n}/3）', 'Đã thêm vào so sánh ({n}/3)', 'เพิ่มในรายการเทียบแล้ว ({n}/3)', '已加入比较 ({n}/3)'],
+  'toast.cmp.off': ['비교에서 뺐어요', 'Removed from comparison', '比較から外しました', 'Đã bỏ khỏi so sánh', 'เอาออกจากรายการเทียบแล้ว', '已移出比较'],
+  'toast.cmp.clear': ['비교함을 비웠어요', 'Comparison cleared', '比較を空にしました', 'Đã xóa danh sách so sánh', 'ล้างรายการเทียบแล้ว', '已清空比较'],
+  'toast.alert.on': ['알림을 켰어요 (이 기기에만 저장)', 'Alert turned on (saved on this device)', '通知をオンにしました（この端末にのみ保存）', 'Đã bật thông báo (chỉ lưu trên thiết bị này)', 'เปิดแจ้งเตือนแล้ว (บันทึกเฉพาะอุปกรณ์นี้)', '已开启提醒 (仅存本设备)'],
+  'toast.alert.off': ['알림을 껐어요', 'Alert turned off', '通知をオフにしました', 'Đã tắt thông báo', 'ปิดแจ้งเตือนแล้ว', '已关闭提醒'],
+  'toast.alert.del': ['알림을 삭제했어요', 'Alert deleted', '通知を削除しました', 'Đã xóa thông báo', 'ลบการแจ้งเตือนแล้ว', '已删除提醒'],
+  'toast.report.del': ['제보 내역을 삭제했어요', 'Report deleted', '報告を削除しました', 'Đã xóa báo cáo', 'ลบรายงานแล้ว', '已删除举报记录'],
+  'toast.report.saved.quick': ['가격 제보 저장 완료! 이 기기에만 보관돼요', 'Price report saved! Kept only on this device.', '価格報告を保存しました！この端末にのみ保管されます', 'Đã lưu báo cáo giá! Chỉ lưu trên thiết bị này.', 'บันทึกรายงานราคาแล้ว! เก็บเฉพาะอุปกรณ์นี้', '价格举报已保存！仅保存在本设备。'],
+  'toast.report.saved': ['제보 저장 완료 — 이 기기에만 보관, 실제 검토는 없어요', 'Report saved — this device only, no actual review', '報告を保存しました — この端末のみ、実際の確認はありません', 'Đã lưu báo cáo — chỉ trên thiết bị này, không có xem xét thực tế', 'บันทึกรายงานแล้ว — เฉพาะอุปกรณ์นี้ ไม่มีการตรวจสอบจริง', '举报已保存 — 仅存本设备,不会实际审核'],
+  'err.price.quick': ['가격을 원 단위 숫자로 적어 주세요 (예: 42000)', 'Enter the price in KRW numbers (e.g. 42000)', '価格をウォン単位の数字で入力してください（例: 42000）', 'Nhập giá bằng số KRW (VD: 42000)', 'กรอกราคาเป็นตัวเลขวอน (เช่น 42000)', '请以韩元数字填写价格 (例: 42000)'],
+  'err.target': ['목표가를 원 단위 숫자로 적어 주세요 (예: 45,000)', 'Enter the target price in KRW numbers (e.g. 45,000)', '目標価格をウォン単位の数字で入力してください（例: 45,000）', 'Nhập giá mục tiêu bằng số KRW (VD: 45,000)', 'กรอกราคาเป้าหมายเป็นตัวเลขวอน (เช่น 45,000)', '请以韩元数字填写目标价 (例: 45,000)'],
+  'err.alert.nomatch': ['이 조건에 맞는 매장이 없어요. 지역이나 유형을 바꿔 보세요.', 'No shop matches these conditions. Try another area or type.', 'この条件に合う店舗がありません。地域やタイプを変えてみてください。', 'Không có quán phù hợp điều kiện này. Hãy đổi khu vực hoặc loại.', 'ไม่มีร้านที่ตรงเงื่อนไขนี้ ลองเปลี่ยนพื้นที่หรือประเภท', '没有符合此条件的店铺。请更改地区或类型。'],
+  'toast.alert.saved.met': ['알림 조건 저장됨 · 이미 조건 충족! 현재 최저 {price}', 'Alert saved · condition already met! Current lowest {price}', '通知条件を保存しました · すでに条件達成！現在最安 {price}', 'Đã lưu điều kiện thông báo · đã đạt điều kiện! Thấp nhất hiện tại {price}', 'บันทึกเงื่อนไขแจ้งเตือนแล้ว · ตรงเงื่อนไขแล้ว! ต่ำสุดตอนนี้ {price}', '提醒条件已保存 · 已满足条件！当前最低 {price}'],
+  'toast.alert.saved': ['알림 조건 저장됨 · 현재 최저 {price} · 이 기기에만 저장돼요', 'Alert saved · current lowest {price} · saved on this device only', '通知条件を保存しました · 現在最安 {price} · この端末にのみ保存', 'Đã lưu điều kiện thông báo · thấp nhất hiện tại {price} · chỉ lưu trên thiết bị này', 'บันทึกเงื่อนไขแจ้งเตือนแล้ว · ต่ำสุดตอนนี้ {price} · บันทึกเฉพาะอุปกรณ์นี้', '提醒条件已保存 · 当前最低 {price} · 仅存本设备'],
+  'err.report.need': ['가격이나 내용 중 하나는 적어 주세요.', 'Enter a price or details.', '価格か内容のどちらかを入力してください。', 'Hãy nhập giá hoặc nội dung.', 'กรอกราคาหรือรายละเอียดอย่างใดอย่างหนึ่ง', '请填写价格或内容中的一项。'],
+  'err.report.price': ['가격은 원 단위 숫자로 적어 주세요 (예: 39000)', 'Enter the price in KRW numbers (e.g. 39000)', '価格はウォン単位の数字で入力してください（例: 39000）', 'Nhập giá bằng số KRW (VD: 39000)', 'กรอกราคาเป็นตัวเลขวอน (เช่น 39000)', '请以韩元数字填写价格 (例: 39000)'],
+  /* ── 카드 배지 · 버튼 ── */
+  'badge.multi': ['멀티 비교 {n}개', '{n} platforms', '複数比較 {n}サイト', '{n} nền tảng', 'เทียบ {n} แพลตฟอร์ม', '{n} 个平台比价'],
+  'badge.single': ['단일 플랫폼', 'Single platform', '単一サイト', 'Một nền tảng', 'แพลตฟอร์มเดียว', '单一平台'],
+  'badge.disc': ['최대 {n}% 할인', 'Up to {n}% off', '最大{n}%割引', 'Giảm đến {n}%', 'ลดสูงสุด {n}%', '最高省 {n}%'],
+  'badge.mood': ['분위기 예시', 'Sample vibe', '雰囲気イメージ', 'Ảnh minh họa', 'ภาพตัวอย่างบรรยากาศ', '氛围示例'],
+  'card.alt.real': [' 매장 사진', ' shop photo', ' の店舗写真', ' ảnh quán', ' ภาพร้าน', ' 店铺照片'],
+  'badge.moodalt': ['분위기 예시 이미지', 'Sample vibe image', '雰囲気イメージ', 'Ảnh minh họa không khí', 'ภาพตัวอย่างบรรยากาศ', '氛围示例图'],
+  'badge.photo': ['매장 사진', 'Shop photo', '店舗写真', 'Ảnh quán', 'ภาพร้าน', '店铺照片'],
+  'card.aria': ['{name} 상세 보기', 'View details for {name}', '{name} の詳細を見る', 'Xem chi tiết {name}', 'ดูรายละเอียด {name}', '查看 {name} 详情'],
+  'card.fav.aria': ['{name} 찜하기', 'Save {name}', '{name} をお気に入りに追加', 'Lưu {name}', 'บันทึก {name}', '收藏 {name}'],
+  'card.fav.off.aria': ['{name} 찜 해제', 'Remove {name} from saved', '{name} をお気に入りから外す', 'Bỏ lưu {name}', 'เลิกบันทึก {name}', '取消收藏 {name}'],
+  'card.rev.rating': ['★ {r} · 리뷰 {n}', '★ {r} · {n} reviews', '★ {r} · レビュー{n}件', '★ {r} · {n} đánh giá', '★ {r} · รีวิว {n}', '★ {r} · {n} 条评价'],
+  'card.rev.count': ['리뷰 {n}건', '{n} reviews', 'レビュー{n}件', '{n} đánh giá', 'รีวิว {n} รายการ', '{n} 条评价'],
+  'card.best': ['최저', 'LOW', '最安', 'THẤP', 'ต่ำสุด', '最低'],
+  'card.bestplat': ['최저가 플랫폼 {names}', 'Lowest on {names}', '最安サイト {names}', 'Rẻ nhất tại {names}', 'ต่ำสุดที่ {names}', '最低价平台 {names}'],
+  'card.vshigh': ['최고가 대비 {price}', 'vs. highest {price}', '最高価格比 {price}', 'So với giá cao nhất {price}', 'เทียบราคาสูงสุด {price}', '较最高价 {price}'],
+  'card.same': ['플랫폼별 최저가 동일', 'Same lowest price on each platform', '各サイトの最安値は同じ', 'Giá thấp nhất như nhau giữa các nền tảng', 'ราคาต่ำสุดของแต่ละแพลตฟอร์มเท่ากัน', '各平台最低价相同'],
+  'card.singleplat': ['공개 플랫폼 {name} 1곳', 'Only on {name}', '公開サイトは {name} の1か所', 'Chỉ có nền tảng công khai {name}', 'มีแพลตฟอร์มสาธารณะ {name} แห่งเดียว', '公开平台仅 {name} 1 个'],
+  'card.pubprices': ['공개 가격 {n}건', '{n} public prices', '公開価格{n}件', '{n} mức giá công khai', 'ราคาสาธารณะ {n} รายการ', '{n} 条公开价格'],
+  'card.cmp.add': ['비교 담기', 'Add to compare', '比較に追加', 'Thêm so sánh', 'เพิ่มเทียบ', '加入比较'],
+  'card.cmp.on': ['비교 중', 'Comparing', '比較中', 'Đang so sánh', 'กำลังเทียบ', '比较中'],
+  'card.cmp.short': ['비교', 'Compare', '比較', 'So sánh', 'เทียบ', '比较'],
+  'card.more': ['상세 보기', 'Details', '詳細を見る', 'Chi tiết', 'ดูรายละเอียด', '查看详情'],
+  'empty.none.b': ['조건에 맞는 매장이 없어요', 'No shops match these conditions', '条件に合う店舗がありません', 'Không có quán phù hợp điều kiện', 'ไม่มีร้านที่ตรงเงื่อนไข', '没有符合条件的店铺'],
+  'empty.cond': ['<b>{bits}</b> 조건에 맞는 매장이 없어요.<br>지역·세부지역·동네·유형·검색어를 바꿔서 다시 찾아보세요.', 'No shops match <b>{bits}</b>.<br>Try different area, district, neighborhood, type or search term.', '<b>{bits}</b> に合う店舗がありません。<br>地域・詳細地域・町名・タイプ・検索語を変えて探してみてください。', 'Không có quán phù hợp với <b>{bits}</b>.<br>Hãy đổi khu vực · khu nhỏ · phường · loại · từ khóa và tìm lại.', 'ไม่มีร้านที่ตรงกับ <b>{bits}</b><br>ลองเปลี่ยนพื้นที่ · พื้นที่ย่อย · แขวง · ประเภท · คำค้นหา', '没有符合 <b>{bits}</b> 的店铺。<br>请更改地区·细分地区·街区·类型·搜索词后再试。'],
+  'empty.cond.plain': ['지역·세부지역·동네·유형·검색어를 바꿔서 다시 찾아보세요.', 'Try different area, district, neighborhood, type or search term.', '地域・詳細地域・町名・タイプ・検索語を変えて探してみてください。', 'Hãy đổi khu vực · khu nhỏ · phường · loại · từ khóa và tìm lại.', 'ลองเปลี่ยนพื้นที่ · พื้นที่ย่อย · แขวง · ประเภท · คำค้นหา', '请更改地区·细分地区·街区·类型·搜索词后再试。'],
+  'empty.q': [`'{q}' 검색`, `search: '{q}'`, `「{q}」の検索`, `tìm '{q}'`, `ค้นหา '{q}'`, `搜索 '{q}'`],
+  'empty.reviewonly': ['리뷰 있는 곳만', 'With reviews only', 'レビューありのみ', 'Chỉ nơi có đánh giá', 'เฉพาะที่มีรีวิว', '仅有评价的'],
+  /* ── 국내 상세 시트 ── */
+  'sheet.open': ['최저가 플랫폼 열기', 'Open lowest platform', '最安サイトを開く', 'Mở nền tảng rẻ nhất', 'เปิดแพลตฟอร์มตำ่สุด', '打开最低价平台'],
+  'sheet.call': ['매장 전화', 'Call shop', '店舗に電話', 'Gọi quán', 'โทรหาร้าน', '拨打店铺电话'],
+  'sheet.report': ['가격 제보하기', 'Report a price', '価格を報告', 'Báo cáo giá', 'รายงานราคา', '举报价格'],
+  'sheet.open.btn': ['플랫폼 열기', 'Open platform', 'サイトを開く', 'Mở nền tảng', 'เปิดแพลตฟอร์ม', '打开平台'],
+  'sheet.open.aria': ['최저가 플랫폼 {name} 페이지 열기 (새 창)', 'Open {name} page for the lowest price (new window)', '最安サイト {name} のページを開く（新しいウィンドウ）', 'Mở trang {name} có giá thấp nhất (cửa sổ mới)', 'เปิดหน้า {name} ราคาต่ำสุด (หน้าต่างใหม่)', '打开最低价平台 {name} 页面 (新窗口)'],
+  'sheet.copy.aria': ['최저가 플랫폼 {name} 주소 복사', 'Copy address of lowest platform {name}', '最安サイト {name} の住所をコピー', 'Sao chép địa chỉ nền tảng rẻ nhất {name}', 'คัดลอกที่อยู่แพลตฟอร์มต่ำสุด {name}', '复制最低价平台 {name} 的地址'],
+  'sheet.call.adv': ['플랫폼 안심번호', 'Platform privacy number', 'プラットフォーム安全番号', 'Số bảo mật nền tảng', 'เบอร์ปลอดภัยแพลตฟอร์ม', '平台隐私号码'],
+  'sheet.call.real': ['매장 전화', 'Shop phone', '店舗の電話', 'Điện thoại quán', 'โทรร้าน', '店铺电话'],
+  'sheet.call.aria.adv': ['{phone} 플랫폼 안심번호로 전화 걸기', 'Call {phone} (platform privacy number)', '{phone} にプラットフォーム安全番号で電話', 'Gọi {phone} qua số bảo mật nền tảng', 'โทร {phone} ผ่านเบอร์ปลอดภัยแพลตฟอร์ม', '通过平台隐私号码拨打 {phone}'],
+  'sheet.call.aria.real': ['{phone} 매장 전화 걸기', 'Call shop at {phone}', '{phone} に店舗へ電話', 'Gọi quán {phone}', 'โทรหาร้าน {phone}', '拨打店铺电话 {phone}'],
+  'sheet.tag.adv': ['플랫폼 안심번호 · 예약 시 확인', 'Platform privacy number · confirm when booking', 'プラットフォーム安全番号 · 予約時に確認', 'Số bảo mật nền tảng · xác nhận khi đặt', 'เบอร์ปลอดภัยแพลตฟอร์ม · ยืนยันตอนจอง', '平台隐私号码 · 预约时确认'],
+  'sheet.tag.real': ['매장 전화번호', 'Shop phone number', '店舗の電話番号', 'Số điện thoại quán', 'เบอร์ร้าน', '店铺电话号码'],
+  'sheet.fav.on': ['찜함', 'Saved', '保存済み', 'Đã lưu', 'บันทึกแล้ว', '已收藏'],
+  'sheet.fav.off': ['찜', 'Save', '保存', 'Lưu', 'บันทึก', '收藏'],
+  'sheet.pbars.title': ['플랫폼별 최저 공개가 비교', 'Lowest public price by platform', 'サイト別 最安公開価格の比較', 'So sánh giá công khai thấp nhất theo nền tảng', 'เทียบราคาสาธารณะต่ำสุดแยกแพลตฟอร์ม', '各平台最低公开价比较'],
+  'sheet.nplats': ['{n}개 플랫폼', 'Platforms: {n}', '{n}サイト', '{n} nền tảng', '{n} แพลตฟอร์ม', '{n} 个平台'],
+  'sheet.records.title': ['플랫폼별 공개 가격 전체', 'All public prices by platform', 'サイト別 公開価格一覧', 'Toàn bộ giá công khai theo nền tảng', 'ราคาสาธารณะทั้งหมดแยกแพลตฟอร์ม', '各平台全部公开价格'],
+  'sheet.records.sub': ['{n}건 · {m}개 플랫폼', '{n} prices · Platforms: {m}', '{n}件 · {m}サイト', '{n} mục · {m} nền tảng', '{n} รายการ · {m} แพลตฟอร์ม', '{n} 条 · {m} 个平台'],
+  'sheet.review.title': ['공개 리뷰', 'Public reviews', '公開レビュー', 'Đánh giá công khai', 'รีวิวสาธารณะ', '公开评价'],
+  'sheet.review.sub10': [' · 10점 만점', ' · out of 10', ' · 10点満点', ' · thang 10', ' · เต็ม 10', ' · 满分 10 分'],
+  'sheet.review.note': ['공개 페이지에 리뷰 본문은 표시되지 않고 리뷰 수만 확인돼요.', 'Public pages show only the review count, not review text.', '公開ページにはレビュー本文は表示されず、件数だけ確認できます。', 'Trang công khai không hiển thị nội dung đánh giá, chỉ có số lượng.', 'หน้าสาธารณะแสดงเพียงจำนวนรีวิว ไม่มีข้อความรีวิว', '公开页面未显示评价正文,仅可确认评价数量。'],
+  'sheet.review.src': ['공개 페이지(마사지모아)에 표시된 방문후기에서 수집 · 작성 시점 기준 · 평점은 원본 표기 그대로예요.', 'Collected from visit reviews shown on the public page (MasaJiMoa) · as of writing time · ratings kept as originally shown.', '公開ページ（マサジモア）に表示された訪問後記から収集 · 作成時点基準 · 評価は元の表記のままです。', 'Thu thập từ nhận xét sau chuyến đến trên trang công khai (MasaJiMoa) · theo thời điểm viết · điểm giữ nguyên như gốc.', 'เก็บจากรีวิวการมาใช้บริการที่แสดงในหน้าสาธารณะ (MasaJiMoa) · ตามเวลาที่เขียน · คะแนนเป็นไปตามต้นฉบับ', '采集自公开页面 (MasaJiMoa) 显示的真实到访评价 · 以撰写时间为准 · 评分保持原样。'],
+  'sheet.hero.real.pill': ['공개 페이지 사진 · {i}/{n}', 'Public page photo · {i}/{n}', '公開ページ写真 · {i}/{n}', 'Ảnh trang công khai · {i}/{n}', 'ภาพจากหน้าสาธารณะ · {i}/{n}', '公开页面照片 · {i}/{n}'],
+  'sheet.hero.mood.pill': ['분위기 예시 이미지', 'Sample vibe image', '雰囲気イメージ', 'Ảnh minh họa không khí', 'ภาพตัวอย่างบรรยากาศ', '氛围示例图'],
+  'sheet.hero.mood.cap': ['공개 매장 사진이 없어 같은 유형의 분위기 예시 이미지로 대신했어요.', 'No public shop photo, so a sample image of the same type is shown instead.', '公開店舗写真がないため、同じタイプの雰囲気イメージで代わりに表示しています。', 'Không có ảnh quán công khai nên dùng ảnh minh họa cùng loại thay thế.', 'ไม่มีภาพร้านสาธารณะ จึงใช้ภาพตัวอย่างบรรยากาศประเภทเดียวกันแทน', '没有公开店铺照片,已用同类型的氛围示例图代替。'],
+  'sheet.hero.fail.cap': ['공개 매장 사진을 불러오지 못해 같은 유형의 분위기 예시 이미지로 대신했어요.', 'Could not load the public shop photo, so a sample image of the same type is shown instead.', '公開店舗写真を読み込めなかったため、同じタイプの雰囲気イメージで代わりに表示しています。', 'Không tải được ảnh quán công khai nên dùng ảnh minh họa cùng loại thay thế.', 'โหลดภาพร้านสาธารณะไม่ได้ จึงใช้ภาพตัวอย่างบรรยากาศประเภทเดียวกันแทน', '无法加载公开店铺照片,已用同类型的氛围示例图代替。'],
+  'sheet.hero.real.cap': ['공개 페이지({host})에 게시된 매장 사진이에요. 실제 매장과 다를 수 있어요.', 'Shop photo posted on the public page ({host}). It may differ from the actual shop.', '公開ページ（{host}）に掲載された店舗写真です。実際の店舗と異なる場合があります。', 'Ảnh quán đăng trên trang công khai ({host}). Có thể khác với quán thực tế.', 'ภาพร้านที่โพสต์ในหน้าสาธารณะ ({host}) อาจต่างจากร้านจริง', '这是公开页面 ({host}) 上发布的店铺照片,可能与实际店铺不同。'],
+  'hero.alt.real': [' 공개 매장 사진', ' public shop photo', ' の公開店舗写真', ' ảnh quán công khai', ' ภาพร้านสาธารณะ', ' 公开店铺照片'],
+  'hero.alt.mood': [' 분위기 예시 이미지', ' sample vibe image', ' 雰囲気イメージ', ' ảnh minh họa không khí', ' ภาพตัวอย่างบรรยากาศ', ' 氛围示例图'],
+  'sheet.thumbs.aria': ['매장 사진 더 보기', 'More shop photos', '店舗写真をもっと見る', 'Xem thêm ảnh quán', 'ดูภาพร้านเพิ่มเติม', '查看更多店铺照片'],
+  'sheet.thumb.aria': ['매장 사진 {n} 보기', 'View shop photo {n}', '店舗写真 {n} を見る', 'Xem ảnh quán {n}', 'ดูภาพร้าน {n}', '查看店铺照片 {n}'],
+  'sheet.rec.min': ['최저가', 'Lowest', '最安', 'Thấp nhất', 'ต่ำสุด', '最低价'],
+  'sheet.rec.opt': ['단독 선택 불가 옵션 · 최저가 비교 제외', 'Add-on only · excluded from lowest price', '単独選択不可オプション · 最安比較から除外', 'Tùy chọn không chọn riêng · không tính so sánh giá thấp nhất', 'ตัวเลือกที่เลือกเดี่ยวไม่ได้ · ไม่รวมในการเทียบราคาต่ำสุด', '不可单独选择的选项 · 不计入最低价比较'],
+  'sheet.rec.source': ['출처 보기 ↗', 'Source ↗', '出典を見る ↗', 'Xem nguồn ↗', 'ดูแหล่งที่มา ↗', '查看来源 ↗'],
+  'sheet.rec.source.aria': ['{name} {plat} {course} 가격 출처 보기', 'View price source for {name} {plat} {course}', '{name} {plat} {course} の価格出典を見る', 'Xem nguồn giá {name} {plat} {course}', 'ดูแหล่งราคา {name} {plat} {course}', '查看 {name} {plat} {course} 的价格来源'],
+  'sheet.rec.n': ['{n}건', '{n}', '{n}件', '{n} mục', '{n} รายการ', '{n} 条'],
+  'sheet.rec.minof': [' · {n}건 중 최저', ' · lowest of {n}', ' · {n}件中 最安', ' · thấp nhất trong {n}', ' · ต่ำสุดใน {n} รายการ', ' · {n} 条中最低'],
+  'sheet.rec.copy.aria': ['{name} {plat} 플랫폼 주소 복사', 'Copy {name} {plat} platform address', '{name} {plat} サイトの住所をコピー', 'Sao chép địa chỉ nền tảng {name} {plat}', 'คัดลอกที่อยู่แพลตฟอร์ม {name} {plat}', '复制 {name} {plat} 平台地址'],
+  'sheet.rec.open.aria': ['{name} {plat} 플랫폼 페이지 열기', 'Open {name} {plat} platform page', '{name} {plat} サイトページを開く', 'Mở trang nền tảng {name} {plat}', 'เปิดหน้าแพลตฟอร์ม {name} {plat}', '打开 {name} {plat} 平台页面'],
+  'sheet.rec.open': ['플랫폼 열기 ↗', 'Open platform ↗', 'サイトを開く ↗', 'Mở nền tảng ↗', 'เปิดแพลตฟอร์ม ↗', '打开平台 ↗'],
+  'sheet.sum.multi': ['최저가 플랫폼 {names}', 'Lowest platform {names}', '最安サイト {names}', 'Nền tảng rẻ nhất {names}', 'แพลตฟอร์มต่ำสุด {names}', '最低价平台 {names}'],
+  'sheet.sum.vshigh': [' · 최고가 대비 {price}', ' · vs. highest {price}', ' · 最高価格比 {price}', ' · so với giá cao nhất {price}', ' · เทียบราคาสูงสุด {price}', ' · 较最高价 {price}'],
+  'sheet.sum.same': [' · 플랫폼별 최저가 동일', ' · same lowest price on each platform', ' · 各サイトの最安値は同じ', ' · giá thấp nhất giữa các nền tảng bằng nhau', ' · ราคาต่ำสุดของแต่ละแพลตฟอร์มเท่ากัน', ' · 各平台最低价相同'],
+  'sheet.sum.avg': [' · 평균가 대비 {price}', ' · vs. average {price}', ' · 平均価格比 {price}', ' · so với giá trung bình {price}', ' · เทียบราคาเฉลี่ย {price}', ' · 较平均价 {price}'],
+  'sheet.hint.multi': ['플랫폼마다 가장 저렴한 코스의 공개가를 비교했어요. 플랫폼별로 코스 이름·구성이 다를 수 있어요.', 'Compared the cheapest public course on each platform. Course names and contents may differ by platform.', '各サイトで最も安いコースの公開価格を比較しました。サイトごとにコース名・内容が異なる場合があります。', 'Đã so sánh giá công khai của gói rẻ nhất trên từng nền tảng. Tên và cấu trúc gói có thể khác nhau theo nền tảng.', 'เทียบราคาสาธารณะของคอร์สที่ถูกที่สุดในแต่ละแพลตฟอร์ม ชื่อและรายละเอียดคอร์สอาจต่างกันตามแพลตฟอร์ม', '比较了各平台最便宜项目的公开价。各平台的项目名称·内容可能不同。'],
+  'sheet.sum.single': ['공개 가격이 확인된 플랫폼은 {name} 1곳이에요.', 'The only platform with a public price is {name}.', '公開価格が確認できたサイトは {name} の1か所です。', 'Nền tảng duy nhất có giá công khai là {name}.', 'แพลตฟอร์มเดียวที่มีราคาสาธารณะคือ {name}', '确认到公开价格的平台只有 {name} 1 个。'],
+  'sheet.hint.single': ['같은 매장의 다른 코스 공개가는 아래 전체 목록에서 볼 수 있어요.', 'Other course prices for this shop are in the full list below.', '同じ店舗の他のコースの公開価格は下の一覧で確認できます。', 'Giá các gói khác của quán xem trong danh sách đầy đủ bên dưới.', 'ราคาคอร์สอื่นของร้านเดียวกันดูได้ในรายการทั้งหมดด้านล่าง', '同店铺其他项目的公开价可在下方完整列表查看。'],
+  'sheet.disc': ['공개 웹 수집 데이터 · {date} 기준 · 일부 매장은 확인일이 오래됐거나 정가(할인 전) 표시일 수 있어요 · 050x 번호는 플랫폼 안심번호예요 · 방문 전 가격을 다시 확인하세요.', 'Public web data · as of {date} · some shops were checked long ago or show list price (before discount) · 050x numbers are platform privacy numbers · please recheck prices before visiting.', '公開ウェブ収集データ · {date} 基準 · 確認日が古い店舗や定価（割引前）表示の場合があります · 050x 番号はプラットフォームの安全番号です · 訪問前に価格を再確認してください。', 'Dữ liệu web công khai · cập nhật {date} · một số quán đã lâu chưa kiểm tra hoặc hiển thị giá niêm yết (trước giảm) · số 050x là số bảo mật của nền tảng · hãy xác nhận lại giá trước khi đến.', 'ข้อมูลเว็บสาธารณะ · ณ {date} · บางร้านตรวจไว้นานแล้วหรือแสดงราคาปกติ (ก่อนลด) · เบอร์ 050x เป็นเบอร์ปลอดภัยของแพลตฟอร์ม · โปรดตรวจสอบราคาอีกครั้งก่อนไป', '公开网页采集数据 · {date} 为准 · 部分店铺核实日期较久或显示原价(折扣前) · 050x 号码为平台隐私号码 · 到店前请再次确认价格。'],
+  'src.title': ['매장 정보 출처', 'Shop info source', '店舗情報の出典', 'Nguồn thông tin quán', 'แหล่งข้อมูลร้าน', '店铺信息来源'],
+  'src.copy.aria': ['{name} 매장 정보 출처 주소 복사', 'Copy source address of {name}', '{name} の店舗情報出典の住所をコピー', 'Sao chép địa chỉ nguồn thông tin {name}', 'คัดลอกที่อยู่แหล่งข้อมูลร้าน {name}', '复制 {name} 店铺信息来源地址'],
+  'src.view': ['출처 보기 ↗', 'Source ↗', '出典を見る ↗', 'Xem nguồn ↗', 'ดูแหล่งที่มา ↗', '查看来源 ↗'],
+  'src.view.aria': ['{name} 매장 정보 출처 보기', 'View source of {name}', '{name} の店舗情報出典を見る', 'Xem nguồn thông tin {name}', 'ดูแหล่งข้อมูลร้าน {name}', '查看 {name} 店铺信息来源'],
+  'fact.region': ['지역', 'Area', '地域', 'Khu vực', 'พื้นที่', '地区'],
+  'fact.hours': ['영업', 'Hours', '営業', 'Giờ', 'เวลา', '营业'],
+  'fact.addr': ['주소', 'Address', '住所', 'Địa chỉ', 'ที่อยู่', '地址'],
+  'fact.phone': ['전화', 'Phone', '電話', 'Điện thoại', 'โทร', '电话'],
+  'fact.rating': ['평점', 'Rating', '評価', 'Đánh giá', 'คะแนน', '评分'],
+  'fact.price': ['가격', 'Price', '価格', 'Giá', 'ราคา', '价格'],
+  /* ── 해외 탭 ── */
+  'ov.banner.html': ['<b>Google Maps 공개 정보 기준</b> · 2026-12-30 수집 · 가격은 현지/지도 확인', '<b>Based on public Google Maps info</b> · collected 2026-12-30 · check prices locally/on maps', '<b>Google Maps 公開情報基準</b> · 2026-12-30 収集 · 価格は現地・地図で確認', '<b>Theo thông tin công khai Google Maps</b> · thu thập 2026-12-30 · giá xem tại địa phương/bản đồ', '<b>อิงข้อมูลสาธารณะ Google Maps</b> · เก็บข้อมูล 2026-12-30 · ราคาตรวจที่หน้าร้าน/แผนที่', '<b>依据 Google Maps 公开信息</b> · 2026-12-30 采集 · 价格请在当地/地图确认'],
+  'ov.search.ph': ['매장·도시·지역 검색', 'Search shop, city, area', '店舗・都市・地域を検索', 'Tìm quán · thành phố · khu vực', 'ค้นหาร้าน · เมือง · พื้นที่', '搜索店铺·城市·地区'],
+  'ov.search.aria': ['해외 매장·도시·지역 검색', 'Search overseas shops, cities, areas', '海外の店舗・都市・地域を検索', 'Tìm quán · thành phố · khu vực nước ngoài', 'ค้นหาร้าน · เมือง · พื้นที่ต่างประเทศ', '搜索海外店铺·城市·地区'],
+  'ov.country': ['국가', 'Country', '国', 'Quốc gia', 'ประเทศ', '国家'],
+  'ov.city': ['↳ 도시', '↳ City', '↳ 都市', '↳ TP', '↳ เมือง', '↳ 城市'],
+  'ov.sort.aria': ['해외 정렬', 'Sort overseas', '海外の並び替え', 'Sắp xếp nước ngoài', 'เรียงลำดับต่างประเทศ', '海外排序'],
+  'ov.upd': ['Google Maps 평점·리뷰 기준', 'Based on Google Maps ratings · reviews', 'Google Maps 評価・レビュー基準', 'Theo đánh giá · nhận xét Google Maps', 'อิงคะแนน · รีวิว Google Maps', '依据 Google Maps 评分·评价'],
+  'ov.kind.massage': ['💆 마사지·스파', '💆 Massage · Spa', '💆 マッサージ・スパ', '💆 Massage · Spa', '💆 นวด · สปา', '💆 按摩·水疗'],
+  'ov.kind.onsen': ['♨️ 온천', '♨️ Onsen', '♨️ 温泉', '♨️ Suối khoáng', '♨️ ออนเซ็น', '♨️ 温泉'],
+  'ov.sort.rating': ['평점순', 'Top rated', '評価順', 'Điểm cao', 'คะแนนสูงสุด', '评分最高'],
+  'ov.sort.reviews': ['리뷰 많은 순', 'Most reviewed', 'レビュー数順', 'Nhiều đánh giá', 'รีวิวมากสุด', '评价最多'],
+  'ov.sort.name': ['이름순', 'Name', '名前順', 'Theo tên', 'ตามชื่อ', '名称'],
+  'ov.empty.b': ['조건에 맞는 해외 매장이 없어요', 'No overseas shops match', '条件に合う海外店舗がありません', 'Không có quán nước ngoài phù hợp', 'ไม่มีร้านต่างประเทศที่ตรงเงื่อนไข', '没有符合条件的海外店铺'],
+  'ov.empty.p': ['국가 · 도시 · 유형 · 검색어를 바꿔서 다시 찾아보세요.', 'Change the country, city, type or search term and try again.', '国・都市・タイプ・検索語を変えて探してみてください。', 'Hãy đổi quốc gia · thành phố · loại · từ khóa và tìm lại.', 'ลองเปลี่ยนประเทศ · เมือง · ประเภท · คำค้นหา แล้วค้นใหม่', '请更改国家·城市·类型·搜索词后再试。'],
+  'ov.scope.onsen': ['온천 · ', 'Onsen · ', '温泉 · ', 'Suối khoáng · ', 'ออนเซ็น · ', '温泉 · '],
+  'ov.scope.massage': ['마사지·스파 · ', 'Massage·Spa · ', 'マッサージ・スパ · ', 'Massage·Spa · ', 'นวด·สปา · ', '按摩·水疗 · '],
+  'ov.photo.google': ['Google 사진', 'Google photo', 'Google 写真', 'Ảnh Google', 'ภาพ Google', 'Google 照片'],
+  'ov.badge.rating': ['★ {r} · 리뷰 {n}건', '★ {r} · {n} reviews', '★ {r} · レビュー{n}件', '★ {r} · {n} đánh giá', '★ {r} · รีวิว {n}', '★ {r} · {n} 条评价'],
+  'ov.rate.reviews': ['(리뷰 {n}건)', '({n} reviews)', '（レビュー{n}件）', '({n} đánh giá)', '(รีวิว {n})', '（{n} 条评价）'],
+  'ov.sheet.title': ['구글 평점 · 요약 및 후기', 'Google rating · summary & reviews', 'Google 評価・概要・レビュー', 'Đánh giá Google · tóm tắt & nhận xét', 'คะแนน Google · สรุปและรีวิว', 'Google 评分·摘要及评价'],
+  'ov.reviews.n': ['리뷰 {n}건', '{n} reviews', 'レビュー{n}件', '{n} đánh giá', 'รีวิว {n} รายการ', '{n} 条评价'],
+  'ov.no.rating': ['Google Maps 평점 없음', 'No Google Maps rating', 'Google Maps 評価なし', 'Không có đánh giá Google Maps', 'ไม่มีคะแนน Google Maps', 'Google Maps 暂无评分'],
+  'ov.attr.src': ['출처: ', 'Source: ', '出典: ', 'Nguồn: ', 'แหล่งที่มา: ', '来源: '],
+  'ov.notes': ['Google Maps 공개 평점·리뷰 수를 그대로 가져왔어요. 구글 API가 제공한 요약·개별 리뷰 본문은 이 앱에서 받아오지 못해, 전체 리뷰는 구글 지도에서 확인할 수 있어요.', 'Public Google Maps ratings and review counts are shown as-is. This app could not fetch the summary or individual review texts from the Google API, so you can see all reviews on Google Maps.', 'Google Maps の公開評価・レビュー数をそのまま表示しています。Google API が提供する概要・個別レビュー本文はこのアプリで取得できないため、全レビューは Google マップで確認できます。', 'Điểm và số lượng đánh giá công khai của Google Maps được giữ nguyên. Ứng dụng này không lấy được tóm tắt và nội dung từng nhận xét từ Google API, bạn có thể xem toàn bộ nhận xét trên Google Maps.', 'นำคะแนนและจำนวนรีวิวสาธารณะจาก Google Maps มาแสดงตามจริง แอปนี้ดึงสรุปและข้อความรีวิวรายการจาก Google API ไม่ได้ จึงดูรีวิวทั้งหมดได้ใน Google Maps', '原样使用 Google Maps 公开评分与评价数。本应用无法获取 Google API 提供的摘要及单条评价正文,完整评价请在 Google Maps 查看。'],
+  'ov.reviews.link': ['구글 지도에서 전체 리뷰 보기', 'See all reviews on Google Maps', 'Google マップで全レビューを見る', 'Xem toàn bộ nhận xét trên Google Maps', 'ดูรีวิวทั้งหมดบน Google Maps', '在 Google 地图查看全部评价'],
+  'ov.reviews.link.aria': ['{name} 구글 지도에서 전체 리뷰 보기 (새 창)', 'See all reviews for {name} on Google Maps (new window)', '{name} の全レビューを Google マップで見る（新しいウィンドウ）', 'Xem toàn bộ nhận xét của {name} trên Google Maps (cửa sổ mới)', 'ดูรีวิวทั้งหมดของ {name} บน Google Maps (หน้าต่างใหม่)', '在 Google 地图查看 {name} 的全部评价 (新窗口)'],
+  'ov.openmaps': ['구글 지도 열기', 'Open Google Maps', 'Google マップを開く', 'Mở Google Maps', 'เปิด Google Maps', '打开 Google 地图'],
+  'ov.openmaps.aria': ['{name} 구글 지도 열기 (새 창)', 'Open {name} on Google Maps (new window)', '{name} を Google マップで開く（新しいウィンドウ）', 'Mở {name} trên Google Maps (cửa sổ mới)', 'เปิด {name} บน Google Maps (หน้าต่างใหม่)', '在 Google 地图打开 {name} (新窗口)'],
+  'ov.copy.aria': ['{name} 주소 복사', 'Copy address of {name}', '{name} の住所をコピー', 'Sao chép địa chỉ {name}', 'คัดลอกที่อยู่ {name}', '复制 {name} 的地址'],
+  'ov.map.view': ['지도에서 보기 ↗', 'View on map ↗', '地図で見る ↗', 'Xem trên bản đồ ↗', 'ดูบนแผนที่ ↗', '在地图查看 ↗'],
+  'ov.no.address': ['주소 정보 없음', 'No address info', '住所情報なし', 'Không có thông tin địa chỉ', 'ไม่มีข้อมูลที่อยู่', '暂无地址信息'],
+  'ov.price.def': ['가격은 구글 지도/현장 확인', 'Check price on Google Maps / on site', '価格は Google マップ・現地で確認', 'Giá xem trên Google Maps / tại chỗ', 'ราคาตรวจที่ Google Maps / หน้าร้าน', '价格请在 Google 地图/现场确认'],
+  'ov.src.collected': ['Google Maps · {date} 수집', 'Google Maps · collected {date}', 'Google Maps · {date} 収集', 'Google Maps · thu thập {date}', 'Google Maps · เก็บข้อมูล {date}', 'Google Maps · {date} 采集'],
+  'ov.hero.google': ['Google 사진 · Google Maps', 'Google photo · Google Maps', 'Google 写真 · Google Maps', 'Ảnh Google · Google Maps', 'ภาพ Google · Google Maps', 'Google 照片 · Google Maps'],
+  'ov.herocap.real': ['Google Maps에 게시된 매장 사진이에요. 실제 매장과 다를 수 있어요.', 'Photo posted on Google Maps. It may differ from the actual shop.', 'Google Maps に掲載された店舗写真です。実際の店舗と異なる場合があります。', 'Ảnh quán được đăng trên Google Maps. Có thể khác với quán thực tế.', 'ภาพร้านที่โพสต์บน Google Maps อาจต่างจากร้านจริง', '这是 Google Maps 上公开的店铺照片,可能与实际店铺不同。'],
+  'ov.herocap.mood': ['Google Maps 사진을 불러오지 못해 같은 국가·유형의 분위기 예시 이미지로 대신했어요.', 'Could not load the Google Maps photo, so a sample image of the same country and type is shown instead.', 'Google Maps の写真を読み込めなかったため、同じ国・タイプの雰囲気イメージで代わりに表示しています。', 'Không tải được ảnh Google Maps nên dùng ảnh minh họa cùng quốc gia và loại thay thế.', 'โหลดภาพ Google Maps ไม่ได้ จึงใช้ภาพตัวอย่างบรรยากาศประเทศและประเภทเดียวกันแทน', '无法加载 Google Maps 照片,已用同国家·同类型的氛围示例图代替。'],
+  'ov.disc': ['Google Maps 공개 정보 · {date} 수집 · 평점·리뷰 수는 Google Maps 표시 값 그대로예요 · 가격은 구글 지도/현장 확인.', 'Public Google Maps info · collected {date} · ratings and review counts are exactly as shown on Google Maps · check prices on Google Maps / on site.', 'Google Maps 公開情報 · {date} 収集 · 評価・レビュー数は Google Maps の表示値のままです · 価格は Google マップ・現地で確認。', 'Thông tin công khai Google Maps · thu thập {date} · điểm và số đánh giá giữ nguyên như Google Maps hiển thị · giá xem trên Google Maps / tại chỗ.', 'ข้อมูลสาธารณะ Google Maps · เก็บข้อมูล {date} · คะแนนและจำนวนรีวิวเป็นไปตามที่ Google Maps แสดง · ราคาตรวจที่ Google Maps / หน้าร้าน', 'Google Maps 公开信息 · {date} 采集 · 评分·评价数与 Google Maps 显示一致 · 价格请在 Google 地图/现场确认。'],
+  'ov.hero.alt.real': [' Google 지도 사진', ' Google Maps photo', ' Google マップ写真', ' ảnh Google Maps', ' ภาพ Google Maps', ' Google 地图照片'],
+  'foot.ov': [
+    'Google Maps 공개 정보(2026-12-30 수집) 기준이에요. 가격은 수집하지 않았어요 — 현지 가격은 구글 지도나 매장에 직접 확인하세요. 평점·리뷰 수는 Google Maps 표시 값 그대로예요.',
+    'Based on public Google Maps info (collected 2026-12-30). Prices were not collected — check local prices on Google Maps or at the shop. Ratings and review counts are exactly as shown on Google Maps.',
+    'Google Maps 公開情報（2026-12-30 収集）基準です。価格は収集していません — 現地価格は Google マップか店舗で直接確認してください。評価・レビュー数は Google Maps の表示値のままです。',
+    'Theo thông tin công khai Google Maps (thu thập 2026-12-30). Không thu thập giá — hãy kiểm tra giá tại địa phương trên Google Maps hoặc hỏi trực tiếp quán. Điểm và số đánh giá giữ nguyên như Google Maps hiển thị.',
+    'อิงข้อมูลสาธารณะ Google Maps (เก็บข้อมูล 2026-12-30) ไม่ได้เก็บราคา — ตรวจราคาท้องถิ่นได้ที่ Google Maps หรือสอบถามที่ร้าน คะแนนและจำนวนรีวิวเป็นไปตามที่ Google Maps แสดง',
+    '依据 Google Maps 公开信息（2026-12-30 采集）。未采集价格 — 当地价格请在 Google 地图或向店铺确认。评分·评价数与 Google Maps 显示一致。'
+  ]
+};
+const I18N = { ko: {}, en: {}, ja: {}, vi: {}, th: {}, zh: {} };
+Object.keys(I18N_RAW).forEach(function (k) {
+  const a = I18N_RAW[k];
+  for (let i = 0; i < LANGS.length; i++) I18N[LANGS[i]][k] = a[i];
+});
+function t(key, vars) {
+  let s = I18N[LANG] ? I18N[LANG][key] : undefined;
+  if (s === undefined || s === null) {
+    if (LANG !== 'ko') I18N_MISSING.push(LANG + ':' + key);
+    s = I18N.ko[key];
+    if (s === undefined) { I18N_MISSING.push('ko:' + key); return '⟦' + key + '⟧'; }
+  }
+  if (vars) {
+    s = s.replace(/\{(\w+)\}/g, function (m, name) {
+      return (vars[name] !== undefined && vars[name] !== null) ? String(vars[name]) : m;
+    });
+  }
+  return s;
+}
+/* 지명 · 유형 이름: [ko, en, ja, vi, th, zh] — 키(데이터 값)는 원문 그대로 두고 표시만 바꾼다 */
+function locIn(map, key) {
+  const a = map[key];
+  if (!a) return key;
+  const i = LANGS.indexOf(LANG);
+  if (i <= 0) return a[0];
+  if (!a[i]) { I18N_MISSING.push(LANG + ':loc:' + key); return a[0]; }
+  return a[i];
+}
+const REGION_I18N = {
+  '서울': ['서울', 'Seoul', 'ソウル', 'Seoul', 'โซล', '首尔'],
+  '경기': ['경기', 'Gyeonggi', '京畿', 'Gyeonggi', 'คย็องกี', '京畿'],
+  '인천': ['인천', 'Incheon', '仁川', 'Incheon', 'อินชอน', '仁川'],
+  '부산': ['부산', 'Busan', '釜山', 'Busan', 'ปูซาน', '釜山'],
+  '대구': ['대구', 'Daegu', '大邱', 'Daegu', 'แทกู', '大邱'],
+  '대전': ['대전', 'Daejeon', '大田', 'Daejeon', 'แทจอน', '大田'],
+  '광주': ['광주', 'Gwangju', '光州', 'Gwangju', 'ควังจู', '光州'],
+  '울산': ['울산', 'Ulsan', '蔚山', 'Ulsan', 'อุลซาน', '蔚山'],
+  '세종': ['세종', 'Sejong', '世宗', 'Sejong', 'เซจง', '世宗'],
+  '강원': ['강원', 'Gangwon', '江原', 'Gangwon', 'คังวอน', '江原'],
+  '충북': ['충북', 'Chungbuk', '忠北', 'Chungbuk', 'ชุงบุก', '忠北'],
+  '충남': ['충남', 'Chungnam', '忠南', 'Chungnam', 'ชุงนัม', '忠南'],
+  '전북': ['전북', 'Jeonbuk', '全北', 'Jeonbuk', 'ชอนบุก', '全北'],
+  '전남': ['전남', 'Jeonnam', '全南', 'Jeonnam', 'ชอนนัม', '全南'],
+  '경북': ['경북', 'Gyeongbuk', '慶北', 'Gyeongbuk', 'คย็องบุก', '庆北'],
+  '경남': ['경남', 'Gyeongnam', '慶南', 'Gyeongnam', 'คย็องนัม', '庆南'],
+  '제주': ['제주', 'Jeju', '済州', 'Jeju', 'เชจู', '济州']
+};
+const COUNTRY_I18N = {
+  '베트남': ['베트남', 'Vietnam', 'ベトナム', 'Việt Nam', 'เวียดนาม', '越南'],
+  '태국': ['태국', 'Thailand', 'タイ', 'Thái Lan', 'ไทย', '泰国'],
+  '일본': ['일본', 'Japan', '日本', 'Nhật Bản', 'ญี่ปุ่น', '日本']
+};
+const CITY_I18N = {
+  '하노이': ['하노이', 'Hanoi', 'ハノイ', 'Hà Nội', 'ฮานอย', '河内'],
+  '호치민': ['호치민', 'Ho Chi Minh City', 'ホーチミン', 'TP. Hồ Chí Minh', 'โฮจิมินห์', '胡志明市'],
+  '다낭': ['다낭', 'Da Nang', 'ダナン', 'Đà Nẵng', 'ดานัง', '岘港'],
+  '푸꾸옥': ['푸꾸옥', 'Phu Quoc', 'フーコック', 'Phú Quốc', 'ฟูก๊วก', '富国岛'],
+  '나트랑': ['나트랑', 'Nha Trang', 'ニャチャン', 'Nha Trang', 'ญาจาง', '芽庄'],
+  '방콕': ['방콕', 'Bangkok', 'バンコク', 'Bangkok', 'กรุงเทพฯ', '曼谷'],
+  '치앙마이': ['치앙마이', 'Chiang Mai', 'チェンマイ', 'Chiang Mai', 'เชียงใหม่', '清迈'],
+  '푸켓': ['푸켓', 'Phuket', 'プーケット', 'Phuket', 'ภูเก็ต', '普吉岛'],
+  '파타야': ['파타야', 'Pattaya', 'パタヤ', 'Pattaya', 'พัทยา', '芭提雅'],
+  '도쿄': ['도쿄', 'Tokyo', '東京', 'Tokyo', 'โตเกียว', '东京'],
+  '오사카': ['오사카', 'Osaka', '大阪', 'Osaka', 'โอซาก้า', '大阪'],
+  '후쿠오카': ['후쿠오카', 'Fukuoka', '福岡', 'Fukuoka', 'ฟุกุโอกะ', '福冈'],
+  '하코네': ['하코네', 'Hakone', '箱根', 'Hakone', 'ฮาโกเน่', '箱根'],
+  '벳푸': ['벳푸', 'Beppu', '別府', 'Beppu', 'เบปปุ', '别府'],
+  '유후인': ['유후인', 'Yufuin', '由布院', 'Yufuin', 'ยูฟุอิน', '由布院'],
+  '교토': ['교토', 'Kyoto', '京都', 'Kyoto', 'เกียวโต', '京都'],
+  '삿포로': ['삿포로', 'Sapporo', '札幌', 'Sapporo', 'ซัปโปโร', '札幌'],
+  '오키나와': ['오키나와', 'Okinawa', '沖縄', 'Okinawa', 'โอกินาวา', '冲绳']
+};
+const CAT_I18N = {
+  '타이': ['태국', 'Thai', 'タイ', 'Thái', 'ไทย', '泰式'],
+  '베트남': ['베트남', 'Vietnamese', 'ベトナム', 'Việt Nam', 'เวียดนาม', '越南'],
+  '중국': ['중국', 'Chinese', '中国', 'Trung Quốc', 'จีน', '中式'],
+  '스웨디시': ['스웨디시', 'Swedish', 'スウェーデン', 'Thụy Điển', 'สวีดิช', '瑞典式'],
+  '아로마': ['아로마', 'Aroma', 'アロマ', 'Aroma', 'อโรมา', '香薰'],
+  '스포츠': ['스포츠', 'Sports', 'スポーツ', 'Thể thao', 'กีฬา', '运动'],
+  '발마사지': ['발마사지', 'Foot', '足つぼ', 'Mát-xa chân', 'นวดเท้า', '足疗'],
+  '커플': ['커플', 'Couple', 'カップル', 'Cặp đôi', 'คู่รัก', '情侣'],
+  '크림': ['크림', 'Cream', 'クリーム', 'Kem', 'ครีม', '奶油'],
+  '왁싱': ['왁싱', 'Waxing', 'ワックス', 'Waxing', 'แว็กซ์', '蜜蜡'],
+  '1인샵': ['1인샵', '1-person', '1人サロン', 'Cơ sở 1 người', 'ร้าน 1 คน', '单人店'],
+  '마사지': ['마사지', 'Massage', 'マッサージ', 'Massage', 'นวด', '按摩'],
+  '산전산후': ['산전산후', 'Prenatal', '産前産後', 'Tiền sản hậu sản', 'ก่อน-หลังคลอด', '产前产后'],
+  '뷰티/에스테틱': ['뷰티/에스테틱', 'Beauty/Esthetic', 'ビューティ/エステ', 'Làm đẹp/Thẩm mỹ', 'ความงาม', '美容'],
+  '홈케어': ['홈케어', 'Home care', 'ホームケア', 'Chăm sóc tại nhà', 'ดูแลที่บ้าน', '上门'],
+  '기타': ['기타', 'Other', 'その他', 'Khác', 'อื่นๆ', '其他']
+};
+function regionLabel(k) { return k === '전체' ? t('common.all') : locIn(REGION_I18N, k); }
+function countryLabel(k) { return k === '전체' ? t('common.all') : locIn(COUNTRY_I18N, k); }
+function cityLabel(k) { return k === '전체' ? t('common.all') : locIn(CITY_I18N, k); }
+function catLabel(k) {
+  if (k === '전체') return t('common.all');
+  if (LANG === 'ko') return CAT_LABEL[k] || k;
+  return locIn(CAT_I18N, k);
+}
+function catText(s) { return String(s).split('·').map(function (x) { return catLabel(x.trim()); }).join('·'); }
+const RPTYPE_KEY = {
+  '가격이 오래됐어요': 'rp.type1', '오늘만 하는 특가를 발견했어요': 'rp.type2', '가격 오류 같아요': 'rp.type3',
+  '기타': 'rp.type4', '가격 오류·변동 제보': 'report.type.quick'
+};
+function rpTypeLabel(v) { const k = RPTYPE_KEY[v]; return k ? t(k) : v; }
+function rpMemoLabel(m) { return m === '상세 화면에서 제보' ? t('report.memo.quick') : m; }
+function rpPlatLabel(p) { return (p === '__unknown' || p === '잘 모르겠어요') ? t('common.unknown') : p; }
+function hoursText(h) { return h === '24시간' ? t('hours.24') : h; }
+function ovPriceText(p) { return (!p || p === '가격은 구글 지도/현장 확인') ? t('ov.price.def') : p; }
+function bestNamesOf(shop) {
+  const bp = shop.bestPlats;
+  return bp.length <= 3 ? bp.join('·') : t('bestnames.more', { names: bp.slice(0, 2).join('·'), n: bp.length - 2 });
+}
+
+function readLang() {
+  try {
+    const v = localStorage.getItem('magobi.lang');
+    if (v && LANGS.indexOf(v) >= 0) return v;
+  } catch (e) {}
+  return 'ko';
+}
+function applyStaticI18n() {
+  $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-html]').forEach(function (el) { el.innerHTML = t(el.dataset.i18nHtml); });
+  $$('[data-i18n-ph]').forEach(function (el) { el.setAttribute('placeholder', t(el.dataset.i18nPh)); });
+  $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+}
+function renderLangList() {
+  const el = $('#langList');
+  if (!el) return;
+  el.innerHTML = LANGS.map(function (lg) {
+    const m = LANG_META[lg];
+    const on = lg === LANG;
+    return '<button type="button" class="lang-opt' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-act="lang-pick" data-lang="' + lg + '">' +
+      '<span class="lg-flag" aria-hidden="true">' + m.flag + '</span>' +
+      '<span class="lg-name">' + esc(m.name) + '</span>' +
+      '<span class="lg-code">' + m.code + '</span>' +
+      '<svg class="glyph lg-check" aria-hidden="true"><use href="#glyph-check"></use></svg>' +
+    '</button>';
+  }).join('');
+}
+function openLangSheet() {
+  if (state.langOpen) return;
+  state.langOpen = true;
+  renderLangList();
+  $('#langBackdrop').classList.add('on');
+  $('#langSheet').classList.add('on');
+  $('#langBackdrop').setAttribute('aria-hidden', 'false');
+  $('#langSheet').setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  histPush('lang-sheet');
+  const cur = $('#langList .lang-opt.on');
+  if (cur) { try { cur.focus({ preventScroll: true }); } catch (e) {} }
+}
+function closeLangSheetRaw() {
+  if (!state.langOpen) return;
+  state.langOpen = false;
+  $('#langBackdrop').classList.remove('on');
+  $('#langSheet').classList.remove('on');
+  $('#langBackdrop').setAttribute('aria-hidden', 'true');
+  $('#langSheet').setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+function closeLangSheet() {
+  if (!state.langOpen) return;
+  closeLangSheetRaw();
+  histUnwind();
+}
+function rebuildSearchIndex() {
+  SHOPS.forEach(function (s) {
+    s.searchLoc = s.search + ' ' + regionLabel(s.region).toLowerCase() + ' ' + catText(s.category).toLowerCase();
+  });
+  OV_SHOPS.forEach(function (s) {
+    s.searchLoc = s.search + ' ' + countryLabel(s.country).toLowerCase() + ' ' + cityLabel(s.city).toLowerCase();
+  });
+}
+function updateDynamicChrome() {
+  const m = LANG_META[LANG];
+  document.documentElement.lang = m.html;
+  document.title = t('app.title');
+  const flag = $('#langBtnFlag'), code = $('#langBtnCode'), btn = $('#langBtn');
+  if (flag) flag.textContent = m.flag;
+  if (code) code.textContent = m.code;
+  if (btn) btn.setAttribute('aria-label', t('lang.btn.aria'));
+  $('#topCnt').textContent = t('top.cnt', { n: TOTAL });
+  $('#multiN').textContent = String(MULTI_N);
+  if ($('#reviewN')) $('#reviewN').textContent = String(REVIEW_N);
+  $('#updSrc').textContent = t('upd.src', { date: VERIFIED, urls: URL_N, recs: REC_N, rev: REVIEW_N });
+  const nb = $('#nearBtn');
+  if (nb && !nb.disabled) nb.textContent = state.geo ? t('main.near.on') : t('main.near');
+  if (!$('#geoNote').hidden && state.geoErrKey) renderGeoNote();
+}
+function initFormOptions() {
+  const keep = {};
+  ['alRegion', 'alCat', 'alShop', 'rpShop', 'rpPlat'].forEach(function (id) { const el = $('#' + id); if (el) keep[id] = el.value; });
+  $('#alRegion').innerHTML = ['전체'].concat(REGION_ORDER).map(function (r) { return '<option value="' + r + '">' + esc(regionLabel(r)) + '</option>'; }).join('');
+  $('#alCat').innerHTML = ['전체'].concat(CAT_ORDER).map(function (c) { return '<option value="' + c + '">' + esc(catLabel(c)) + '</option>'; }).join('');
+  $('#rpShop').innerHTML = SHOPS.map(function (s) { return '<option value="' + s.id + '">' + esc(s.name) + ' (' + esc(regionLabel(s.region)) + ' · ' + esc(s.area) + ')</option>'; }).join('');
+  $('#rpPlat').innerHTML = PLAT_NAMES.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('') + '<option value="__unknown">' + esc(t('common.unknown')) + '</option>';
+  ['alRegion', 'alCat', 'rpShop', 'rpPlat'].forEach(function (id) {
+    if (keep[id] && $$('option', $('#' + id)).some(function (o) { return o.value === keep[id]; })) $('#' + id).value = keep[id];
+  });
+  updateAlertShopOptions(keep['alShop'] || '');
+}
+function applyLang(lang, save) {
+  if (LANGS.indexOf(lang) < 0) lang = 'ko';
+  LANG = lang;
+  if (save) { try { localStorage.setItem('magobi.lang', lang); } catch (e) {} }
+  applyStaticI18n();
+  renderLangList();
+  rebuildSearchIndex();
+  updateDynamicChrome();
+  initFormOptions();
+  renderMainFilters();
+  renderMain();
+  if (state.tab === 'deals') renderDeals();
+  else if (state.tab === 'fav') renderFav();
+  else if (state.tab === 'more') setMoreSub(state.moreSub);
+  else if (state.tab === 'overseas') { renderOverseasFilters(); renderOverseas(); }
+  updateTabbar();
+  if (state.sheet) renderSheet(true);
+  if (state.ovSheet) renderOvSheet();
+  if ($('#reportModal').classList.contains('on') && state.sheet) {
+    const sp = SHOP_BY_ID[state.sheet.id];
+    if (sp) fillReportPlatOptions(sp, $('#rmPlat').value);
+  }
+  updateChipFades();
+}
+
 
 /* ═════════════ 데이터 가공 ═════════════ */
 function parseNormal(note) {
@@ -1046,7 +1693,7 @@ function photoFail(img) {
   fig.classList.add('is-mood');
   fig.dataset.ph = 'mood';
   const b = fig.querySelector('.pbadge');
-  if (b) { b.textContent = '분위기 예시'; b.classList.add('mood'); }
+  if (b) { b.textContent = t('badge.mood'); b.classList.add('mood'); }
 }
 /* 카드용 썸네일 마크업 (실제 공개 사진 있으면 먼저 시도, 없으면 분위기 예시) */
 function cardPhotoHTML(shop, extra) {
@@ -1055,8 +1702,8 @@ function cardPhotoHTML(shop, extra) {
   const real = ph.length > 0;
   const src = real ? ph[0] : MOOD_URL[mood];
   return '<figure class="thumb' + (extra ? ' ' + extra : '') + (real ? '' : ' is-mood') + '" data-ph="' + (real ? 'real' : 'mood') + '">' +
-    '<img src="' + esc(src) + '" alt="' + esc(shop.name) + (real ? ' 매장 사진' : ' 분위기 예시 이미지') + '" loading="lazy" decoding="async" data-mood="' + mood + '"' + (real ? ' onerror="photoFail(this)"' : '') + '>' +
-    '<span class="pbadge' + (real ? '' : ' mood') + '">' + (real ? '매장 사진' : '분위기 예시') + '</span>' +
+    '<img src="' + esc(src) + '" alt="' + esc(shop.name) + (real ? t('card.alt.real') : t('hero.alt.mood')) + '" loading="lazy" decoding="async" data-mood="' + mood + '"' + (real ? ' onerror="photoFail(this)"' : '') + '>' +
+    '<span class="pbadge' + (real ? '' : ' mood') + '">' + (real ? t('badge.photo') : t('badge.mood')) + '</span>' +
   '</figure>';
 }
 
@@ -1140,11 +1787,11 @@ SHOPS.forEach(function (shop) {
 DEALS.sort(function (a, b) { return b.rec.off - a.rec.off || a.rec.price - b.rec.price; });
 
 const DEAL_KINDS = [
-  { k: '전체', fn: function () { return true; } },
-  { k: '40%↑', fn: function (d) { return d.rec.off >= 40; } },
-  { k: '주간 할인', fn: function (d) { return d.rec.note.indexOf('주간') >= 0; } },
-  { k: '야간 요금', fn: function (d) { return d.rec.note.indexOf('야간') >= 0; } },
-  { k: '첫방문·이벤트', fn: function (d) { return /첫방문|이벤트/.test(d.rec.note); } }
+  { k: '전체', key: 'deal.all', fn: function () { return true; } },
+  { k: '40%↑', key: 'deal.k40', fn: function (d) { return d.rec.off >= 40; } },
+  { k: '주간 할인', key: 'deal.weekday', fn: function (d) { return d.rec.note.indexOf('주간') >= 0; } },
+  { k: '야간 요금', key: 'deal.night', fn: function (d) { return d.rec.note.indexOf('야간') >= 0; } },
+  { k: '첫방문·이벤트', key: 'deal.first', fn: function (d) { return /첫방문|이벤트/.test(d.rec.note); } }
 ];
 
 /* ═════════════ state ═════════════ */
@@ -1154,7 +1801,7 @@ const state = {
   deal: '전체', moreSub: 'alert', mainLimit: PAGE_SIZE, dealLimit: PAGE_SIZE,
   fav: new Set(), cmp: new Set(), alerts: [], reports: [],
   geo: null, radius: '전체',
-  sheet: null,
+  sheet: null, langOpen: false, geoErrKey: null,
   ov: { country: '전체', city: '전체', kind: '전체', q: '', sort: 'rating', limit: PAGE_SIZE },
   ovSheet: null
 };
@@ -1224,6 +1871,7 @@ function histUnwind() {
 }
 /* 뒤로가기(popstate)로 닫을 때: 열려 있는 가장 위 시트/모달을 history 건드리지 않고 닫기 */
 function closeTopOverlayRaw() {
+  if (state.langOpen) { closeLangSheetRaw(); return true; }
   if (!$('#copyFall').hidden) { closeCopyFallbackRaw(); return true; }
   if ($('#reportModal').classList.contains('on')) { closeReportModalRaw(); return true; }
   if (state.ovSheet) { closeOvSheetRaw(); return true; }
@@ -1310,7 +1958,7 @@ function closeCopyFallback() {
 function copyUrl(url) {
   if (!url) return;
   copyUrlToClipboard(url).then(function (ok) {
-    if (ok) toast('주소를 복사했어요 — 브라우저에 붙여넣기해 열어 주세요!');
+    if (ok) toast(t('copy.toast'));
     else showCopyFallback(url);
   });
 }
@@ -1335,58 +1983,63 @@ function applyGeoDistances() {
       ? haversineM(state.geo.lat, state.geo.lng, s.lat, s.lng) : null;
   });
 }
-function geoErrText(err) {
-  if (!err) return '위치 정보를 가져오지 못했어요.';
-  if (err.code === 1) return '위치 권한이 거부되어 있어요.';
-  if (err.code === 2) return '현재 위치를 확인할 수 없어요.';
-  if (err.code === 3) return '위치 확인 시간이 초과됐어요.';
-  return '위치 정보를 가져오지 못했어요.';
+function geoErrKey(err) {
+  if (!err) return 'geo.err.default';
+  if (err.code === 1) return 'geo.err.1';
+  if (err.code === 2) return 'geo.err.2';
+  if (err.code === 3) return 'geo.err.3';
+  return 'geo.err.default';
 }
-function geoFail(msg) {
-  state.geo = null; state.radius = '전체';
+function renderGeoNote() {
+  const note = $('#geoNote');
+  if (!note || !state.geoErrKey) return;
+  note.hidden = false;
+  note.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><div><b>' + t('geo.fail.title') + '</b> ' + esc(t(state.geoErrKey)) +
+    '<small>' + t('geo.fail.small') + '</small></div>';
+}
+function geoFail(msgKey) {
+  state.geo = null; state.radius = '전체'; state.geoErrKey = msgKey || 'geo.err.default';
   applyGeoDistances();
   const btn = $('#nearBtn');
   btn.disabled = false; btn.classList.remove('on'); btn.setAttribute('aria-pressed', 'false');
-  btn.textContent = '📍 내 주변';
+  btn.textContent = t('main.near');
   $('#radiusRow').hidden = true;
-  const note = $('#geoNote');
-  note.hidden = false;
-  note.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><div><b>위치 정보를 가져올 수 없어요.</b> ' + esc(msg) +
-    '<small>① 아래 <b>시·도 → 시·구 → 동네</b> 필터로 직접 골라 보세요. ② 피클 미니앱 화면에서는 위치 권한이 막힐 수 있어요 — <b>정식 웹앱(크롬)</b>에서 주소를 열면 GPS를 사용할 수 있어요.</small></div>';
-  toast('위치를 확인할 수 없어요 — 시·도 → 시·구 → 동네 필터를 이용해 주세요');
+  renderGeoNote();
+  toast(t('geo.fail.toast'));
   renderMainFilters(); renderMain();
 }
 function geoSuccess(lat, lng) {
   state.geo = { lat: lat, lng: lng };
+  state.geoErrKey = null;
   state.radius = '전체';
   applyGeoDistances();
   const btn = $('#nearBtn');
   btn.disabled = false; btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true');
-  btn.textContent = '📍 내 주변 켜짐';
+  btn.textContent = t('main.near.on');
   $('#geoNote').hidden = true;
   $('#radiusRow').hidden = false;
   state.sort = 'dist'; state.mainLimit = PAGE_SIZE;
   renderMainFilters(); renderMain();
   const n3 = SHOPS.filter(function (s) { return s.dist != null && s.dist <= 3000; }).length;
   const nNo = SHOPS.filter(function (s) { return s.dist == null; }).length;
-  toast('현재 위치 기준 거리순으로 정렬했어요 · 3km 내 ' + n3 + '곳' + (nNo ? ' (좌표 없는 ' + nNo + '곳은 맨 뒤)' : ''));
+  toast(t('geo.ok.toast', { n3: n3, tail: nNo ? t('geo.no.coords.tail', { n: nNo }) : '' }));
 }
 function requestNearby() {
-  if (!('geolocation' in navigator)) { geoFail('이 브라우저에서는 위치 기능을 쓸 수 없어요.'); return; }
+  if (!('geolocation' in navigator)) { geoFail('geo.err.unsupported'); return; }
   const btn = $('#nearBtn');
-  btn.disabled = true; btn.textContent = '📍 위치 확인 중…';
+  btn.disabled = true; btn.textContent = t('main.near.loading');
   let settled = false;
-  const kill = setTimeout(function () { if (!settled) { settled = true; geoFail('위치 확인 시간이 초과됐어요.'); } }, 9500);
+  const kill = setTimeout(function () { if (!settled) { settled = true; geoFail('geo.err.3'); } }, 9500);
   try {
     navigator.geolocation.getCurrentPosition(function (pos) {
       if (settled) return; settled = true; clearTimeout(kill);
       geoSuccess(pos.coords.latitude, pos.coords.longitude);
     }, function (err) {
       if (settled) return; settled = true; clearTimeout(kill);
-      geoFail(geoErrText(err));
+      geoFail(geoErrKey(err));
     }, { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 });
   } catch (e) {
-    if (!settled) { settled = true; clearTimeout(kill); geoFail('위치 권한을 요청할 수 없어요.'); }
+    if (!settled) { settled = true; clearTimeout(kill); geoFail('geo.err.denied.req'); }
   }
 }
 
@@ -1405,7 +2058,7 @@ function matchShop(shop, f) {
   const q = (f.q || '').trim().toLowerCase();
   if (q) {
     const terms = q.split(/\s+/);
-    for (let i = 0; i < terms.length; i++) if (shop.search.indexOf(terms[i]) < 0) return false;
+    for (let i = 0; i < terms.length; i++) if ((shop.searchLoc || shop.search).indexOf(terms[i]) < 0) return false;
   }
   return true;
 }
@@ -1454,7 +2107,7 @@ function renderSubareaChips() {
   const prevScroll = sc.scrollLeft;
   sc.innerHTML = chips.map(function (x) {
     const on = state.subarea === x.k;
-    return '<button type="button" class="chip sub' + (on ? ' on' : '') + '" data-act="subarea" data-k="' + esc(x.k) + '" aria-pressed="' + on + '">' + esc(x.k) + '<span class="n">' + x.n + '</span></button>';
+    return '<button type="button" class="chip sub' + (on ? ' on' : '') + '" data-act="subarea" data-k="' + esc(x.k) + '" aria-pressed="' + on + '">' + esc(x.k === '전체' ? t('common.all') : x.k) + '<span class="n">' + x.n + '</span></button>';
   }).join('');
   if (subAreaShownFor !== state.region) { sc.scrollLeft = 0; subAreaShownFor = state.region; }
   else sc.scrollLeft = prevScroll;
@@ -1486,7 +2139,7 @@ function renderHoodChips() {
   const prevScroll = sc.scrollLeft;
   sc.innerHTML = chips.map(function (x) {
     const on = state.hood === x.k;
-    return '<button type="button" class="chip hoodchip' + (on ? ' on' : '') + '" data-act="hood" data-k="' + esc(x.k) + '" aria-pressed="' + on + '">' + esc(x.k) + '<span class="n">' + x.n + '</span></button>';
+    return '<button type="button" class="chip hoodchip' + (on ? ' on' : '') + '" data-act="hood" data-k="' + esc(x.k) + '" aria-pressed="' + on + '">' + esc(x.k === '전체' ? t('common.all') : x.k) + '<span class="n">' + x.n + '</span></button>';
   }).join('');
   if (hoodShownFor !== key) { sc.scrollLeft = 0; hoodShownFor = key; }
   else sc.scrollLeft = prevScroll;
@@ -1501,7 +2154,7 @@ function renderRadiusChips() {
   box.innerHTML = RADIUS_OPTS.map(function (o) {
     const on = state.radius === o.k;
     const n = SHOPS.filter(function (s) { return matchShop(s, Object.assign({}, state, { radius: o.k })); }).length;
-    return '<button type="button" class="chip rad' + (on ? ' on' : '') + '" data-act="radius" data-k="' + o.k + '" aria-pressed="' + on + '">' + o.k + '<span class="n">' + n + '</span></button>';
+    return '<button type="button" class="chip rad' + (on ? ' on' : '') + '" data-act="radius" data-k="' + o.k + '" aria-pressed="' + on + '">' + (o.k === '전체' ? t('common.all') : o.k) + '<span class="n">' + n + '</span></button>';
   }).join('');
 }
 
@@ -1512,7 +2165,7 @@ function renderMainFilters() {
   $('#regionChips').innerHTML = ['전체'].concat(REGION_ORDER).map(function (k) {
     const n = SHOPS.filter(function (s) { return matchShop(s, Object.assign({}, state, { region: k, subarea: '전체', hood: '전체' })); }).length;
     const on = state.region === k;
-    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="region" data-k="' + k + '" aria-pressed="' + on + '">' + k + '<span class="n">' + n + '</span></button>';
+    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="region" data-k="' + k + '" aria-pressed="' + on + '">' + esc(regionLabel(k)) + '<span class="n">' + n + '</span></button>';
   }).join('');
   setFilterLabel('lblRegion', state.region !== '전체');
   renderSubareaChips();
@@ -1526,7 +2179,7 @@ function renderMainFilters() {
   setFilterLabel('lblCond', state.multiOnly || state.reviewOnly);
   $('#sortSeg').innerHTML = SORTS.map(function (s) {
     const on = state.sort === s.k;
-    return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="sort" data-k="' + s.k + '" aria-pressed="' + on + '">' + s.t + '</button>';
+    return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="sort" data-k="' + s.k + '" aria-pressed="' + on + '">' + t(s.key) + '</button>';
   }).join('');
   const mc = $('#multiChip');
   mc.classList.toggle('on', state.multiOnly);
@@ -1541,8 +2194,8 @@ function renderMainFilters() {
 
 /* 카드 배지용 리뷰 문구 — 평점은 원본 10점 만점 표기 그대로 */
 function reviewBadgeText(shop) {
-  if (shop.rating != null) return '★ ' + shop.rating.toFixed(1) + ' · 리뷰 ' + fmt(shop.reviewCount);
-  return '리뷰 ' + fmt(shop.reviewCount) + '건';
+  if (shop.rating != null) return t('card.rev.rating', { r: shop.rating.toFixed(1), n: fmt(shop.reviewCount) });
+  return t('card.rev.count', { n: fmt(shop.reviewCount) });
 }
 
 function platBarsCard(shop) {
@@ -1565,19 +2218,19 @@ function shopCard(shop) {
   const badges = [];
   if (state.geo && shop.dist != null) badges.push('<span class="badge dist">📍 ' + fmtDist(shop.dist) + '</span>');
   if (shop.reviewCount > 0) badges.push('<span class="badge rev">' + reviewBadgeText(shop) + '</span>');
-  if (shop.platCount >= 2) badges.push('<span class="badge multi">멀티 비교 ' + shop.platCount + '개</span>');
-  else badges.push('<span class="badge soft">단일 플랫폼</span>');
-  if (shop.disc > 0) badges.push('<span class="badge disc">최대 ' + shop.disc + '% 할인</span>');
+  if (shop.platCount >= 2) badges.push('<span class="badge multi">' + t('badge.multi', { n: shop.platCount }) + '</span>');
+  else badges.push('<span class="badge soft">' + t('badge.single') + '</span>');
+  if (shop.disc > 0) badges.push('<span class="badge disc">' + t('badge.disc', { n: shop.disc }) + '</span>');
 
   const foot = shop.platCount >= 2
-    ? '<span class="bestplat">최저가 플랫폼 <b>' + esc(shop.bestNames) + '</b></span>' +
+    ? '<span class="bestplat">' + t('card.bestplat', { names: '<b>' + esc(bestNamesOf(shop)) + '</b>' }) + '</span>' +
       (shop.save > 0
-        ? '<span class="save">최고가 대비 <b>-' + won(shop.save) + '</b></span>'
-        : '<span class="save same">플랫폼별 최저가 동일</span>')
-    : '<span class="bestplat">공개 플랫폼 <b>' + esc(shop.plats[0].name) + '</b> 1곳</span>' +
-      '<span class="save same">공개 가격 ' + shop.records.length + '건</span>';
+        ? '<span class="save">' + t('card.vshigh', { price: '<b>-' + won(shop.save) + '</b>' }) + '</span>'
+        : '<span class="save same">' + t('card.same') + '</span>')
+    : '<span class="bestplat">' + t('card.singleplat', { name: '<b>' + esc(shop.plats[0].name) + '</b>' }) + '</span>' +
+      '<span class="save same">' + t('card.pubprices', { n: shop.records.length }) + '</span>';
 
-  return '<article class="shop card" data-act="open" data-id="' + shop.id + '" role="button" tabindex="0" aria-label="' + esc(shop.name) + ' 상세 보기">' +
+  return '<article class="shop card" data-act="open" data-id="' + shop.id + '" role="button" tabindex="0" aria-label="' + esc(t('card.aria', { name: shop.name })) + '">' +
     '<div class="shop-top">' +
       cardPhotoHTML(shop) +
       '<div class="shop-main">' +
@@ -1586,48 +2239,48 @@ function shopCard(shop) {
             '<h3 class="shop-name">' + esc(shop.name) + '</h3>' +
             '<div class="badges">' + badges.join('') + '</div>' +
           '</div>' +
-          '<button type="button" class="icon-btn heart-btn' + (fav ? ' on' : '') + '" data-act="fav" data-id="' + shop.id + '" aria-pressed="' + fav + '" aria-label="' + esc(shop.name) + ' 찜하기">' + glyph('heart') + '</button>' +
+          '<button type="button" class="icon-btn heart-btn' + (fav ? ' on' : '') + '" data-act="fav" data-id="' + shop.id + '" aria-pressed="' + fav + '" aria-label="' + esc(t('card.fav.aria', { name: shop.name })) + '">' + glyph('heart') + '</button>' +
         '</div>' +
         '<div class="meta">' +
-          '<span><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg> ' + esc(shop.region) + ' · ' + esc(shop.area) + '</span>' +
+          '<span><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg> ' + esc(regionLabel(shop.region)) + ' · ' + esc(shop.area) + '</span>' +
           '<span class="dot">·</span>' +
-          '<span><svg class="glyph" aria-hidden="true"><use href="#glyph-clock"></use></svg> ' + esc(shop.hours) + '</span>' +
+          '<span><svg class="glyph" aria-hidden="true"><use href="#glyph-clock"></use></svg> ' + esc(hoursText(shop.hours)) + '</span>' +
         '</div>' +
         '<div class="meta sub">' + esc(catText(shop.category)) + '</div>' +
       '</div>' +
     '</div>' +
     '<div class="best-line">' +
-      '<span class="best-k">최저</span><b class="best-price">' + won(shop.minPrice) + '</b>' +
-      '<span class="best-plat">' + esc(shop.bestNames) + '</span>' +
+      '<span class="best-k">' + t('card.best') + '</span><b class="best-price">' + won(shop.minPrice) + '</b>' +
+      '<span class="best-plat">' + esc(bestNamesOf(shop)) + '</span>' +
     '</div>' +
     '<div class="best-course">' + esc(r.course) + '</div>' +
     (r.note ? '<div class="best-note">' + esc(r.note) + '</div>' : '') +
     '<div class="pbars">' + platBarsCard(shop) + '</div>' +
     '<div class="pfoot">' + foot + '</div>' +
     '<div class="shop-foot">' +
-      '<button type="button" class="cmp-btn' + (cmp ? ' on' : '') + '" data-act="cmp" data-id="' + shop.id + '" aria-pressed="' + cmp + '">' + glyph(cmp ? 'check' : 'plus') + (cmp ? '비교 중' : '비교 담기') + '</button>' +
-      '<span class="more">상세 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>' +
+      '<button type="button" class="cmp-btn' + (cmp ? ' on' : '') + '" data-act="cmp" data-id="' + shop.id + '" aria-pressed="' + cmp + '">' + glyph(cmp ? 'check' : 'plus') + (cmp ? t('card.cmp.on') : t('card.cmp.add')) + '</button>' +
+      '<span class="more">' + t('card.more') + ' <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>' +
     '</div>' +
   '</article>';
 }
 
 function emptyMainHTML() {
   const bits = [];
-  if (state.region !== '전체') bits.push(state.region);
+  if (state.region !== '전체') bits.push(regionLabel(state.region));
   if (state.subarea !== '전체') bits.push(state.subarea);
   if (state.hood !== '전체') bits.push(state.hood);
   if (state.cat !== '전체') bits.push(catLabel(state.cat));
-  if (state.multiOnly) bits.push('멀티 비교만');
-  if (state.reviewOnly) bits.push('리뷰 있는 곳만');
+  if (state.multiOnly) bits.push(t('cond.multi'));
+  if (state.reviewOnly) bits.push(t('empty.reviewonly'));
   const q = (state.q || '').trim();
-  if (q) bits.push('\'' + q + '\' 검색');
+  if (q) bits.push(t('empty.q', { q: q }));
   const why = bits.length
-    ? '<b>' + esc(bits.join(' · ')) + '</b> 조건에 맞는 매장이 없어요.<br>지역·세부지역·동네·유형·검색어를 바꿔서 다시 찾아보세요.'
-    : '지역·세부지역·동네·유형·검색어를 바꿔서 다시 찾아보세요.';
+    ? t('empty.cond', { bits: esc(bits.join(' · ')) })
+    : t('empty.cond.plain');
   return '<div class="card empty">' +
-    '<b>조건에 맞는 매장이 없어요</b>' +
+    '<b>' + t('empty.none.b') + '</b>' +
     '<p>' + why + '</p>' +
-    '<button type="button" class="btn ghost" data-act="reset" style="min-height:44px;font-size:13px">필터 초기화</button>' +
+    '<button type="button" class="btn ghost" data-act="reset" style="min-height:44px;font-size:13px">' + t('reset.filters') + '</button>' +
   '</div>';
 }
 
@@ -1635,12 +2288,12 @@ function renderMain() {
   const items = mainItems();
   const total = items.length;
   const shown = Math.min(state.mainLimit, total);
-  const scope = state.region === '전체' ? '' : state.region + (state.subarea !== '전체' ? ' · ' + state.subarea : '') + (state.hood !== '전체' ? ' · ' + state.hood : '') + ' · ';
-  $('#mainCount').textContent = scope + '조건에 맞는 ' + total + '곳' + (total > shown ? ' · ' + shown + '곳 표시 중' : '');
+  const scope = state.region === '전체' ? '' : regionLabel(state.region) + (state.subarea !== '전체' ? ' · ' + state.subarea : '') + (state.hood !== '전체' ? ' · ' + state.hood : '') + ' · ';
+  $('#mainCount').textContent = scope + t('main.count', { n: total }) + (total > shown ? t('main.count.more', { shown: shown }) : '');
   $('#shopList').innerHTML = total ? items.slice(0, shown).map(shopCard).join('') : emptyMainHTML();
   const mw = $('#mainMore');
   if (mw) mw.innerHTML = total > shown
-    ? '<button type="button" class="btn ghost block" data-act="more-main" id="mainMoreBtn">더 보기 · ' + Math.min(PAGE_SIZE, total - shown) + '곳 더 (' + shown + ' / ' + total + ')</button>'
+    ? '<button type="button" class="btn ghost block" data-act="more-main" id="mainMoreBtn">' + t('list.more', { n: Math.min(PAGE_SIZE, total - shown), shown: shown, total: total }) + '</button>'
     : '';
 }
 
@@ -1650,31 +2303,33 @@ function dealCard(it) {
   const fav = state.fav.has(shop.id);
   let pct;
   if (rec.off > 0) {
-    pct = '<span class="deal-pct" aria-label="정가 대비 ' + rec.off + '퍼센트 할인"><span class="num">' + rec.off + '<small>%</small></span><span class="lbl">할인</span></span>';
+    pct = '<span class="deal-pct" aria-label="' + t('deal.off.aria', { n: rec.off }) + '"><span class="num">' + rec.off + '<small>%</small></span><span class="lbl">' + t('deal.off.lbl') + '</span></span>';
   } else {
-    const lbl = rec.note.indexOf('첫') >= 0 ? '첫방문' : (rec.note.indexOf('이벤트') >= 0 ? '이벤트' : '주간');
-    pct = '<span class="deal-pct" aria-label="' + lbl + ' 공개가"><span class="num alt">' + lbl + '</span><span class="lbl">혜택</span></span>';
+    const isFirst = rec.note.indexOf('첫') >= 0, isEvent = rec.note.indexOf('이벤트') >= 0;
+    const lbl = isFirst ? t('deal.firstvisit') : (isEvent ? t('deal.event') : t('deal.weekday.short'));
+    const aria = isFirst ? t('deal.firstvisit.aria') : (isEvent ? t('deal.event.aria') : t('deal.weekday.aria'));
+    pct = '<span class="deal-pct" aria-label="' + aria + '"><span class="num alt">' + lbl + '</span><span class="lbl">' + t('deal.benefit.lbl') + '</span></span>';
   }
   const priceRow = rec.normal > rec.price
     ? '<s>' + won(rec.normal) + '</s><span class="arr">→</span><b>' + won(rec.price) + '</b>'
     : '<b>' + won(rec.price) + '</b>';
 
   const tags = [];
-  if (rec.note.indexOf('주간') >= 0) tags.push('주간');
-  if (rec.note.indexOf('야간') >= 0) tags.push('야간');
-  if (/첫방문/.test(rec.note)) tags.push('첫방문');
-  if (/이벤트/.test(rec.note)) tags.push('이벤트');
+  if (rec.note.indexOf('주간') >= 0) tags.push(t('deal.weekday.short'));
+  if (rec.note.indexOf('야간') >= 0) tags.push(t('deal.night.short'));
+  if (/첫방문/.test(rec.note)) tags.push(t('deal.firstvisit'));
+  if (/이벤트/.test(rec.note)) tags.push(t('deal.event'));
 
-  return '<article class="deal card" data-act="open" data-id="' + shop.id + '" data-hl="' + esc(rec.key) + '" role="button" tabindex="0" aria-label="' + esc(shop.name) + ' ' + esc(rec.course) + ' 할인가 상세 보기">' +
+  return '<article class="deal card" data-act="open" data-id="' + shop.id + '" data-hl="' + esc(rec.key) + '" role="button" tabindex="0" aria-label="' + esc(t('deal.card.aria', { name: shop.name, course: rec.course })) + '">' +
     '<div class="deal-top">' +
       cardPhotoHTML(shop, 'deal-thumb') +
       '<div class="deal-info">' +
         '<div class="deal-name-row">' +
           '<h3 class="shop-name">' + esc(shop.name) + '</h3>' +
-          '<button type="button" class="icon-btn heart-btn' + (fav ? ' on' : '') + '" data-act="fav" data-id="' + shop.id + '" aria-pressed="' + fav + '" aria-label="' + esc(shop.name) + ' 찜하기">' + glyph('heart') + '</button>' +
+          '<button type="button" class="icon-btn heart-btn' + (fav ? ' on' : '') + '" data-act="fav" data-id="' + shop.id + '" aria-pressed="' + fav + '" aria-label="' + esc(t('card.fav.aria', { name: shop.name })) + '">' + glyph('heart') + '</button>' +
         '</div>' +
         '<div class="deal-when">' +
-          '<span>' + esc(shop.region) + ' · ' + esc(shop.area) + '</span>' +
+          '<span>' + esc(regionLabel(shop.region)) + ' · ' + esc(shop.area) + '</span>' +
           (state.geo && shop.dist != null ? '<span class="badge dist">📍 ' + fmtDist(shop.dist) + '</span>' : '') +
           (shop.reviewCount > 0 ? '<span class="badge rev">' + reviewBadgeText(shop) + '</span>' : '') +
           pct +
@@ -1691,7 +2346,7 @@ function renderDeals() {
   $('#dealChips').innerHTML = DEAL_KINDS.map(function (kd) {
     const n = DEALS.filter(kd.fn).length;
     const on = state.deal === kd.k;
-    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="deal" data-k="' + kd.k + '" aria-pressed="' + on + '">' + kd.k + '<span class="n">' + n + '</span></button>';
+    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="deal" data-k="' + kd.k + '" aria-pressed="' + on + '">' + t(kd.key) + '<span class="n">' + n + '</span></button>';
   }).join('');
   const kind = DEAL_KINDS.filter(function (k) { return k.k === state.deal; })[0] || DEAL_KINDS[0];
   const items = DEALS.filter(kind.fn);
@@ -1699,10 +2354,10 @@ function renderDeals() {
   const shown = Math.min(state.dealLimit, total);
   $('#dealList').innerHTML = total
     ? items.slice(0, shown).map(dealCard).join('')
-    : '<div class="card empty"><b>해당하는 할인 공개가가 없어요</b><p>다른 유형을 골라 보세요.</p></div>';
+    : '<div class="card empty"><b>' + t('deals.empty.b') + '</b><p>' + t('deals.empty.p') + '</p></div>';
   const mw = $('#dealMore');
   if (mw) mw.innerHTML = total > shown
-    ? '<button type="button" class="btn ghost block" data-act="more-deal" id="dealMoreBtn">더 보기 · ' + Math.min(PAGE_SIZE, total - shown) + '곳 더 (' + shown + ' / ' + total + ')</button>'
+    ? '<button type="button" class="btn ghost block" data-act="more-deal" id="dealMoreBtn">' + t('list.more', { n: Math.min(PAGE_SIZE, total - shown), shown: shown, total: total }) + '</button>'
     : '';
   updateChipFades();
 }
@@ -1713,10 +2368,10 @@ function favRowHTML(shop) {
   return '<div class="fav-row">' +
     '<button type="button" class="fav-main" data-act="open" data-id="' + shop.id + '">' +
       '<b>' + esc(shop.name) + '</b>' +
-      '<span>' + esc(shop.region) + ' · ' + esc(shop.area) + ' · 최저 ' + won(shop.minPrice) + ' (' + esc(shop.bestNames) + ')' + (shop.platCount >= 2 ? ' · 멀티 비교 ' + shop.platCount + '개' : '') + '</span>' +
+      '<span>' + esc(regionLabel(shop.region)) + ' · ' + esc(shop.area) + ' · ' + t('fav.row.low', { price: won(shop.minPrice) }) + ' (' + esc(bestNamesOf(shop)) + ')' + (shop.platCount >= 2 ? ' · ' + t('badge.multi', { n: shop.platCount }) : '') + '</span>' +
     '</button>' +
-    '<button type="button" class="cmp-btn' + (inCmp ? ' on' : '') + '" data-act="cmp" data-id="' + shop.id + '" aria-pressed="' + inCmp + '">' + glyph(inCmp ? 'check' : 'plus') + (inCmp ? '비교 중' : '비교') + '</button>' +
-    '<button type="button" class="icon-btn heart-btn on" data-act="fav" data-id="' + shop.id + '" aria-pressed="true" aria-label="' + esc(shop.name) + ' 찜 해제">' + glyph('heart') + '</button>' +
+    '<button type="button" class="cmp-btn' + (inCmp ? ' on' : '') + '" data-act="cmp" data-id="' + shop.id + '" aria-pressed="' + inCmp + '">' + glyph(inCmp ? 'check' : 'plus') + (inCmp ? t('card.cmp.on') : t('card.cmp.short')) + '</button>' +
+    '<button type="button" class="icon-btn heart-btn on" data-act="fav" data-id="' + shop.id + '" aria-pressed="true" aria-label="' + esc(t('card.fav.off.aria', { name: shop.name })) + '">' + glyph('heart') + '</button>' +
   '</div>';
 }
 
@@ -1725,46 +2380,46 @@ function compareTableHTML(shops) {
     return {
       s: s,
       min: s.minPrice,
-      best: s.bestNames,
-      plats: s.platCount + '곳',
+      best: bestNamesOf(s),
+      plats: t('cmp.plats.n', { n: s.platCount }),
       save: s.save,
       disc: s.disc,
-      recs: s.records.length + '건',
+      recs: t('cmp.recs.n', { n: s.records.length }),
       course: s.minRec.course,
-      area: s.region + ' · ' + s.area,
-      hours: s.hours
+      area: regionLabel(s.region) + ' · ' + s.area,
+      hours: hoursText(s.hours)
     };
   });
   const rows = [
-    { label: '최저가', cls: 'big', fn: function (c) { return won(c.min); } },
-    { label: '최저가 플랫폼', cls: '', fn: function (c) { return esc(c.best); } },
-    { label: '플랫폼 수', cls: '', fn: function (c) { return c.plats; } },
-    { label: '최고가 대비', cls: 'coral', fn: function (c) { return c.save > 0 ? '-' + won(c.save) : '—'; } },
-    { label: '최대 할인율', cls: 'coral', fn: function (c) { return c.disc > 0 ? c.disc + '%' : '—'; } },
-    { label: '공개 가격', cls: '', fn: function (c) { return c.recs; } },
-    { label: '최저가 코스', cls: 'dim', fn: function (c) { return esc(c.course); } },
-    { label: '지역·상권', cls: '', fn: function (c) { return esc(c.area); } },
-    { label: '영업시간', cls: 'dim', fn: function (c) { return esc(c.hours); } }
+    { label: t('cmp.row.min'), cls: 'big', fn: function (c) { return won(c.min); } },
+    { label: t('cmp.row.plat'), cls: '', fn: function (c) { return esc(c.best); } },
+    { label: t('cmp.row.plats'), cls: '', fn: function (c) { return c.plats; } },
+    { label: t('cmp.row.save'), cls: 'coral', fn: function (c) { return c.save > 0 ? '-' + won(c.save) : '—'; } },
+    { label: t('cmp.row.disc'), cls: 'coral', fn: function (c) { return c.disc > 0 ? c.disc + '%' : '—'; } },
+    { label: t('cmp.row.price'), cls: '', fn: function (c) { return c.recs; } },
+    { label: t('cmp.row.course'), cls: 'dim', fn: function (c) { return esc(c.course); } },
+    { label: t('cmp.row.area'), cls: '', fn: function (c) { return esc(c.area); } },
+    { label: t('cmp.row.hours'), cls: 'dim', fn: function (c) { return esc(c.hours); } }
   ];
 
   let html = '<div class="cmp-card"><div class="cmp-scroll"><div class="cmp-table" style="--n:' + cols.length + '">';
   html += '<div class="ct-lbl ct-head"></div>';
   cols.forEach(function (c) {
     html += '<div class="ct-head">' +
-      '<button type="button" class="ct-x" data-act="cmp" data-id="' + c.s.id + '" aria-label="' + esc(c.s.name) + ' 비교에서 빼기">' + glyph('x') + '</button>' +
+      '<button type="button" class="ct-x" data-act="cmp" data-id="' + c.s.id + '" aria-label="' + esc(t('cmp.remove.aria', { name: c.s.name })) + '">' + glyph('x') + '</button>' +
       '<span class="ct-name">' + esc(c.s.name) + '</span>' +
-      '<span class="ct-reg">' + esc(c.s.region) + ' · ' + esc(c.s.area) + '</span>' +
+      '<span class="ct-reg">' + esc(regionLabel(c.s.region)) + ' · ' + esc(c.s.area) + '</span>' +
     '</div>';
   });
   rows.forEach(function (r) {
-    html += '<div class="ct-lbl">' + r.label + '</div>';
+    html += '<div class="ct-lbl">' + esc(r.label) + '</div>';
     cols.forEach(function (c) {
       html += '<div class="ct-val' + (r.cls ? ' ' + r.cls : '') + '">' + r.fn(c) + '</div>';
     });
   });
   html += '</div></div>';
-  if (cols.length >= 3) html += '<p class="cmp-hint">3곳을 비교하면 표를 좌우로 넘겨서 볼 수 있어요.</p>';
-  html += '<p class="cmp-hint">최저가·최고가 대비·할인율은 각 매장의 공개 가격 기록 기준이에요(단독 선택 불가 옵션 제외).</p>';
+  if (cols.length >= 3) html += '<p class="cmp-hint">' + t('cmp.hint.scroll') + '</p>';
+  html += '<p class="cmp-hint">' + t('cmp.hint.note') + '</p>';
   html += '</div>';
   return html;
 }
@@ -1777,12 +2432,12 @@ function renderFav() {
   $('#cmpCount').textContent = cmps.length + '/3';
   $('#favList').innerHTML = favs.length
     ? favs.map(favRowHTML).join('')
-    : '<div class="card empty"><b>아직 찜한 매장이 없어요</b><p>최저가 탭에서 하트를 눌러 마음에 드는 매장을 담아 보세요.</p><button type="button" class="btn ghost" data-act="goto-main" style="min-height:44px;font-size:13px">최저가 보러 가기</button></div>';
+    : '<div class="card empty"><b>' + t('fav.empty.b') + '</b><p>' + t('fav.empty.p') + '</p><button type="button" class="btn ghost" data-act="goto-main" style="min-height:44px;font-size:13px">' + t('fav.goto.main') + '</button></div>';
 
   $('#cmpClear').hidden = cmps.length === 0;
   $('#cmpWrap').innerHTML = cmps.length
     ? compareTableHTML(cmps)
-    : '<div class="card empty"><b>비교할 매장이 없어요</b><p>찜한 매장이나 최저가 탭에서 ‘비교 담기’를 눌러<br>2~3곳을 나란히 놓고 비교해 보세요.</p></div>';
+    : '<div class="card empty"><b>' + t('fav.cmp.empty.b') + '</b><p>' + t('fav.cmp.empty.p') + '</p></div>';
 }
 
 /* ═════════════ TAB 4 : 알림·제보 ═════════════ */
@@ -1807,30 +2462,30 @@ function renderAlerts() {
   $('#alertCount').textContent = String(state.alerts.length);
   const wrap = $('#alertList');
   if (!state.alerts.length) {
-    wrap.innerHTML = '<div class="card empty" style="background:var(--fill);padding:22px 14px"><p>아직 설정한 알림이 없어요.<br>지역·유형·목표가를 정해 두면 현재 최저가와 비교해 보여 드려요.</p></div>';
+    wrap.innerHTML = '<div class="card empty" style="background:var(--fill);padding:22px 14px"><p>' + t('alerts.empty') + '</p></div>';
     return;
   }
   wrap.innerHTML = state.alerts.map(function (a) {
     const m = alertMatch(a);
-    const shopName = a.shopId ? ((SHOP_BY_ID[a.shopId] || {}).name || '') : '전체 매장';
+    const shopName = a.shopId ? ((SHOP_BY_ID[a.shopId] || {}).name || '') : t('alert.allshops');
     const cat = a.cat || '전체';
     let sub, cls = 'item-sub';
     if (!m) {
-      sub = '조건에 맞는 매장이 없어요';
+      sub = t('alert.nomatch');
     } else if (m.price <= a.target) {
-      sub = '🎯 조건 충족 — 지금 ' + m.shop.name + ' ' + won(m.price);
+      sub = t('alert.met', { shop: m.shop.name, price: won(m.price) });
       cls = 'item-sub met';
     } else {
-      sub = '현재 최저 ' + won(m.price) + ' · ' + m.shop.name + ' · 목표까지 ' + won(m.price - a.target);
+      sub = t('alert.now', { price: won(m.price), shop: m.shop.name, gap: won(m.price - a.target) });
     }
-    if (!a.on) sub = '알림 꺼짐 · ' + sub;
+    if (!a.on) sub = t('alert.off') + sub;
     return '<div class="item">' +
       '<div class="item-main">' +
-        '<div class="item-title">' + esc(a.region) + ' · ' + esc(shopName) + ' · ' + esc(catLabel(cat)) + ' · ' + won(a.target) + ' 이하</div>' +
+        '<div class="item-title">' + esc(regionLabel(a.region)) + ' · ' + esc(shopName) + ' · ' + esc(catLabel(cat)) + ' · ' + esc(t('alert.title.le', { price: won(a.target) })) + '</div>' +
         '<div class="' + cls + '">' + esc(sub) + '</div>' +
       '</div>' +
-      '<button type="button" class="sw-btn" role="switch" aria-checked="' + (!!a.on) + '" data-act="alert-toggle" data-id="' + esc(a.id) + '" aria-label="알림 켜기 끄기"><span class="switch' + (a.on ? ' on' : '') + '"></span></button>' +
-      '<button type="button" class="icon-btn" data-act="alert-del" data-id="' + esc(a.id) + '" aria-label="알림 삭제">' + glyph('trash') + '</button>' +
+      '<button type="button" class="sw-btn" role="switch" aria-checked="' + (!!a.on) + '" data-act="alert-toggle" data-id="' + esc(a.id) + '" aria-label="' + t('alert.toggle.aria') + '"><span class="switch' + (a.on ? ' on' : '') + '"></span></button>' +
+      '<button type="button" class="icon-btn" data-act="alert-del" data-id="' + esc(a.id) + '" aria-label="' + t('alert.del.aria') + '">' + glyph('trash') + '</button>' +
     '</div>';
   }).join('');
 }
@@ -1839,36 +2494,36 @@ function renderReports() {
   $('#reportCount').textContent = String(state.reports.length);
   const wrap = $('#reportList');
   if (!state.reports.length) {
-    wrap.innerHTML = '<div class="card empty" style="background:var(--fill);padding:22px 14px"><p>아직 접수된 제보가 없어요.<br>다른 앱에서 본 가격이나 오늘만 하는 특가를 알려 주세요.</p></div>';
+    wrap.innerHTML = '<div class="card empty" style="background:var(--fill);padding:22px 14px"><p>' + t('reports.empty') + '</p></div>';
     return;
   }
   wrap.innerHTML = state.reports.map(function (r) {
     const bits = [];
-    if (r.platformName) bits.push(r.platformName);
+    if (r.platformName) bits.push(rpPlatLabel(r.platformName));
     if (r.price) bits.push(won(r.price));
-    if (r.memo) bits.push(r.memo);
+    if (r.memo) bits.push(rpMemoLabel(r.memo));
     const sub = bits.join(' · ');
     return '<div class="item">' +
       '<div class="item-main">' +
-        '<div class="item-title">' + esc(r.type) + ' · ' + esc(r.shopName) + '</div>' +
+        '<div class="item-title">' + esc(rpTypeLabel(r.type)) + ' · ' + esc(r.shopName) + '</div>' +
         '<div class="item-sub">' + esc(sub) + '</div>' +
-        '<div class="item-sub wait">' + timeStr(r.t) + ' 저장 · 이 기기에만 보관</div>' +
+        '<div class="item-sub wait">' + esc(t('report.saved', { time: timeStr(r.t) })) + '</div>' +
       '</div>' +
-      '<button type="button" class="icon-btn" data-act="report-del" data-id="' + esc(r.id) + '" aria-label="제보 삭제">' + glyph('trash') + '</button>' +
+      '<button type="button" class="icon-btn" data-act="report-del" data-id="' + esc(r.id) + '" aria-label="' + t('report.del.aria') + '">' + glyph('trash') + '</button>' +
     '</div>';
   }).join('');
 }
 
-function updateAlertShopOptions() {
+function updateAlertShopOptions(prevValue) {
   const region = $('#alRegion').value;
   const cat = $('#alCat').value;
   const sel = $('#alShop');
-  const prev = sel.value;
-  const opts = ['<option value="">전체 매장 (조건 내 최저가)</option>'];
+  const prev = (typeof prevValue === 'string') ? prevValue : sel.value;
+  const opts = ['<option value="">' + esc(t('more.allshops')) + '</option>'];
   SHOPS.forEach(function (s) {
     if (region !== '전체' && s.region !== region) return;
     if (cat !== '전체' && s.cats.indexOf(cat) < 0) return;
-    opts.push('<option value="' + s.id + '">' + esc(s.name) + ' (' + esc(s.region) + ' · ' + esc(s.area) + ')</option>');
+    opts.push('<option value="' + s.id + '">' + esc(s.name) + ' (' + esc(regionLabel(s.region)) + ' · ' + esc(s.area) + ')</option>');
   });
   sel.innerHTML = opts.join('');
   if (prev && $$('option', sel).some(function (o) { return o.value === prev; })) sel.value = prev;
@@ -1902,11 +2557,11 @@ function heroPhotoFail(img) {
   fig.dataset.ph = 'mood';
   fig.classList.add('is-mood');
   const pill = $('#heroPill');
-  if (pill) { pill.textContent = '분위기 예시 이미지'; pill.classList.add('mood'); }
+  if (pill) { pill.textContent = t('sheet.hero.mood.pill'); pill.classList.add('mood'); }
   const th = $('#heroThumbs');
   if (th) th.hidden = true;
   const cap = $('#heroCap');
-  if (cap) cap.textContent = '공개 매장 사진을 불러오지 못해 같은 유형의 분위기 예시 이미지로 대신했어요.';
+  if (cap) cap.textContent = t('sheet.hero.fail.cap');
 }
 
 function heroSet(i) {
@@ -1923,7 +2578,7 @@ function heroSet(i) {
   fig.dataset.ph = 'real';
   fig.classList.remove('is-mood');
   const pill = $('#heroPill');
-  if (pill) { pill.textContent = '공개 페이지 사진 · ' + (i + 1) + '/' + ph.length; pill.classList.remove('mood'); }
+  if (pill) { pill.textContent = t('sheet.hero.real.pill', { i: i + 1, n: ph.length }); pill.classList.remove('mood'); }
   const th = $('#heroThumbs');
   if (th) th.hidden = false;
   $$('#heroThumbs .hthumb').forEach(function (b) {
@@ -1932,7 +2587,7 @@ function heroSet(i) {
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
   const cap = $('#heroCap');
-  if (cap) cap.textContent = '공개 페이지(' + hostOf(shop.url) + ')에 게시된 매장 사진이에요. 실제 매장과 다를 수 있어요.';
+  if (cap) cap.textContent = t('sheet.hero.real.cap', { host: hostOf(shop.url) });
 }
 
 function renderSheet(keepScroll) {
@@ -1947,10 +2602,10 @@ function renderSheet(keepScroll) {
 
   const headBadges = [];
   if (shop.reviewCount > 0) headBadges.push('<span class="badge rev">' + reviewBadgeText(shop) + '</span>');
-  if (shop.platCount >= 2) headBadges.push('<span class="badge multi">멀티 비교 ' + shop.platCount + '개</span>');
-  else headBadges.push('<span class="badge soft">단일 플랫폼</span>');
-  if (shop.disc > 0) headBadges.push('<span class="badge disc">최대 ' + shop.disc + '% 할인</span>');
-  headBadges.push('<span class="badge soft">공개 가격 ' + shop.records.length + '건</span>');
+  if (shop.platCount >= 2) headBadges.push('<span class="badge multi">' + t('badge.multi', { n: shop.platCount }) + '</span>');
+  else headBadges.push('<span class="badge soft">' + t('badge.single') + '</span>');
+  if (shop.disc > 0) headBadges.push('<span class="badge disc">' + t('badge.disc', { n: shop.disc }) + '</span>');
+  headBadges.push('<span class="badge soft">' + t('card.pubprices', { n: shop.records.length }) + '</span>');
 
   /* 플랫폼별 최저 공개가 비교 막대 */
   const maxP = shop.maxPlatMin || 1;
@@ -1965,18 +2620,18 @@ function renderSheet(keepScroll) {
         '<span class="pbar-v">' + won(p.min) + '</span>' +
       '</div>' +
       '<div class="ptrack"><div class="pfill" style="width:' + w + '%;background:' + col + '"></div></div>' +
-      '<div class="pbar-c">' + esc(r.course) + (r.note ? ' · ' + esc(r.note) : '') + (p.recs.length > 1 ? ' · ' + p.recs.length + '건 중 최저' : '') + '</div>' +
+      '<div class="pbar-c">' + esc(r.course) + (r.note ? ' · ' + esc(r.note) : '') + (p.recs.length > 1 ? t('sheet.rec.minof', { n: p.recs.length }) : '') + '</div>' +
     '</div>';
   }).join('');
 
   const sumHTML = shop.platCount >= 2
-    ? '<p class="pbar-sum">최저가 플랫폼 <b>' + esc(shop.bestPlats.join('·')) + '</b>' +
-        (shop.save > 0 ? ' · 최고가 대비 <b class="c">-' + won(shop.save) + '</b>' : ' · 플랫폼별 최저가 동일') +
-        (shop.avgDiff > 0 ? ' · 평균가 대비 <b class="c">-' + won(shop.avgDiff) + '</b>' : '') +
+    ? '<p class="pbar-sum">' + t('sheet.sum.multi', { names: '<b>' + esc(shop.bestPlats.join('·')) + '</b>' }) +
+        (shop.save > 0 ? t('sheet.sum.vshigh', { price: '<b class="c">-' + won(shop.save) + '</b>' }) : t('sheet.sum.same')) +
+        (shop.avgDiff > 0 ? t('sheet.sum.avg', { price: '<b class="c">-' + won(shop.avgDiff) + '</b>' }) : '') +
       '</p>' +
-      '<p class="hint">플랫폼마다 가장 저렴한 코스의 공개가를 비교했어요. 플랫폼별로 코스 이름·구성이 다를 수 있어요.</p>'
-    : '<p class="pbar-sum">공개 가격이 확인된 플랫폼은 <b>' + esc(shop.plats[0].name) + '</b> 1곳이에요.</p>' +
-      '<p class="hint">같은 매장의 다른 코스 공개가는 아래 전체 목록에서 볼 수 있어요.</p>';
+      '<p class="hint">' + t('sheet.hint.multi') + '</p>'
+    : '<p class="pbar-sum">' + t('sheet.sum.single', { name: '<b>' + esc(shop.plats[0].name) + '</b>' }) + '</p>' +
+      '<p class="hint">' + t('sheet.hint.single') + '</p>';
 
   /* 플랫폼별 공개 가격 전체 (레코드마다 실제 출처 링크) */
   const groups = shop.plats.map(function (p) {
@@ -1987,22 +2642,22 @@ function renderSheet(keepScroll) {
       const isHl = hl && r.key === hl;
       return '<li class="rec-row' + (isMin ? ' min' : '') + (isHl ? ' hl' : '') + (r.opt ? ' opt' : '') + '">' +
         '<div class="rec-main">' +
-          '<div class="rec-course">' + (isMin ? '<span class="mini-tag">최저가</span> ' : '') + (r.opt ? '<span class="mini-tag opt">단독 선택 불가 옵션 · 최저가 비교 제외</span> ' : '') + esc(r.course) + '</div>' +
+          '<div class="rec-course">' + (isMin ? '<span class="mini-tag">' + t('sheet.rec.min') + '</span> ' : '') + (r.opt ? '<span class="mini-tag opt">' + t('sheet.rec.opt') + '</span> ' : '') + esc(r.course) + '</div>' +
           (r.note ? '<div class="rec-note">' + esc(r.note) + '</div>' : '') +
         '</div>' +
         '<div class="rec-side">' +
           '<b class="rec-price">' + won(r.price) + '</b>' +
-          '<a class="srclink sm" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(shop.name + ' ' + p.name + ' ' + r.course + ' 가격 출처 보기') + '">출처 보기 ↗</a>' +
+          '<a class="srclink sm" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t('sheet.rec.source.aria', { name: shop.name, plat: p.name, course: r.course })) + '">' + t('sheet.rec.source') + '</a>' +
         '</div>' +
       '</li>';
     }).join('');
     return '<div class="rec-group">' +
       '<div class="rec-head">' +
         '<span class="pbar-n"><i style="background:' + col + '"></i>' + esc(p.name) + '</span>' +
-        '<span class="rec-n">' + recs.length + '건</span>' +
+        '<span class="rec-n">' + t('sheet.rec.n', { n: recs.length }) + '</span>' +
         '<span class="srctools">' +
-          '<button type="button" class="copylink" data-act="copy-url" data-url="' + esc(p.minRec.url) + '" aria-label="' + esc(shop.name + ' ' + p.name) + ' 플랫폼 주소 복사">' + glyph('copy') + '주소 복사</button>' +
-          '<a class="srclink" href="' + esc(p.minRec.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(shop.name + ' ' + p.name) + ' 플랫폼 페이지 열기">플랫폼 열기 ↗</a>' +
+          '<button type="button" class="copylink" data-act="copy-url" data-url="' + esc(p.minRec.url) + '" aria-label="' + esc(t('sheet.rec.copy.aria', { name: shop.name, plat: p.name })) + '">' + glyph('copy') + t('copy.addr') + '</button>' +
+          '<a class="srclink" href="' + esc(p.minRec.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t('sheet.rec.open.aria', { name: shop.name, plat: p.name })) + '">' + t('sheet.rec.open') + '</a>' +
         '</span>' +
       '</div>' +
       '<ul class="rec-list">' + rows + '</ul>' +
@@ -2016,20 +2671,20 @@ function renderSheet(keepScroll) {
   const heroSrc = heroReal ? ph[0] : MOOD_URL[moodKey];
   const heroHTML =
     '<figure class="hero' + (heroReal ? '' : ' is-mood') + '" id="sheetHero" data-ph="' + (heroReal ? 'real' : 'mood') + '">' +
-      '<img class="hero-img" id="heroImg" src="' + esc(heroSrc) + '" alt="' + esc(shop.name) + (heroReal ? ' 공개 매장 사진' : ' 분위기 예시 이미지') + '" data-mood="' + moodKey + '"' + (heroReal ? ' onerror="heroPhotoFail(this)"' : '') + '>' +
-      '<figcaption class="hero-pill' + (heroReal ? '' : ' mood') + '" id="heroPill">' + (heroReal ? '공개 페이지 사진 · 1/' + ph.length : '분위기 예시 이미지') + '</figcaption>' +
+      '<img class="hero-img" id="heroImg" src="' + esc(heroSrc) + '" alt="' + esc(shop.name) + (heroReal ? t('hero.alt.real') : t('hero.alt.mood')) + '" data-mood="' + moodKey + '"' + (heroReal ? ' onerror="heroPhotoFail(this)"' : '') + '>' +
+      '<figcaption class="hero-pill' + (heroReal ? '' : ' mood') + '" id="heroPill">' + (heroReal ? t('sheet.hero.real.pill', { i: 1, n: ph.length }) : t('sheet.hero.mood.pill')) + '</figcaption>' +
     '</figure>' +
-    (ph.length > 1 ? '<div class="hero-thumbs" id="heroThumbs" role="group" aria-label="매장 사진 더 보기">' + ph.map(function (u, i) {
-      return '<button type="button" class="hthumb' + (i === 0 ? ' on' : '') + '" data-act="hero-photo" data-i="' + i + '" aria-label="매장 사진 ' + (i + 1) + ' 보기" aria-pressed="' + (i === 0) + '"><img src="' + esc(u) + '" alt="" loading="lazy" decoding="async" onerror="this.parentNode.style.display=\'none\'"></button>';
+    (ph.length > 1 ? '<div class="hero-thumbs" id="heroThumbs" role="group" aria-label="' + t('sheet.thumbs.aria') + '">' + ph.map(function (u, i) {
+      return '<button type="button" class="hthumb' + (i === 0 ? ' on' : '') + '" data-act="hero-photo" data-i="' + i + '" aria-label="' + t('sheet.thumb.aria', { n: i + 1 }) + '" aria-pressed="' + (i === 0) + '"><img src="' + esc(u) + '" alt="" loading="lazy" decoding="async" onerror="this.parentNode.style.display=\'none\'"></button>';
     }).join('') + '</div>' : '') +
     '<p class="hero-cap" id="heroCap">' + (heroReal
-      ? '공개 페이지(' + esc(hostOf(shop.url)) + ')에 게시된 매장 사진이에요. 실제 매장과 다를 수 있어요.'
-      : '공개 매장 사진이 없어 같은 유형의 분위기 예시 이미지로 대신했어요.') + '</p>';
+      ? t('sheet.hero.real.cap', { host: esc(hostOf(shop.url)) })
+      : t('sheet.hero.mood.cap')) + '</p>';
 
   /* 공개 리뷰 — 실제 리뷰 데이터가 있는 매장만 표시(없으면 섹션 숨김) */
   let reviewHTML = '';
   if (shop.reviewCount > 0) {
-    const rsum = (shop.rating != null ? '★ ' + shop.rating.toFixed(1) + ' · ' : '') + '리뷰 ' + fmt(shop.reviewCount) + '건';
+    const rsum = (shop.rating != null ? '★ ' + shop.rating.toFixed(1) + ' · ' : '') + t('card.rev.count', { n: fmt(shop.reviewCount) });
     const ritems = shop.reviews.map(function (r) {
       const score = r.rating != null ? '★ ' + Number(r.rating).toFixed(1) : '';
       return '<li class="rev-item">' +
@@ -2038,52 +2693,52 @@ function renderSheet(keepScroll) {
       '</li>';
     }).join('');
     reviewHTML = '<div class="sec" id="reviewSec">' +
-      '<div class="sec-h"><h4>공개 리뷰</h4><span class="sub">' + rsum + ' · 10점 만점</span></div>' +
+      '<div class="sec-h"><h4>' + t('sheet.review.title') + '</h4><span class="sub">' + rsum + t('sheet.review.sub10') + '</span></div>' +
       (ritems ? '<ul class="rev-list">' + ritems + '</ul>'
-              : '<p class="hint">공개 페이지에 리뷰 본문은 표시되지 않고 리뷰 수만 확인돼요.</p>') +
-      '<p class="hint">공개 페이지(마사지모아)에 표시된 방문후기에서 수집 · 작성 시점 기준 · 평점은 원본 표기 그대로예요.</p>' +
+              : '<p class="hint">' + t('sheet.review.note') + '</p>') +
+      '<p class="hint">' + t('sheet.review.src') + '</p>' +
     '</div>';
   }
 
   const html =
     '<div class="sheet-top"><div class="handle"></div>' +
-      '<button type="button" class="icon-btn sheet-close" data-act="close-sheet" aria-label="닫기">' + glyph('x') + '</button>' +
+      '<button type="button" class="icon-btn sheet-close" data-act="close-sheet" aria-label="' + t('common.close') + '">' + glyph('x') + '</button>' +
     '</div>' +
     heroHTML +
     '<div class="sheet-head">' +
       '<div class="badges">' + headBadges.join('') + '</div>' +
       '<h2 class="sheet-name" id="sheetName">' + esc(shop.name) + '</h2>' +
       '<dl class="facts">' +
-        '<div><dt>지역</dt><dd>' + esc(shop.region) + ' · ' + esc(shop.area) + '</dd></div>' +
-        '<div><dt>유형</dt><dd>' + esc(catText(shop.category)) + '</dd></div>' +
-        '<div><dt>영업</dt><dd>' + esc(shop.hours) + '</dd></div>' +
-        '<div><dt>주소</dt><dd>' + esc(shop.address) + '</dd></div>' +
-        '<div><dt>전화</dt><dd class="ph"><a href="' + telHref + '">' + esc(shop.phone) + '</a> <span class="tag' + (shop.isAdv ? '' : ' real') + '">' + (shop.isAdv ? '플랫폼 안심번호 · 예약 시 확인' : '매장 전화번호') + '</span></dd></div>' +
+        '<div><dt>' + t('fact.region') + '</dt><dd>' + esc(regionLabel(shop.region)) + ' · ' + esc(shop.area) + '</dd></div>' +
+        '<div><dt>' + t('filter.type') + '</dt><dd>' + esc(catText(shop.category)) + '</dd></div>' +
+        '<div><dt>' + t('fact.hours') + '</dt><dd>' + esc(hoursText(shop.hours)) + '</dd></div>' +
+        '<div><dt>' + t('fact.addr') + '</dt><dd>' + esc(shop.address) + '</dd></div>' +
+        '<div><dt>' + t('fact.phone') + '</dt><dd class="ph"><a href="' + telHref + '">' + esc(shop.phone) + '</a> <span class="tag' + (shop.isAdv ? '' : ' real') + '">' + (shop.isAdv ? t('sheet.tag.adv') : t('sheet.tag.real')) + '</span></dd></div>' +
       '</dl>' +
       '<div class="sheet-quick">' +
-        '<button type="button" class="qbtn' + (fav ? ' on favon' : '') + '" data-act="fav" data-id="' + shop.id + '" aria-pressed="' + fav + '">' + glyph('heart') + (fav ? '찜함' : '찜') + '</button>' +
-        '<button type="button" class="qbtn' + (cmp ? ' on' : '') + '" data-act="cmp" data-id="' + shop.id + '" aria-pressed="' + cmp + '">' + glyph(cmp ? 'check' : 'plus') + (cmp ? '비교 중' : '비교 담기') + '</button>' +
+        '<button type="button" class="qbtn' + (fav ? ' on favon' : '') + '" data-act="fav" data-id="' + shop.id + '" aria-pressed="' + fav + '">' + glyph('heart') + (fav ? t('sheet.fav.on') : t('sheet.fav.off')) + '</button>' +
+        '<button type="button" class="qbtn' + (cmp ? ' on' : '') + '" data-act="cmp" data-id="' + shop.id + '" aria-pressed="' + cmp + '">' + glyph(cmp ? 'check' : 'plus') + (cmp ? t('card.cmp.on') : t('card.cmp.add')) + '</button>' +
       '</div>' +
     '</div>' +
     '<div class="sec">' +
-      '<div class="sec-h"><h4>플랫폼별 최저 공개가 비교</h4><span class="sub">' + shop.platCount + '개 플랫폼</span></div>' +
+      '<div class="sec-h"><h4>' + t('sheet.pbars.title') + '</h4><span class="sub">' + t('sheet.nplats', { n: shop.platCount }) + '</span></div>' +
       '<div class="pbar-list">' + pbars + '</div>' + sumHTML +
     '</div>' +
     '<div class="sec">' +
-      '<div class="sec-h"><h4>플랫폼별 공개 가격 전체</h4><span class="sub">' + shop.records.length + '건 · ' + shop.platCount + '개 플랫폼</span></div>' +
+      '<div class="sec-h"><h4>' + t('sheet.records.title') + '</h4><span class="sub">' + t('sheet.records.sub', { n: shop.records.length, m: shop.platCount }) + '</span></div>' +
       '<div class="rec-wrap">' + groups + '</div>' +
     '</div>' +
     reviewHTML +
     '<div class="sec">' +
       '<div class="srcbox">' +
-        '<div class="src-main"><b>매장 정보 출처</b><span>' + esc(hostOf(shop.url)) + '</span></div>' +
+        '<div class="src-main"><b>' + t('src.title') + '</b><span>' + esc(hostOf(shop.url)) + '</span></div>' +
         '<span class="srctools">' +
-          '<button type="button" class="copylink" data-act="copy-url" data-url="' + esc(shop.url) + '" aria-label="' + esc(shop.name) + ' 매장 정보 출처 주소 복사">' + glyph('copy') + '주소 복사</button>' +
-          '<a class="srclink" href="' + esc(shop.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(shop.name) + ' 매장 정보 출처 보기">출처 보기 ↗</a>' +
+          '<button type="button" class="copylink" data-act="copy-url" data-url="' + esc(shop.url) + '" aria-label="' + esc(t('src.copy.aria', { name: shop.name })) + '">' + glyph('copy') + t('copy.addr') + '</button>' +
+          '<a class="srclink" href="' + esc(shop.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t('src.view.aria', { name: shop.name })) + '">' + t('src.view') + '</a>' +
         '</span>' +
       '</div>' +
     '</div>' +
-    '<p class="sheet-disc">공개 웹 수집 데이터 · ' + VERIFIED + ' 기준 · 일부 매장은 확인일이 오래됐거나 정가(할인 전) 표시일 수 있어요 · 050x 번호는 플랫폼 안심번호예요 · 방문 전 가격을 다시 확인하세요.</p>';
+    '<p class="sheet-disc">' + t('sheet.disc', { date: VERIFIED }) + '</p>';
 
   sc.innerHTML = html;
   sc.scrollTop = prevTop;
@@ -2091,17 +2746,17 @@ function renderSheet(keepScroll) {
   /* 하단 고정 버튼: 실제 출처 URL · 매장 전화(tel:) */
   const saOpen = $('#saOpen');
   saOpen.href = shop.minRec.url;
-  saOpen.innerHTML = '<span class="ba-t">플랫폼 열기 <span aria-hidden="true">↗</span></span><span class="ba-s">' + esc(shop.bestPlats[0]) + ' · ' + won(shop.minPrice) + '</span>';
-  saOpen.setAttribute('aria-label', '최저가 플랫폼 ' + shop.bestPlats[0] + ' 페이지 열기 (새 창)');
+  saOpen.innerHTML = '<span class="ba-t">' + t('sheet.open.btn') + ' <span aria-hidden="true">↗</span></span><span class="ba-s">' + esc(shop.bestPlats[0]) + ' · ' + won(shop.minPrice) + '</span>';
+  saOpen.setAttribute('aria-label', t('sheet.open.aria', { name: shop.bestPlats[0] }));
   const saCopy = $('#saCopy');
   if (saCopy) {
     saCopy.dataset.url = shop.minRec.url;
-    saCopy.setAttribute('aria-label', '최저가 플랫폼 ' + shop.bestPlats[0] + ' 주소 복사');
+    saCopy.setAttribute('aria-label', t('sheet.copy.aria', { name: shop.bestPlats[0] }));
   }
   const saCall = $('#saCall');
   saCall.href = telHref;
-  saCall.innerHTML = '<span class="ba-t">' + esc(shop.phone) + '</span><span class="ba-s">' + (shop.isAdv ? '플랫폼 안심번호' : '매장 전화') + '</span>';
-  saCall.setAttribute('aria-label', shop.phone + (shop.isAdv ? ' 플랫폼 안심번호로 전화 걸기' : ' 매장 전화 걸기'));
+  saCall.innerHTML = '<span class="ba-t">' + esc(shop.phone) + '</span><span class="ba-s">' + (shop.isAdv ? t('sheet.call.adv') : t('sheet.call.real')) + '</span>';
+  saCall.setAttribute('aria-label', t(shop.isAdv ? 'sheet.call.aria.adv' : 'sheet.call.aria.real', { phone: shop.phone }));
 
   if (hl && !keepScroll) {
     const el = sc.querySelector('.rec-row.hl');
@@ -2145,16 +2800,21 @@ function closeSheet() {
 }
 
 /* quick report modal (from sheet) */
+function fillReportPlatOptions(shop, keepVal) {
+  const own = shop.plats.map(function (p) { return p.name; });
+  const rest = PLAT_NAMES.filter(function (n) { return own.indexOf(n) < 0; }).sort(function (a, b) { return a.localeCompare(b, 'ko'); });
+  const sel = $('#rmPlat');
+  sel.innerHTML = own.concat(rest).map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('') +
+    '<option value="__unknown">' + esc(t('common.unknown')) + '</option>';
+  if (keepVal && $$('option', sel).some(function (o) { return o.value === keepVal; })) sel.value = keepVal;
+}
 function openReportModal() {
   if (!state.sheet) return;
   const shop = SHOP_BY_ID[state.sheet.id];
   if (!shop) return;
   if ($('#reportModal').classList.contains('on')) return;   /* 중복 push 금지 */
   $('#rmShop').textContent = shop.name + ' · ' + shop.minRec.course;
-  const own = shop.plats.map(function (p) { return p.name; });
-  const rest = PLAT_NAMES.filter(function (n) { return own.indexOf(n) < 0; }).sort(function (a, b) { return a.localeCompare(b, 'ko'); });
-  $('#rmPlat').innerHTML = own.concat(rest).map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('') +
-    '<option value="__unknown">잘 모르겠어요</option>';
+  fillReportPlatOptions(shop, '');
   $('#rmPrice').value = '';
   $('#rmErr').hidden = true;
   $('#reportModal').classList.add('on');
@@ -2178,7 +2838,7 @@ function submitQuickReport() {
   const price = Number(raw.replace(/[^\d]/g, ''));
   const err = $('#rmErr');
   if (!raw || !isFinite(price) || price <= 0) {
-    err.textContent = '가격을 원 단위 숫자로 적어 주세요 (예: 42000)';
+    err.textContent = t('err.price.quick');
     err.hidden = false;
     return;
   }
@@ -2188,14 +2848,14 @@ function submitQuickReport() {
     id: 'r' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36),
     t: Date.now(), type: '가격 오류·변동 제보',
     shopId: shop.id, shopName: shop.name,
-    platformName: platName === '__unknown' ? '잘 모르겠어요' : platName,
+    platformName: platName === '__unknown' ? '__unknown' : platName,
     price: price, course: shop.minRec.course, memo: '상세 화면에서 제보', src: 'sheet'
   };
   try { localStorage.setItem('mp:report:' + r.id, JSON.stringify(r)); } catch (e) {}
   state.reports.unshift(r);
   renderReports();
   closeReportModal();
-  toast('가격 제보 저장 완료! 이 기기에만 보관돼요');
+  toast(t('toast.report.saved.quick'));
 }
 
 /* ═════════════ tabs ═════════════ */
@@ -2250,6 +2910,10 @@ document.addEventListener('click', function (e) {
   const t = e.target.closest ? e.target.closest('[data-act]') : null;
   if (!t) return;
   const act = t.dataset.act;
+
+  if (act === 'lang-open') { openLangSheet(); return; }
+  if (act === 'lang-close') { closeLangSheet(); return; }
+  if (act === 'lang-pick') { applyLang(t.dataset.lang, true); closeLangSheet(); return; }
 
   if (act === 'tab') { closeSheet(); closeOvSheet(); setTab(t.dataset.tab); return; }
 
@@ -2316,7 +2980,7 @@ document.addEventListener('click', function (e) {
     else { state.fav.delete(id); try { localStorage.removeItem('mp:fav:' + id); } catch (e) {} }
     if (state.sheet && state.sheet.id === id) renderSheet(true);
     rerenderCurrent();
-    toast(on ? '찜한 매장에 담았어요' : '찜을 해제했어요');
+    toast(on ? t('toast.fav.on') : t('toast.fav.off'));
     return;
   }
 
@@ -2328,14 +2992,14 @@ document.addEventListener('click', function (e) {
       try { localStorage.removeItem('mp:cmp:' + id); } catch (e) {}
       on = false;
     } else {
-      if (state.cmp.size >= 3) { toast('비교는 최대 3곳까지 담을 수 있어요. 하나를 빼고 다시 담아 주세요'); return; }
+      if (state.cmp.size >= 3) { toast(t('toast.cmp.full')); return; }
       state.cmp.add(id);
       try { localStorage.setItem('mp:cmp:' + id, '1'); } catch (e) {}
       on = true;
     }
     if (state.sheet && state.sheet.id === id) renderSheet(true);
     rerenderCurrent();
-    toast(on ? '비교함에 담았어요 (' + state.cmp.size + '/3)' : '비교에서 뺐어요');
+    toast(on ? t('toast.cmp.on', { n: state.cmp.size }) : t('toast.cmp.off'));
     return;
   }
 
@@ -2343,7 +3007,7 @@ document.addEventListener('click', function (e) {
     state.cmp.forEach(function (id) { try { localStorage.removeItem('mp:cmp:' + id); } catch (e) {} });
     state.cmp.clear();
     renderFav();
-    toast('비교함을 비웠어요');
+    toast(t('toast.cmp.clear'));
     return;
   }
 
@@ -2367,21 +3031,21 @@ document.addEventListener('click', function (e) {
     a.on = !a.on;
     try { localStorage.setItem('mp:alert:' + a.id, JSON.stringify(a)); } catch (e) {}
     renderAlerts();
-    toast(a.on ? '알림을 켰어요 (이 기기에만 저장)' : '알림을 껐어요');
+    toast(a.on ? t('toast.alert.on') : t('toast.alert.off'));
     return;
   }
   if (act === 'alert-del') {
     state.alerts = state.alerts.filter(function (x) { return x.id !== t.dataset.id; });
     try { localStorage.removeItem('mp:alert:' + t.dataset.id); } catch (e) {}
     renderAlerts();
-    toast('알림을 삭제했어요');
+    toast(t('toast.alert.del'));
     return;
   }
   if (act === 'report-del') {
     state.reports = state.reports.filter(function (x) { return x.id !== t.dataset.id; });
     try { localStorage.removeItem('mp:report:' + t.dataset.id); } catch (e) {}
     renderReports();
-    toast('제보 내역을 삭제했어요');
+    toast(t('toast.report.del'));
     return;
   }
 });
@@ -2391,6 +3055,7 @@ $('#reportModal').addEventListener('click', function (e) { if (e.target === e.cu
 
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') {
+    if (state.langOpen) { closeLangSheet(); return; }
     if (!$('#copyFall').hidden) { closeCopyFallback(); return; }
     if ($('#reportModal').classList.contains('on')) { closeReportModal(); return; }
     if (state.ovSheet) { closeOvSheet(); return; }
@@ -2431,14 +3096,14 @@ $('#alertForm').addEventListener('submit', function (e) {
   const target = Number(raw.replace(/[^\d]/g, ''));
   const err = $('#alErr');
   if (!raw || !isFinite(target) || target <= 0) {
-    err.textContent = '목표가를 원 단위 숫자로 적어 주세요 (예: 45,000)';
+    err.textContent = t('err.target');
     err.hidden = false;
     $('#alTarget').focus();
     return;
   }
   const m = alertMatch({ region: region, shopId: shopId, cat: cat });
   if (!m) {
-    err.textContent = '이 조건에 맞는 매장이 없어요. 지역이나 유형을 바꿔 보세요.';
+    err.textContent = t('err.alert.nomatch');
     err.hidden = false;
     return;
   }
@@ -2451,8 +3116,8 @@ $('#alertForm').addEventListener('submit', function (e) {
   state.alerts.unshift(a);
   renderAlerts();
   $('#alTarget').value = '';
-  if (m.price <= target) toast('알림 조건 저장됨 · 이미 조건 충족! 현재 최저 ' + won(m.price));
-  else toast('알림 조건 저장됨 · 현재 최저 ' + won(m.price) + ' · 이 기기에만 저장돼요');
+  if (m.price <= target) toast(t('toast.alert.saved.met', { price: won(m.price) }));
+  else toast(t('toast.alert.saved', { price: won(m.price) }));
 });
 
 $('#reportForm').addEventListener('submit', function (e) {
@@ -2464,7 +3129,7 @@ $('#reportForm').addEventListener('submit', function (e) {
   const memo = $('#rpMemo').value.trim();
   const err = $('#rpErr');
   if (!raw && !memo) {
-    err.textContent = '가격이나 내용 중 하나는 적어 주세요.';
+    err.textContent = t('err.report.need');
     err.hidden = false;
     return;
   }
@@ -2472,7 +3137,7 @@ $('#reportForm').addEventListener('submit', function (e) {
   if (raw) {
     price = Number(raw.replace(/[^\d]/g, ''));
     if (!isFinite(price) || price <= 0) {
-      err.textContent = '가격은 원 단위 숫자로 적어 주세요 (예: 39000)';
+      err.textContent = t('err.report.price');
       err.hidden = false;
       return;
     }
@@ -2482,14 +3147,14 @@ $('#reportForm').addEventListener('submit', function (e) {
   const r = {
     id: 'r' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36),
     t: Date.now(), type: type, shopId: shop.id, shopName: shop.name,
-    platformName: platName === '__unknown' ? '잘 모르겠어요' : platName,
+    platformName: platName === '__unknown' ? '__unknown' : platName,
     price: price, memo: memo, src: 'tab'
   };
   try { localStorage.setItem('mp:report:' + r.id, JSON.stringify(r)); } catch (err2) {}
   state.reports.unshift(r);
   renderReports();
   $('#reportForm').reset();
-  toast('제보 저장 완료 — 이 기기에만 보관, 실제 검토는 없어요');
+  toast(t('toast.report.saved'));
 });
 
 /* ═════════════ TAB 5 : 🌏 해외 (v6.1 · Google Maps 실제 데이터 · 18개 도시) ═════════════ */
@@ -2501,8 +3166,8 @@ const OV_CITY_ORDER = {
   '일본': ['도쿄', '오사카', '후쿠오카', '하코네', '벳푸', '유후인', '교토', '삿포로', '오키나와']
 };
 const OV_MOOD = { VN: 'viet', TH: 'thai', JP: 'aroma' };
-const OV_KINDS = [ { k: '전체', t: '전체' }, { k: 'massage', t: '💆 마사지·스파' }, { k: 'onsen', t: '♨️ 온천' } ];
-const OV_SORTS = [ { k: 'rating', t: '평점순' }, { k: 'reviews', t: '리뷰 많은 순' }, { k: 'name', t: '이름순' } ];
+const OV_KINDS = [ { k: '전체', key: 'common.all' }, { k: 'massage', key: 'ov.kind.massage' }, { k: 'onsen', key: 'ov.kind.onsen' } ];
+const OV_SORTS = [ { k: 'rating', key: 'ov.sort.rating' }, { k: 'reviews', key: 'ov.sort.reviews' }, { k: 'name', key: 'ov.sort.name' } ];
 const OV_VERIFIED = (OV_DATA && OV_DATA.meta && OV_DATA.meta.fetched_at) || '2026-12-30';
 
 const OV_SHOPS = ((OV_DATA && OV_DATA.shops) || []).map(function (x) {
@@ -2530,7 +3195,7 @@ function ovMatch(s, f) {
   const q = (f.q || '').trim().toLowerCase();
   if (q) {
     const terms = q.split(/\s+/);
-    for (let i = 0; i < terms.length; i++) if (s.search.indexOf(terms[i]) < 0) return false;
+    for (let i = 0; i < terms.length; i++) if ((s.searchLoc || s.search).indexOf(terms[i]) < 0) return false;
   }
   return true;
 }
@@ -2555,7 +3220,7 @@ function renderOverseasFilters() {
     const n = OV_SHOPS.filter(function (s) { return ovMatch(s, base({ country: k, city: '전체' })); }).length;
     const on = f.country === k;
     const em = k === '전체' ? '' : '<span class="ci" aria-hidden="true">' + OV_FLAG[k] + '</span>';
-    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="ov-country" data-k="' + esc(k) + '" aria-pressed="' + on + '">' + em + esc(k) + '<span class="n">' + n + '</span></button>';
+    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="ov-country" data-k="' + esc(k) + '" aria-pressed="' + on + '">' + em + esc(countryLabel(k)) + '<span class="n">' + n + '</span></button>';
   }).join('');
   setFilterLabel('lblOvCountry', f.country !== '전체');
   /* ↳ 도시 — 국가를 고르면 그 나라 도시만 펼침, 전체면 모든 도시 */
@@ -2569,18 +3234,18 @@ function renderOverseasFilters() {
   }));
   $('#ovCityChips').innerHTML = cityList.map(function (x) {
     const on = f.city === x.k;
-    return '<button type="button" class="chip sub' + (on ? ' on' : '') + '" data-act="ov-city" data-k="' + esc(x.k) + '" aria-pressed="' + on + '">' + esc(x.k) + '<span class="n">' + x.n + '</span></button>';
+    return '<button type="button" class="chip sub' + (on ? ' on' : '') + '" data-act="ov-city" data-k="' + esc(x.k) + '" aria-pressed="' + on + '">' + esc(cityLabel(x.k)) + '<span class="n">' + x.n + '</span></button>';
   }).join('');
   setFilterLabel('lblOvCity', f.city !== '전체');
   $('#ovKindChips').innerHTML = OV_KINDS.map(function (kd) {
     const n = OV_SHOPS.filter(function (s) { return ovMatch(s, base({ kind: kd.k })); }).length;
     const on = f.kind === kd.k;
-    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="ov-kind" data-k="' + kd.k + '" aria-pressed="' + on + '">' + kd.t + '<span class="n">' + n + '</span></button>';
+    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="ov-kind" data-k="' + kd.k + '" aria-pressed="' + on + '">' + t(kd.key) + '<span class="n">' + n + '</span></button>';
   }).join('');
   setFilterLabel('lblOvKind', f.kind !== '전체');
   $('#ovSortSeg').innerHTML = OV_SORTS.map(function (s) {
     const on = f.sort === s.k;
-    return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="ov-sort" data-k="' + s.k + '" aria-pressed="' + on + '">' + s.t + '</button>';
+    return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="ov-sort" data-k="' + s.k + '" aria-pressed="' + on + '">' + t(s.key) + '</button>';
   }).join('');
   updateChipFades();
 }
@@ -2595,7 +3260,7 @@ function ovPhotoFail(img) {
   fig.classList.add('is-mood');
   fig.dataset.ph = 'mood';
   const b = fig.querySelector('.pbadge');
-  if (b) { b.textContent = '분위기 예시'; b.classList.add('mood'); }
+  if (b) { b.textContent = t('badge.mood'); b.classList.add('mood'); }
 }
 
 function ovCard(shop) {
@@ -2604,34 +3269,34 @@ function ovCard(shop) {
   const src = real ? shop.photo : MOOD_URL[mood];
   const flag = OV_FLAG[shop.country] || '';
   const kindBadge = shop.kind === 'onsen'
-    ? '<span class="badge onsen">♨️ 온천</span>'
-    : '<span class="badge soft">💆 마사지·스파</span>';
-  return '<article class="shop card ov-card" data-act="ov-open" data-id="' + shop.id + '" role="button" tabindex="0" aria-label="' + esc(shop.name) + ' 상세 보기">' +
+    ? '<span class="badge onsen">' + t('ov.kind.onsen') + '</span>'
+    : '<span class="badge soft">' + t('ov.kind.massage') + '</span>';
+  return '<article class="shop card ov-card" data-act="ov-open" data-id="' + shop.id + '" role="button" tabindex="0" aria-label="' + esc(t('card.aria', { name: shop.name })) + '">' +
     '<div class="shop-top">' +
       '<figure class="thumb' + (real ? '' : ' is-mood') + '" data-ph="' + (real ? 'photo' : 'mood') + '">' +
-        '<img src="' + esc(src) + '" alt="' + esc(shop.name) + (real ? ' Google 지도 사진' : ' 분위기 예시 이미지') + '" loading="lazy" decoding="async" data-mood="' + mood + '"' + (real ? ' onerror="ovPhotoFail(this)"' : '') + '>' +
-        '<span class="pbadge' + (real ? '' : ' mood') + '">' + (real ? 'Google 사진' : '분위기 예시') + '</span>' +
+        '<img src="' + esc(src) + '" alt="' + esc(shop.name) + (real ? t('ov.hero.alt.real') : t('hero.alt.mood')) + '" loading="lazy" decoding="async" data-mood="' + mood + '"' + (real ? ' onerror="ovPhotoFail(this)"' : '') + '>' +
+        '<span class="pbadge' + (real ? '' : ' mood') + '">' + (real ? t('ov.photo.google') : t('badge.mood')) + '</span>' +
       '</figure>' +
       '<div class="shop-main">' +
         '<div class="shop-head"><div>' +
           '<h3 class="shop-name">' + esc(shop.name) + '</h3>' +
-          '<div class="badges"><span class="badge ovc">' + flag + ' ' + esc(shop.country) + ' · ' + esc(shop.city) + '</span>' + kindBadge + '</div>' +
-          (shop.rating != null ? '<div class="ov-rate">' + glyph('star') + ' ' + shop.rating.toFixed(1) + ' <span>(리뷰 ' + fmt(shop.reviewCount || 0) + '건)</span></div>' : '') +
+          '<div class="badges"><span class="badge ovc">' + flag + ' ' + esc(countryLabel(shop.country)) + ' · ' + esc(cityLabel(shop.city)) + '</span>' + kindBadge + '</div>' +
+          (shop.rating != null ? '<div class="ov-rate">' + glyph('star') + ' ' + shop.rating.toFixed(1) + ' <span>' + esc(t('ov.rate.reviews', { n: fmt(shop.reviewCount || 0) })) + '</span></div>' : '') +
         '</div></div>' +
-        '<div class="ov-addr">' + esc(shop.address || (shop.country + ' · ' + shop.city)) + '</div>' +
+        '<div class="ov-addr">' + esc(shop.address || (countryLabel(shop.country) + ' · ' + cityLabel(shop.city))) + '</div>' +
       '</div>' +
     '</div>' +
     '<div class="shop-foot">' +
-      '<span class="more">상세 보기 <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>' +
+      '<span class="more">' + t('card.more') + ' <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>' +
     '</div>' +
   '</article>';
 }
 
 function ovEmptyHTML() {
   return '<div class="card empty">' +
-    '<b>조건에 맞는 해외 매장이 없어요</b>' +
-    '<p>국가 · 도시 · 유형 · 검색어를 바꿔서 다시 찾아보세요.</p>' +
-    '<button type="button" class="btn ghost" data-act="ov-reset" style="min-height:44px;font-size:13px">필터 초기화</button>' +
+    '<b>' + t('ov.empty.b') + '</b>' +
+    '<p>' + t('ov.empty.p') + '</p>' +
+    '<button type="button" class="btn ghost" data-act="ov-reset" style="min-height:44px;font-size:13px">' + t('reset.filters') + '</button>' +
   '</div>';
 }
 
@@ -2640,13 +3305,13 @@ function renderOverseas() {
   const total = items.length;
   const shown = Math.min(state.ov.limit, total);
   const f = state.ov;
-  const scope = (f.country !== '전체' ? f.country + (f.city !== '전체' ? ' · ' + f.city : '') + ' · ' : '')
-    + (f.kind !== '전체' ? (f.kind === 'onsen' ? '온천 · ' : '마사지·스파 · ') : '');
-  $('#ovCount').textContent = scope + '조건에 맞는 ' + total + '곳' + (total > shown ? ' · ' + shown + '곳 표시 중' : '');
+  const scope = (f.country !== '전체' ? countryLabel(f.country) + (f.city !== '전체' ? ' · ' + cityLabel(f.city) : '') + ' · ' : '')
+    + (f.kind !== '전체' ? t(f.kind === 'onsen' ? 'ov.scope.onsen' : 'ov.scope.massage') : '');
+  $('#ovCount').textContent = scope + t('main.count', { n: total }) + (total > shown ? t('main.count.more', { shown: shown }) : '');
   $('#ovList').innerHTML = total ? items.slice(0, shown).map(ovCard).join('') : ovEmptyHTML();
   const mw = $('#ovMore');
   if (mw) mw.innerHTML = total > shown
-    ? '<button type="button" class="btn ghost block" data-act="ov-more" id="ovMoreBtn">더 보기 · ' + Math.min(PAGE_SIZE, total - shown) + '곳 더 (' + shown + ' / ' + total + ')</button>'
+    ? '<button type="button" class="btn ghost block" data-act="ov-more" id="ovMoreBtn">' + t('list.more', { n: Math.min(PAGE_SIZE, total - shown), shown: shown, total: total }) + '</button>'
     : '';
 }
 
@@ -2662,7 +3327,7 @@ function ovHeroFail(img) {
   fig.dataset.ph = 'mood';
   fig.classList.add('is-mood');
   const pill = $('#ovHeroPill');
-  if (pill) { pill.textContent = '분위기 예시 이미지'; pill.classList.add('mood'); }
+  if (pill) { pill.textContent = t('sheet.hero.mood.pill'); pill.classList.add('mood'); }
 }
 
 function renderOvSheet() {
@@ -2674,74 +3339,74 @@ function renderOvSheet() {
   const real = !!shop.photo;
   const src = real ? shop.photo : MOOD_URL[mood];
   const flag = OV_FLAG[shop.country] || '';
-  const kindTxt = shop.kind === 'onsen' ? '♨️ 온천' : '💆 마사지·스파';
+  const kindTxt = shop.kind === 'onsen' ? t('ov.kind.onsen') : t('ov.kind.massage');
   const rate = shop.rating != null ? shop.rating.toFixed(1) : null;
 
   const heroHTML =
     '<figure class="hero' + (real ? '' : ' is-mood') + '" id="ovHero" data-ph="' + (real ? 'photo' : 'mood') + '">' +
-      '<img class="hero-img" id="ovHeroImg" src="' + esc(src) + '" alt="' + esc(shop.name) + (real ? ' Google 지도 사진' : ' 분위기 예시 이미지') + '" data-mood="' + mood + '"' + (real ? ' onerror="ovHeroFail(this)"' : '') + '>' +
-      '<figcaption class="hero-pill' + (real ? '' : ' mood') + '" id="ovHeroPill">' + (real ? 'Google 사진 · Google Maps' : '분위기 예시 이미지') + '</figcaption>' +
+      '<img class="hero-img" id="ovHeroImg" src="' + esc(src) + '" alt="' + esc(shop.name) + (real ? t('ov.hero.alt.real') : t('hero.alt.mood')) + '" data-mood="' + mood + '"' + (real ? ' onerror="ovHeroFail(this)"' : '') + '>' +
+      '<figcaption class="hero-pill' + (real ? '' : ' mood') + '" id="ovHeroPill">' + (real ? t('ov.hero.google') : t('sheet.hero.mood.pill')) + '</figcaption>' +
     '</figure>' +
     '<p class="hero-cap" id="ovHeroCap">' + (real
-      ? 'Google Maps에 게시된 매장 사진이에요. 실제 매장과 다를 수 있어요.'
-      : 'Google Maps 사진을 불러오지 못해 같은 국가·유형의 분위기 예시 이미지로 대신했어요.') + '</p>';
+      ? t('ov.herocap.real')
+      : t('ov.herocap.mood')) + '</p>';
 
   /* 구글 평점 · 요약 및 후기 — 실제 Google Maps 응답 값만 표시(가짜 리뷰 금지) */
   const reviewHTML =
     '<div class="sec" id="ovReviewSec">' +
-      '<div class="sec-h"><h4>구글 평점 · 요약 및 후기</h4><span class="sub">Google Maps</span></div>' +
+      '<div class="sec-h"><h4>' + t('ov.sheet.title') + '</h4><span class="sub">Google Maps</span></div>' +
       '<div class="ov-summary">' +
         (shop.rating != null
-          ? '<div class="ov-rating-big"><span class="ov-star" aria-hidden="true">★</span><b>' + rate + '</b><span class="ov-rc">리뷰 ' + fmt(shop.reviewCount || 0) + '건</span></div>'
-          : '<div class="ov-rating-big"><b>Google Maps 평점 없음</b></div>') +
+          ? '<div class="ov-rating-big"><span class="ov-star" aria-hidden="true">★</span><b>' + rate + '</b><span class="ov-rc">' + esc(t('ov.reviews.n', { n: fmt(shop.reviewCount || 0) })) + '</span></div>'
+          : '<div class="ov-rating-big"><b>' + t('ov.no.rating') + '</b></div>') +
         (shop.summary
           ? '<p class="ov-sum-text">' + esc(shop.summary) + '</p>' +
-            (shop.attrUrl ? '<p class="ov-attr">출처: <a href="' + esc(shop.attrUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(shop.attrTitle || 'Google Maps') + '</a></p>' : '')
+            (shop.attrUrl ? '<p class="ov-attr">' + t('ov.attr.src') + '<a href="' + esc(shop.attrUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(shop.attrTitle || 'Google Maps') + '</a></p>' : '')
           : '') +
-        '<p class="ov-notes">Google Maps 공개 평점·리뷰 수를 그대로 가져왔어요. 구글 API가 제공한 요약·개별 리뷰 본문은 이 앱에서 받아오지 못해, 전체 리뷰는 구글 지도에서 확인할 수 있어요.</p>' +
+        '<p class="ov-notes">' + t('ov.notes') + '</p>' +
       '</div>' +
-      '<a class="ov-review-link" id="ovReviewsLink" href="' + esc(shop.mapsUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(shop.name) + ' 구글 지도에서 전체 리뷰 보기 (새 창)">구글 지도에서 전체 리뷰 보기 <span aria-hidden="true">↗</span></a>' +
+      '<a class="ov-review-link" id="ovReviewsLink" href="' + esc(shop.mapsUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t('ov.reviews.link.aria', { name: shop.name })) + '">' + t('ov.reviews.link') + ' <span aria-hidden="true">↗</span></a>' +
     '</div>';
 
   const html =
     '<div class="sheet-top"><div class="handle"></div>' +
-      '<button type="button" class="icon-btn sheet-close" data-act="ov-close" aria-label="닫기">' + glyph('x') + '</button>' +
+      '<button type="button" class="icon-btn sheet-close" data-act="ov-close" aria-label="' + t('common.close') + '">' + glyph('x') + '</button>' +
     '</div>' +
     heroHTML +
     '<div class="sheet-head">' +
       '<div class="badges">' +
-        '<span class="badge ovc">' + flag + ' ' + esc(shop.country) + ' · ' + esc(shop.city) + '</span>' +
-        (shop.kind === 'onsen' ? '<span class="badge onsen">♨️ 온천</span>' : '<span class="badge soft">💆 마사지·스파</span>') +
-        (shop.rating != null ? '<span class="badge rev">★ ' + rate + ' · 리뷰 ' + fmt(shop.reviewCount || 0) + '건</span>' : '') +
+        '<span class="badge ovc">' + flag + ' ' + esc(countryLabel(shop.country)) + ' · ' + esc(cityLabel(shop.city)) + '</span>' +
+        (shop.kind === 'onsen' ? '<span class="badge onsen">' + t('ov.kind.onsen') + '</span>' : '<span class="badge soft">' + t('ov.kind.massage') + '</span>') +
+        (shop.rating != null ? '<span class="badge rev">' + esc(t('ov.badge.rating', { r: rate, n: fmt(shop.reviewCount || 0) })) + '</span>' : '') +
       '</div>' +
       '<h2 class="sheet-name" id="ovSheetName">' + esc(shop.name) + '</h2>' +
       '<dl class="ov-facts">' +
-        '<div><dt>국가</dt><dd>' + flag + ' ' + esc(shop.country) + ' · ' + esc(shop.city) + '</dd></div>' +
-        '<div><dt>유형</dt><dd>' + kindTxt + '</dd></div>' +
-        '<div><dt>주소</dt><dd>' + esc(shop.address || '주소 정보 없음') + '</dd></div>' +
-        '<div><dt>평점</dt><dd>' + (shop.rating != null ? '★ ' + rate + ' · 리뷰 ' + fmt(shop.reviewCount || 0) + '건 (Google Maps)' : 'Google Maps 평점 없음') + '</dd></div>' +
-        '<div><dt>가격</dt><dd>' + esc(shop.price) + '</dd></div>' +
+        '<div><dt>' + t('ov.country') + '</dt><dd>' + flag + ' ' + esc(countryLabel(shop.country)) + ' · ' + esc(cityLabel(shop.city)) + '</dd></div>' +
+        '<div><dt>' + t('filter.type') + '</dt><dd>' + kindTxt + '</dd></div>' +
+        '<div><dt>' + t('fact.addr') + '</dt><dd>' + esc(shop.address || t('ov.no.address')) + '</dd></div>' +
+        '<div><dt>' + t('fact.rating') + '</dt><dd>' + (shop.rating != null ? esc('★ ' + rate + ' · ' + t('ov.reviews.n', { n: fmt(shop.reviewCount || 0) }) + ' (Google Maps)') : t('ov.no.rating')) + '</dd></div>' +
+        '<div><dt>' + t('fact.price') + '</dt><dd>' + esc(ovPriceText(shop.price)) + '</dd></div>' +
       '</dl>' +
     '</div>' +
     reviewHTML +
     '<div class="sec">' +
       '<div class="ov-srcbox">' +
-        '<div class="src-main"><b>매장 정보 출처</b><span>Google Maps · ' + esc(shop.fetchedAt) + ' 수집</span></div>' +
-        (shop.attrTitle && shop.attrUrl ? '<a class="srclink" href="' + esc(shop.attrUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(shop.attrTitle) + '</a>' : '<a class="srclink" href="' + esc(shop.mapsUrl) + '" target="_blank" rel="noopener noreferrer">지도에서 보기 ↗</a>') +
+        '<div class="src-main"><b>' + t('src.title') + '</b><span>' + esc(t('ov.src.collected', { date: shop.fetchedAt })) + '</span></div>' +
+        (shop.attrTitle && shop.attrUrl ? '<a class="srclink" href="' + esc(shop.attrUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(shop.attrTitle) + '</a>' : '<a class="srclink" href="' + esc(shop.mapsUrl) + '" target="_blank" rel="noopener noreferrer">' + t('ov.map.view') + '</a>') +
       '</div>' +
     '</div>' +
-    '<p class="sheet-disc">Google Maps 공개 정보 · ' + OV_VERIFIED + ' 수집 · 평점·리뷰 수는 Google Maps 표시 값 그대로예요 · 가격은 구글 지도/현장 확인.</p>';
+    '<p class="sheet-disc">' + t('ov.disc', { date: OV_VERIFIED }) + '</p>';
 
   sc.innerHTML = html;
   sc.scrollTop = 0;
 
   const ovOpen = $('#ovOpenMap');
   ovOpen.href = shop.mapsUrl;
-  ovOpen.innerHTML = '<span class="ba-t">구글 지도 열기 <span aria-hidden="true">↗</span></span><span class="ba-s">' + flag + ' ' + esc(shop.city) + ' · Google Maps</span>';
-  ovOpen.setAttribute('aria-label', shop.name + ' 구글 지도 열기 (새 창)');
+  ovOpen.innerHTML = '<span class="ba-t">' + t('ov.openmaps') + ' <span aria-hidden="true">↗</span></span><span class="ba-s">' + flag + ' ' + esc(cityLabel(shop.city)) + ' · Google Maps</span>';
+  ovOpen.setAttribute('aria-label', t('ov.openmaps.aria', { name: shop.name }));
   const ovCopy = $('#ovCopyAddr');
   ovCopy.dataset.url = shop.address || (shop.name + ', ' + shop.city);
-  ovCopy.setAttribute('aria-label', shop.name + ' 주소 복사');
+  ovCopy.setAttribute('aria-label', t('ov.copy.aria', { name: shop.name }));
   updateChipFades();
 }
 
@@ -2779,16 +3444,12 @@ function closeOvSheet() {
 /* ═════════════ init ═════════════ */
 function init() {
   loadStore();
-  $('#alRegion').innerHTML = ['전체'].concat(REGION_ORDER).map(function (r) { return '<option value="' + r + '">' + r + '</option>'; }).join('');
-  $('#alCat').innerHTML = ['전체'].concat(CAT_ORDER).map(function (c) { return '<option value="' + c + '">' + catLabel(c) + '</option>'; }).join('');
-  $('#rpShop').innerHTML = SHOPS.map(function (s) { return '<option value="' + s.id + '">' + esc(s.name) + ' (' + esc(s.region) + ' · ' + esc(s.area) + ')</option>'; }).join('');
-  $('#rpPlat').innerHTML = PLAT_NAMES.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('') + '<option value="__unknown">잘 모르겠어요</option>';
-  updateAlertShopOptions();
-
-  $('#topCnt').textContent = TOTAL + '곳 비교 중';
-  $('#multiN').textContent = String(MULTI_N);
-  if ($('#reviewN')) $('#reviewN').textContent = String(REVIEW_N);
-  $('#updSrc').textContent = VERIFIED + ' 공개 페이지 수집 · 출처 ' + URL_N + '곳 · 가격 ' + REC_N + '건 · 리뷰 ' + REVIEW_N + '곳';
+  LANG = readLang();
+  applyStaticI18n();
+  renderLangList();
+  rebuildSearchIndex();
+  updateDynamicChrome();
+  initFormOptions();
 
   renderMainFilters();
   renderMain();
