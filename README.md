@@ -19,14 +19,15 @@
   - 일반 브라우저·PWA: 클립보드 API(`navigator.clipboard.writeText`) 우선 → 실패하면 숨김 `<textarea>` + `document.execCommand('copy')` 폴백
   - 둘 다 막힌 화면(샌드박스·일부 인앱 브라우저): 주소가 담긴 선택 가능한 입력칸 안내창으로 폴백(길게 눌러 직접 복사)
   - 복사 성공 토스트: `주소를 복사했어요 — 브라우저에 붙여넣기해 열어 주세요!`
-- **PWA**: `manifest.webmanifest` + `sw.js`(`magobi-v4`) — 앱 셸·분위기 이미지 캐시, 외부 이미지 호스트는 패스스루
+- **🤍 퓨어 화이트 미니멀 테마 (v5)**: 순백 카드 + 딥차콜(#111111) 포인트의 토스·무신사풍 라이트/다크 테마. 할인·리뷰 배지에만 로즈(#E11D48)·앰버 포인트를 남겼고, 데이터·기능·아이콘은 v4와 동일합니다.
+- **PWA**: `manifest.webmanifest` + `sw.js`(`magobi-v5`) — 앱 셸·분위기 이미지 캐시, 외부 이미지 호스트는 패스스루
 
 ## 파일 구성
 
 ```
 index.html               앱 본체 (단일 파일, 데이터·스타일·스크립트 인라인)
-manifest.webmanifest     PWA 매니페스트 (딥틸 #0A6C5C)
-sw.js                    서비스 워커 (CACHE_NAME: magobi-v4)
+manifest.webmanifest     PWA 매니페스트 (화이트 #FFFFFF)
+sw.js                    서비스 워커 (CACHE_NAME: magobi-v5)
 icons/icon-192.png       앱 아이콘 192
 icons/icon-512.png       앱 아이콘 512 (maskable 겸용)
 icons/apple-touch-icon.png  iOS 홈 화면 아이콘 180
