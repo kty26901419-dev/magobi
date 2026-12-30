@@ -816,6 +816,10 @@ const PLAT_COLOR = {
 const REGION_ORDER = ['서울','경기','인천','부산','대구','대전','광주','울산','세종','강원','충북','충남','전북','전남','경북','경남','제주'];
 const CAT_ORDER = ['타이','베트남','중국','스웨디시','아로마','스포츠','발마사지','커플','크림','왁싱','1인샵'];
 const CAT_EMOJI = {'타이':'🇹🇭','베트남':'🇻🇳','중국':'🇨🇳','스웨디시':'🫧','아로마':'🌿','스포츠':'💪','발마사지':'👣','커플':'💞','크림':'🧴','왁싱':'✨','1인샵':'🏠'};
+/* 표시용 유형 이름 (v5.2) — 데이터 키는 '타이' 그대로 두고 화면에만 국적 이름 '태국'으로 통일 */
+const CAT_LABEL = {'타이':'태국'};
+const catLabel = k => CAT_LABEL[k] || k;
+const catText = s => String(s).split('·').map(t => catLabel(t.trim())).join('·');
 const SORTS = [ {k:'price',t:'최저가순'}, {k:'disc',t:'할인율순'}, {k:'plats',t:'플랫폼 수'}, {k:'review',t:'평점순'}, {k:'dist',t:'거리순'}, {k:'region',t:'지역순'} ];
 const TABS = ['main','deals','fav','more'];
 
@@ -877,7 +881,7 @@ const SHOPS = RAW.map(function (row) {
   const disc = valid.reduce(function (m, r) { return Math.max(m, r.off); }, 0);
   const cats = category.split('·').map(function (t) { return t.trim(); }).filter(Boolean);
 
-  const search = [name, region, area, address, category, phone]
+  const search = [name, region, area, address, category, catText(category), phone]
     .concat(plats.map(function (p) { return p.name; }))
     .concat(records.map(function (r) { return r.course; }))
     .join(' ').toLowerCase();
@@ -1360,7 +1364,7 @@ function renderMainFilters() {
     const n = SHOPS.filter(function (s) { return matchShop(s, Object.assign({}, state, { cat: k })); }).length;
     const on = state.cat === k;
     const em = CAT_EMOJI[k] ? '<span class="ci" aria-hidden="true">' + CAT_EMOJI[k] + '</span>' : '';
-    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="cat" data-k="' + k + '" aria-pressed="' + on + '">' + em + k + '<span class="n">' + n + '</span></button>';
+    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="cat" data-k="' + k + '" aria-pressed="' + on + '">' + em + catLabel(k) + '<span class="n">' + n + '</span></button>';
   }).join('');
   setFilterLabel('lblType', state.cat !== '전체');
   setFilterLabel('lblCond', state.multiOnly || state.reviewOnly);
@@ -1433,7 +1437,7 @@ function shopCard(shop) {
           '<span class="dot">·</span>' +
           '<span><svg class="glyph" aria-hidden="true"><use href="#glyph-clock"></use></svg> ' + esc(shop.hours) + '</span>' +
         '</div>' +
-        '<div class="meta sub">' + esc(shop.category) + '</div>' +
+        '<div class="meta sub">' + esc(catText(shop.category)) + '</div>' +
       '</div>' +
     '</div>' +
     '<div class="best-line">' +
@@ -1456,7 +1460,7 @@ function emptyMainHTML() {
   if (state.region !== '전체') bits.push(state.region);
   if (state.subarea !== '전체') bits.push(state.subarea);
   if (state.hood !== '전체') bits.push(state.hood);
-  if (state.cat !== '전체') bits.push(state.cat);
+  if (state.cat !== '전체') bits.push(catLabel(state.cat));
   if (state.multiOnly) bits.push('멀티 비교만');
   if (state.reviewOnly) bits.push('리뷰 있는 곳만');
   const q = (state.q || '').trim();
@@ -1666,7 +1670,7 @@ function renderAlerts() {
     if (!a.on) sub = '알림 꺼짐 · ' + sub;
     return '<div class="item">' +
       '<div class="item-main">' +
-        '<div class="item-title">' + esc(a.region) + ' · ' + esc(shopName) + ' · ' + esc(cat) + ' · ' + won(a.target) + ' 이하</div>' +
+        '<div class="item-title">' + esc(a.region) + ' · ' + esc(shopName) + ' · ' + esc(catLabel(cat)) + ' · ' + won(a.target) + ' 이하</div>' +
         '<div class="' + cls + '">' + esc(sub) + '</div>' +
       '</div>' +
       '<button type="button" class="sw-btn" role="switch" aria-checked="' + (!!a.on) + '" data-act="alert-toggle" data-id="' + esc(a.id) + '" aria-label="알림 켜기 끄기"><span class="switch' + (a.on ? ' on' : '') + '"></span></button>' +
@@ -1895,7 +1899,7 @@ function renderSheet(keepScroll) {
       '<h2 class="sheet-name" id="sheetName">' + esc(shop.name) + '</h2>' +
       '<dl class="facts">' +
         '<div><dt>지역</dt><dd>' + esc(shop.region) + ' · ' + esc(shop.area) + '</dd></div>' +
-        '<div><dt>유형</dt><dd>' + esc(shop.category) + '</dd></div>' +
+        '<div><dt>유형</dt><dd>' + esc(catText(shop.category)) + '</dd></div>' +
         '<div><dt>영업</dt><dd>' + esc(shop.hours) + '</dd></div>' +
         '<div><dt>주소</dt><dd>' + esc(shop.address) + '</dd></div>' +
         '<div><dt>전화</dt><dd class="ph"><a href="' + telHref + '">' + esc(shop.phone) + '</a> <span class="tag' + (shop.isAdv ? '' : ' real') + '">' + (shop.isAdv ? '플랫폼 안심번호 · 예약 시 확인' : '매장 전화번호') + '</span></dd></div>' +
@@ -2290,7 +2294,7 @@ $('#reportForm').addEventListener('submit', function (e) {
 function init() {
   loadStore();
   $('#alRegion').innerHTML = ['전체'].concat(REGION_ORDER).map(function (r) { return '<option value="' + r + '">' + r + '</option>'; }).join('');
-  $('#alCat').innerHTML = ['전체'].concat(CAT_ORDER).map(function (c) { return '<option value="' + c + '">' + c + '</option>'; }).join('');
+  $('#alCat').innerHTML = ['전체'].concat(CAT_ORDER).map(function (c) { return '<option value="' + c + '">' + catLabel(c) + '</option>'; }).join('');
   $('#rpShop').innerHTML = SHOPS.map(function (s) { return '<option value="' + s.id + '">' + esc(s.name) + ' (' + esc(s.region) + ' · ' + esc(s.area) + ')</option>'; }).join('');
   $('#rpPlat').innerHTML = PLAT_NAMES.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('') + '<option value="__unknown">잘 모르겠어요</option>';
   updateAlertShopOptions();
