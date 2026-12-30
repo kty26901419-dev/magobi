@@ -81,22 +81,38 @@ main{max-width:520px;margin:0 auto;padding:10px 12px calc(92px + env(safe-area-i
 .chip.on{background:var(--brand);color:var(--on-brand);font-weight:800;box-shadow:none}
 .chip.on .n{color:var(--on-brand);opacity:.85}
 .chips.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
-/* 2단 세부지역 필터 (시·도 선택 시 펼쳐지는 하위 칩 줄) */
-.subarea{min-width:0;max-height:0;opacity:0;overflow:hidden;visibility:hidden;margin:-8px -12px 0;padding:0 12px;transition:max-height .24s ease,opacity .16s ease,margin-top .24s ease,visibility 0s linear .24s}
-.subarea.on{max-height:52px;opacity:1;margin-top:-2px;visibility:visible;transition:max-height .24s ease,opacity .16s ease,margin-top .24s ease,visibility 0s}
-.subarea .chips{margin:0;padding:2px 0}
-.chip.sub{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px;font-weight:700;padding:0 12px}
+/* ───── v5.1 filter card : 지역 · 유형 · 조건 구분 ───── */
+.filtercard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:2px 0;min-width:0;overflow:hidden}
+.fgroup{display:flex;align-items:center;gap:8px;padding:2px 4px 2px 12px;min-width:0}
+.filtercard > .fgroup:not(:first-child){border-top:1px solid var(--line)}
+.flabel{flex:0 0 34px;width:34px;font-size:11.5px;font-weight:800;color:var(--quiet);letter-spacing:-.01em;line-height:1.1;white-space:nowrap;transition:color .12s}
+.flabel.act{color:var(--text)}
+.filtercard .chips{margin:0;padding:3px 0;flex:1;min-width:0;gap:5px}
+.filtercard .chips.plain{padding:3px 0}
+.filtercard .chip{min-height:40px;padding:0 12px;font-size:12.5px;gap:4px}
+.filtercard .chip .n{font-size:10.5px}
+.chip .ci{font-size:13px;line-height:1;flex:0 0 auto;margin-right:-1px}
+/* 2단 세부지역 · 3단 동네 — 같은 '지역' 섹션 안에서 ↳ 들여쓰기로 계층 표시 */
+.subarea,.hood{min-width:0;max-height:0;opacity:0;overflow:hidden;visibility:hidden;transition:max-height .24s ease,opacity .16s ease,visibility 0s linear .24s}
+.subarea.on{max-height:52px;opacity:1;visibility:visible;transition:max-height .24s ease,opacity .16s ease,visibility 0s}
+.hood.on{max-height:46px;opacity:1;visibility:visible;transition:max-height .24s ease,opacity .16s ease,visibility 0s}
+.fsub{display:flex;align-items:center;gap:8px;padding:0 4px 3px 12px;min-width:0}
+.fsub .flabel{font-size:10px;font-weight:800;color:var(--quiet);letter-spacing:-.04em}
+.fsub .chips{padding:2px 0}
+.chip.sub{min-height:36px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:12px;font-weight:700;padding:0 11px}
 .chip.sub .n{color:var(--brand-strong);opacity:.85}
 .chip.sub.on{background:var(--brand-soft);color:var(--brand-strong);box-shadow:inset 0 0 0 1.5px var(--brand);font-weight:800}
 .chip.sub.on .n{color:var(--brand-strong);opacity:.9}
-/* 3단 동네 필터 (세부지역 선택 시 그 아래 compact 동네 칩 줄) */
-.hood{min-width:0;max-height:0;opacity:0;overflow:hidden;visibility:hidden;margin:-8px -12px 0;padding:0 12px;transition:max-height .24s ease,opacity .16s ease,margin-top .24s ease,visibility 0s linear .24s}
-.hood.on{max-height:46px;opacity:1;margin-top:-4px;visibility:visible;transition:max-height .24s ease,opacity .16s ease,margin-top .24s ease,visibility 0s}
-.hood .chips{margin:0;padding:2px 0}
-.chip.hoodchip{min-height:38px;padding:0 11px;background:var(--fill);color:var(--quiet);font-size:12px;font-weight:700;gap:3px}
-.chip.hoodchip .n{font-size:10.5px;font-weight:800;color:var(--quiet);opacity:.85}
-.chip.hoodchip.on{background:var(--text);color:var(--card);font-weight:800;box-shadow:none}
-.chip.hoodchip.on .n{color:var(--card);opacity:.8}
+.chip.hoodchip{min-height:34px;padding:0 10px;background:transparent;color:var(--quiet);font-size:11.5px;font-weight:700;gap:3px}
+.chip.hoodchip .n{font-size:10px;font-weight:800;color:var(--quiet);opacity:.85}
+.chip.hoodchip.on{background:var(--brand-soft);color:var(--brand-strong);font-weight:800;box-shadow:inset 0 0 0 1px var(--line)}
+.chip.hoodchip.on .n{color:var(--brand-strong);opacity:.85}
+/* 조건 — 상호배타 카테고리(지역·유형)와 다른 '토글' 모양: 솔리드 대신 브랜드 링 + 소프트 배경 */
+.chip.toggle{background:var(--card);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.chip.toggle .glyph{color:var(--quiet)}
+.chip.toggle.on{background:var(--brand-soft);color:var(--brand-strong);font-weight:800;box-shadow:inset 0 0 0 1.5px var(--brand)}
+.chip.toggle.on .glyph{color:var(--brand-strong)}
+.chip.toggle.on .n{color:var(--brand-strong);opacity:.85}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;background:var(--fill);border-radius:14px;padding:3px}
 .seg button{min-height:42px;border-radius:11px;font-size:12.5px;font-weight:700;color:var(--quiet);display:flex;align-items:center;justify-content:center;white-space:nowrap;transition:transform .12s ease-out}
 .seg button:active{transform:scale(.97)}
@@ -541,23 +557,40 @@ form{display:flex;flex-direction:column;gap:9px}
         <div class="chips" id="radiusChips" role="group" aria-label="거리 반경 선택"></div>
       </div>
       <div class="geonote" id="geoNote" hidden role="status"></div>
-      <div class="chips" id="regionChips" role="group" aria-label="지역 선택"></div> 
-      <div class="subarea" id="subareaRow" aria-hidden="true">
-        <div class="chips" id="subareaChips" role="group" aria-label="세부지역 선택"></div>
-      </div>
-      <div class="hood" id="hoodRow" aria-hidden="true">
-        <div class="chips" id="hoodChips" role="group" aria-label="동네 선택"></div>
-      </div>
-      <div class="chips" id="catChips" role="group" aria-label="유형 선택"></div>
-      <div class="chips plain">
-        <button type="button" class="chip toggle" id="multiChip" data-act="multi" aria-pressed="false">
-          <svg class="glyph" aria-hidden="true" style="width:15px;height:15px"><use href="#glyph-check"></use></svg>
-          멀티 비교만<span class="n" id="multiN">34</span>
-        </button>
-        <button type="button" class="chip toggle" id="reviewChip" data-act="reviewonly" aria-pressed="false">
-          <svg class="glyph" aria-hidden="true" style="width:15px;height:15px"><use href="#glyph-star"></use></svg>
-          리뷰만<span class="n" id="reviewN">0</span>
-        </button>
+      <div class="filtercard" id="filterCard">
+        <div class="fgroup" id="regionGroup">
+          <span class="flabel" id="lblRegion">지역</span>
+          <div class="chips" id="regionChips" role="group" aria-labelledby="lblRegion"></div>
+        </div>
+        <div class="subarea" id="subareaRow" aria-hidden="true">
+          <div class="fsub">
+            <span class="flabel" id="lblSub" aria-hidden="true">↳ 세부</span>
+            <div class="chips" id="subareaChips" role="group" aria-label="세부지역 선택"></div>
+          </div>
+        </div>
+        <div class="hood" id="hoodRow" aria-hidden="true">
+          <div class="fsub">
+            <span class="flabel" id="lblHood" aria-hidden="true">↳ 동네</span>
+            <div class="chips" id="hoodChips" role="group" aria-label="동네 선택"></div>
+          </div>
+        </div>
+        <div class="fgroup" id="typeGroup">
+          <span class="flabel" id="lblType">유형</span>
+          <div class="chips" id="catChips" role="group" aria-labelledby="lblType"></div>
+        </div>
+        <div class="fgroup" id="condGroup">
+          <span class="flabel" id="lblCond">조건</span>
+          <div class="chips plain" role="group" aria-labelledby="lblCond">
+            <button type="button" class="chip toggle" id="multiChip" data-act="multi" aria-pressed="false">
+              <svg class="glyph" aria-hidden="true" style="width:15px;height:15px"><use href="#glyph-check"></use></svg>
+              멀티 비교만<span class="n" id="multiN">34</span>
+            </button>
+            <button type="button" class="chip toggle" id="reviewChip" data-act="reviewonly" aria-pressed="false">
+              <svg class="glyph" aria-hidden="true" style="width:15px;height:15px"><use href="#glyph-star"></use></svg>
+              리뷰만<span class="n" id="reviewN">0</span>
+            </button>
+          </div>
+        </div>
       </div>
       <div class="seg" id="sortSeg" role="group" aria-label="정렬"></div>
     </div>
@@ -782,6 +815,7 @@ const PLAT_COLOR = {
 };
 const REGION_ORDER = ['서울','경기','인천','부산','대구','대전','광주','울산','세종','강원','충북','충남','전북','전남','경북','경남','제주'];
 const CAT_ORDER = ['타이','베트남','중국','스웨디시','아로마','스포츠','발마사지','커플','크림','왁싱','1인샵'];
+const CAT_EMOJI = {'타이':'🇹🇭','베트남':'🇻🇳','중국':'🇨🇳','스웨디시':'🫧','아로마':'🌿','스포츠':'💪','발마사지':'👣','커플':'💞','크림':'🧴','왁싱':'✨','1인샵':'🏠'};
 const SORTS = [ {k:'price',t:'최저가순'}, {k:'disc',t:'할인율순'}, {k:'plats',t:'플랫폼 수'}, {k:'review',t:'평점순'}, {k:'dist',t:'거리순'}, {k:'region',t:'지역순'} ];
 const TABS = ['main','deals','fav','more'];
 
@@ -1248,7 +1282,7 @@ function renderSubareaChips() {
   const show = state.region !== '전체';
   wrap.classList.toggle('on', show);
   wrap.setAttribute('aria-hidden', show ? 'false' : 'true');
-  if (!show) { state.subarea = '전체'; sc.innerHTML = ''; subAreaShownFor = null; renderHoodChips(); return; }
+  if (!show) { state.subarea = '전체'; sc.innerHTML = ''; subAreaShownFor = null; setFilterLabel('lblSub', false); renderHoodChips(); return; }
   const list = (SUB_AREAS[state.region] || []).map(function (x) {
     const n = SHOPS.filter(function (s) { return matchShop(s, Object.assign({}, state, { region: state.region, subarea: x.k, hood: '전체' })); }).length;
     return { k: x.k, n: n, base: x.n };
@@ -1264,6 +1298,7 @@ function renderSubareaChips() {
   }).join('');
   if (subAreaShownFor !== state.region) { sc.scrollLeft = 0; subAreaShownFor = state.region; }
   else sc.scrollLeft = prevScroll;
+  setFilterLabel('lblSub', state.subarea !== '전체');
   renderHoodChips();
   updateChipFades();
 }
@@ -1278,7 +1313,7 @@ function renderHoodChips() {
   const show = keys.length >= 2;
   wrap.classList.toggle('on', show);
   wrap.setAttribute('aria-hidden', show ? 'false' : 'true');
-  if (!show) { state.hood = '전체'; sc.innerHTML = ''; hoodShownFor = null; return; }
+  if (!show) { state.hood = '전체'; sc.innerHTML = ''; hoodShownFor = null; setFilterLabel('lblHood', false); return; }
   const list = keys.map(function (k) {
     const n = SHOPS.filter(function (s) { return matchShop(s, Object.assign({}, state, { region: state.region, subarea: state.subarea, hood: k })); }).length;
     return { k: k, n: n, base: map[k] };
@@ -1295,6 +1330,7 @@ function renderHoodChips() {
   }).join('');
   if (hoodShownFor !== key) { sc.scrollLeft = 0; hoodShownFor = key; }
   else sc.scrollLeft = prevScroll;
+  setFilterLabel('lblHood', state.hood !== '전체');
   updateChipFades();
 }
 
@@ -1309,6 +1345,8 @@ function renderRadiusChips() {
   }).join('');
 }
 
+function setFilterLabel(id, on) { const e = $('#' + id); if (e) e.classList.toggle('act', !!on); }
+
 function renderMainFilters() {
   renderRadiusChips();
   $('#regionChips').innerHTML = ['전체'].concat(REGION_ORDER).map(function (k) {
@@ -1316,12 +1354,16 @@ function renderMainFilters() {
     const on = state.region === k;
     return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="region" data-k="' + k + '" aria-pressed="' + on + '">' + k + '<span class="n">' + n + '</span></button>';
   }).join('');
+  setFilterLabel('lblRegion', state.region !== '전체');
   renderSubareaChips();
   $('#catChips').innerHTML = ['전체'].concat(CAT_ORDER).map(function (k) {
     const n = SHOPS.filter(function (s) { return matchShop(s, Object.assign({}, state, { cat: k })); }).length;
     const on = state.cat === k;
-    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="cat" data-k="' + k + '" aria-pressed="' + on + '">' + k + '<span class="n">' + n + '</span></button>';
+    const em = CAT_EMOJI[k] ? '<span class="ci" aria-hidden="true">' + CAT_EMOJI[k] + '</span>' : '';
+    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="cat" data-k="' + k + '" aria-pressed="' + on + '">' + em + k + '<span class="n">' + n + '</span></button>';
   }).join('');
+  setFilterLabel('lblType', state.cat !== '전체');
+  setFilterLabel('lblCond', state.multiOnly || state.reviewOnly);
   $('#sortSeg').innerHTML = SORTS.map(function (s) {
     const on = state.sort === s.k;
     return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="sort" data-k="' + s.k + '" aria-pressed="' + on + '">' + s.t + '</button>';
